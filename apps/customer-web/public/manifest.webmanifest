@@ -1,0 +1,10 @@
+{
+  "name": "RestroManagement Ordering",
+  "short_name": "RestroOrder",
+  "description": "Scan your table QR code to browse the menu, customize dishes, and order directly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#c2410c",
+  "orientation": "portrait"
+}

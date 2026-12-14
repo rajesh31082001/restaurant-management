@@ -6,5 +6,8 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    testTimeout: 15_000,
+    hookTimeout: 15_000,
+    fileParallelism: false,
   },
 });

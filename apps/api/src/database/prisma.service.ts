@@ -25,4 +25,11 @@ export class PrismaService
   async onModuleDestroy() {
     await this.$disconnect();
   }
+
+  /**
+   * Executes a lightweight query to verify PostgreSQL connectivity.
+   */
+  async ping(): Promise<void> {
+    await this.$queryRaw`SELECT 1`;
+  }
 }

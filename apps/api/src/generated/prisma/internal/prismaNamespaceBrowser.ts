@@ -57,8 +57,30 @@ export const ModelName = {
   Membership: 'Membership',
   BranchMembership: 'BranchMembership',
   AuthSession: 'AuthSession',
+  AuthToken: 'AuthToken',
+  BranchOperatingHour: 'BranchOperatingHour',
+  StaffInvitation: 'StaffInvitation',
+  StaffInvitationBranch: 'StaffInvitationBranch',
   RestaurantSettings: 'RestaurantSettings',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Menu: 'Menu',
+  MenuCategory: 'MenuCategory',
+  MenuItem: 'MenuItem',
+  MenuItemVariant: 'MenuItemVariant',
+  MenuItemAddon: 'MenuItemAddon',
+  MenuItemImage: 'MenuItemImage',
+  MenuItemAllergen: 'MenuItemAllergen',
+  MenuItemBranchAvailability: 'MenuItemBranchAvailability',
+  RestaurantTable: 'RestaurantTable',
+  TableQrToken: 'TableQrToken',
+  TableSession: 'TableSession',
+  Customer: 'Customer',
+  CustomerConsent: 'CustomerConsent',
+  Order: 'Order',
+  OrderItem: 'OrderItem',
+  OrderItemAddon: 'OrderItemAddon',
+  OrderStatusHistory: 'OrderStatusHistory',
+  WaiterCall: 'WaiterCall'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -85,6 +107,7 @@ export const RestaurantScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   gstin: 'gstin',
+  logoUrl: 'logoUrl',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -165,6 +188,8 @@ export type BranchMembershipScalarFieldEnum = (typeof BranchMembershipScalarFiel
 export const AuthSessionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  familyId: 'familyId',
+  replacedBySessionId: 'replacedBySessionId',
   refreshTokenHash: 'refreshTokenHash',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
@@ -175,6 +200,63 @@ export const AuthSessionScalarFieldEnum = {
 } as const
 
 export type AuthSessionScalarFieldEnum = (typeof AuthSessionScalarFieldEnum)[keyof typeof AuthSessionScalarFieldEnum]
+
+
+export const AuthTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AuthTokenScalarFieldEnum = (typeof AuthTokenScalarFieldEnum)[keyof typeof AuthTokenScalarFieldEnum]
+
+
+export const BranchOperatingHourScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  dayOfWeek: 'dayOfWeek',
+  openTime: 'openTime',
+  closeTime: 'closeTime',
+  isClosed: 'isClosed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchOperatingHourScalarFieldEnum = (typeof BranchOperatingHourScalarFieldEnum)[keyof typeof BranchOperatingHourScalarFieldEnum]
+
+
+export const StaffInvitationScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  invitedByUserId: 'invitedByUserId',
+  email: 'email',
+  tenantRole: 'tenantRole',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffInvitationScalarFieldEnum = (typeof StaffInvitationScalarFieldEnum)[keyof typeof StaffInvitationScalarFieldEnum]
+
+
+export const StaffInvitationBranchScalarFieldEnum = {
+  id: 'id',
+  invitationId: 'invitationId',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  role: 'role'
+} as const
+
+export type StaffInvitationBranchScalarFieldEnum = (typeof StaffInvitationBranchScalarFieldEnum)[keyof typeof StaffInvitationBranchScalarFieldEnum]
 
 
 export const RestaurantSettingsScalarFieldEnum = {
@@ -207,6 +289,313 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const MenuScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  name: 'name',
+  description: 'description',
+  isDefault: 'isDefault',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuScalarFieldEnum = (typeof MenuScalarFieldEnum)[keyof typeof MenuScalarFieldEnum]
+
+
+export const MenuCategoryScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuId: 'menuId',
+  name: 'name',
+  description: 'description',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuCategoryScalarFieldEnum = (typeof MenuCategoryScalarFieldEnum)[keyof typeof MenuCategoryScalarFieldEnum]
+
+
+export const MenuItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  categoryId: 'categoryId',
+  name: 'name',
+  description: 'description',
+  basePrice: 'basePrice',
+  dietaryType: 'dietaryType',
+  spiceLevel: 'spiceLevel',
+  prepTimeMinutes: 'prepTimeMinutes',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  isActive: 'isActive',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuItemScalarFieldEnum = (typeof MenuItemScalarFieldEnum)[keyof typeof MenuItemScalarFieldEnum]
+
+
+export const MenuItemVariantScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuItemId: 'menuItemId',
+  name: 'name',
+  price: 'price',
+  isDefault: 'isDefault',
+  isAvailable: 'isAvailable',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuItemVariantScalarFieldEnum = (typeof MenuItemVariantScalarFieldEnum)[keyof typeof MenuItemVariantScalarFieldEnum]
+
+
+export const MenuItemAddonScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuItemId: 'menuItemId',
+  name: 'name',
+  price: 'price',
+  isAvailable: 'isAvailable',
+  maxQuantity: 'maxQuantity',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuItemAddonScalarFieldEnum = (typeof MenuItemAddonScalarFieldEnum)[keyof typeof MenuItemAddonScalarFieldEnum]
+
+
+export const MenuItemImageScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuItemId: 'menuItemId',
+  url: 'url',
+  altText: 'altText',
+  isPrimary: 'isPrimary',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type MenuItemImageScalarFieldEnum = (typeof MenuItemImageScalarFieldEnum)[keyof typeof MenuItemImageScalarFieldEnum]
+
+
+export const MenuItemAllergenScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuItemId: 'menuItemId',
+  allergen: 'allergen',
+  notes: 'notes'
+} as const
+
+export type MenuItemAllergenScalarFieldEnum = (typeof MenuItemAllergenScalarFieldEnum)[keyof typeof MenuItemAllergenScalarFieldEnum]
+
+
+export const MenuItemBranchAvailabilityScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  menuItemId: 'menuItemId',
+  isAvailable: 'isAvailable',
+  isSoldOut: 'isSoldOut',
+  priceOverride: 'priceOverride',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenuItemBranchAvailabilityScalarFieldEnum = (typeof MenuItemBranchAvailabilityScalarFieldEnum)[keyof typeof MenuItemBranchAvailabilityScalarFieldEnum]
+
+
+export const RestaurantTableScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableNumber: 'tableNumber',
+  label: 'label',
+  capacity: 'capacity',
+  floorArea: 'floorArea',
+  status: 'status',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RestaurantTableScalarFieldEnum = (typeof RestaurantTableScalarFieldEnum)[keyof typeof RestaurantTableScalarFieldEnum]
+
+
+export const TableQrTokenScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableId: 'tableId',
+  token: 'token',
+  isActive: 'isActive',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  lastScannedAt: 'lastScannedAt',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TableQrTokenScalarFieldEnum = (typeof TableQrTokenScalarFieldEnum)[keyof typeof TableQrTokenScalarFieldEnum]
+
+
+export const TableSessionScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableId: 'tableId',
+  status: 'status',
+  guestCount: 'guestCount',
+  customerPhone: 'customerPhone',
+  notes: 'notes',
+  openedByUserId: 'openedByUserId',
+  assignedWaiterId: 'assignedWaiterId',
+  openedAt: 'openedAt',
+  closedAt: 'closedAt',
+  closedByUserId: 'closedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TableSessionScalarFieldEnum = (typeof TableSessionScalarFieldEnum)[keyof typeof TableSessionScalarFieldEnum]
+
+
+export const CustomerScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  name: 'name',
+  phone: 'phone',
+  whatsappNumber: 'whatsappNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const CustomerConsentScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  customerId: 'customerId',
+  channel: 'channel',
+  purpose: 'purpose',
+  isGranted: 'isGranted',
+  source: 'source',
+  grantedAt: 'grantedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerConsentScalarFieldEnum = (typeof CustomerConsentScalarFieldEnum)[keyof typeof CustomerConsentScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableId: 'tableId',
+  tableSessionId: 'tableSessionId',
+  customerId: 'customerId',
+  orderNumber: 'orderNumber',
+  idempotencyKey: 'idempotencyKey',
+  status: 'status',
+  subtotalAmount: 'subtotalAmount',
+  discountAmount: 'discountAmount',
+  taxAmount: 'taxAmount',
+  totalAmount: 'totalAmount',
+  currency: 'currency',
+  specialInstructions: 'specialInstructions',
+  customerWhatsapp: 'customerWhatsapp',
+  placedAt: 'placedAt',
+  acceptedAt: 'acceptedAt',
+  preparingAt: 'preparingAt',
+  readyAt: 'readyAt',
+  servedAt: 'servedAt',
+  completedAt: 'completedAt',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const OrderItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  orderId: 'orderId',
+  menuItemId: 'menuItemId',
+  variantId: 'variantId',
+  itemName: 'itemName',
+  variantName: 'variantName',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  totalPrice: 'totalPrice',
+  specialInstructions: 'specialInstructions',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const OrderItemAddonScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  orderItemId: 'orderItemId',
+  addonId: 'addonId',
+  addonName: 'addonName',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  totalPrice: 'totalPrice'
+} as const
+
+export type OrderItemAddonScalarFieldEnum = (typeof OrderItemAddonScalarFieldEnum)[keyof typeof OrderItemAddonScalarFieldEnum]
+
+
+export const OrderStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  orderId: 'orderId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  changedByUserId: 'changedByUserId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderStatusHistoryScalarFieldEnum = (typeof OrderStatusHistoryScalarFieldEnum)[keyof typeof OrderStatusHistoryScalarFieldEnum]
+
+
+export const WaiterCallScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableId: 'tableId',
+  tableSessionId: 'tableSessionId',
+  reason: 'reason',
+  status: 'status',
+  acknowledgedByUserId: 'acknowledgedByUserId',
+  acknowledgedAt: 'acknowledgedAt',
+  resolvedByUserId: 'resolvedByUserId',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WaiterCallScalarFieldEnum = (typeof WaiterCallScalarFieldEnum)[keyof typeof WaiterCallScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -27,6 +27,8 @@ export type AggregateAuthSession = {
 export type AuthSessionMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  familyId: string | null
+  replacedBySessionId: string | null
   refreshTokenHash: string | null
   ipAddress: string | null
   userAgent: string | null
@@ -39,6 +41,8 @@ export type AuthSessionMinAggregateOutputType = {
 export type AuthSessionMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  familyId: string | null
+  replacedBySessionId: string | null
   refreshTokenHash: string | null
   ipAddress: string | null
   userAgent: string | null
@@ -51,6 +55,8 @@ export type AuthSessionMaxAggregateOutputType = {
 export type AuthSessionCountAggregateOutputType = {
   id: number
   userId: number
+  familyId: number
+  replacedBySessionId: number
   refreshTokenHash: number
   ipAddress: number
   userAgent: number
@@ -65,6 +71,8 @@ export type AuthSessionCountAggregateOutputType = {
 export type AuthSessionMinAggregateInputType = {
   id?: true
   userId?: true
+  familyId?: true
+  replacedBySessionId?: true
   refreshTokenHash?: true
   ipAddress?: true
   userAgent?: true
@@ -77,6 +85,8 @@ export type AuthSessionMinAggregateInputType = {
 export type AuthSessionMaxAggregateInputType = {
   id?: true
   userId?: true
+  familyId?: true
+  replacedBySessionId?: true
   refreshTokenHash?: true
   ipAddress?: true
   userAgent?: true
@@ -89,6 +99,8 @@ export type AuthSessionMaxAggregateInputType = {
 export type AuthSessionCountAggregateInputType = {
   id?: true
   userId?: true
+  familyId?: true
+  replacedBySessionId?: true
   refreshTokenHash?: true
   ipAddress?: true
   userAgent?: true
@@ -174,6 +186,8 @@ export type AuthSessionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type AuthSessionGroupByOutputType = {
   id: string
   userId: string
+  familyId: string
+  replacedBySessionId: string | null
   refreshTokenHash: string
   ipAddress: string | null
   userAgent: string | null
@@ -207,6 +221,8 @@ export type AuthSessionWhereInput = {
   NOT?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
   id?: Prisma.UuidFilter<"AuthSession"> | string
   userId?: Prisma.UuidFilter<"AuthSession"> | string
+  familyId?: Prisma.UuidFilter<"AuthSession"> | string
+  replacedBySessionId?: Prisma.UuidNullableFilter<"AuthSession"> | string | null
   refreshTokenHash?: Prisma.StringFilter<"AuthSession"> | string
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuthSession"> | string | null
@@ -220,6 +236,8 @@ export type AuthSessionWhereInput = {
 export type AuthSessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  familyId?: Prisma.SortOrder
+  replacedBySessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -237,6 +255,8 @@ export type AuthSessionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AuthSessionWhereInput[]
   NOT?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
   userId?: Prisma.UuidFilter<"AuthSession"> | string
+  familyId?: Prisma.UuidFilter<"AuthSession"> | string
+  replacedBySessionId?: Prisma.UuidNullableFilter<"AuthSession"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"AuthSession"> | Date | string
@@ -249,6 +269,8 @@ export type AuthSessionWhereUniqueInput = Prisma.AtLeast<{
 export type AuthSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  familyId?: Prisma.SortOrder
+  replacedBySessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -267,6 +289,8 @@ export type AuthSessionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AuthSessionScalarWhereWithAggregatesInput | Prisma.AuthSessionScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"AuthSession"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"AuthSession"> | string
+  familyId?: Prisma.UuidWithAggregatesFilter<"AuthSession"> | string
+  replacedBySessionId?: Prisma.UuidNullableWithAggregatesFilter<"AuthSession"> | string | null
   refreshTokenHash?: Prisma.StringWithAggregatesFilter<"AuthSession"> | string
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuthSession"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"AuthSession"> | string | null
@@ -278,6 +302,8 @@ export type AuthSessionScalarWhereWithAggregatesInput = {
 
 export type AuthSessionCreateInput = {
   id?: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -291,6 +317,8 @@ export type AuthSessionCreateInput = {
 export type AuthSessionUncheckedCreateInput = {
   id?: string
   userId: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -302,6 +330,8 @@ export type AuthSessionUncheckedCreateInput = {
 
 export type AuthSessionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -315,6 +345,8 @@ export type AuthSessionUpdateInput = {
 export type AuthSessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -327,6 +359,8 @@ export type AuthSessionUncheckedUpdateInput = {
 export type AuthSessionCreateManyInput = {
   id?: string
   userId: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -338,6 +372,8 @@ export type AuthSessionCreateManyInput = {
 
 export type AuthSessionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -350,6 +386,8 @@ export type AuthSessionUpdateManyMutationInput = {
 export type AuthSessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -372,6 +410,8 @@ export type AuthSessionOrderByRelationAggregateInput = {
 export type AuthSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  familyId?: Prisma.SortOrder
+  replacedBySessionId?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -384,6 +424,8 @@ export type AuthSessionCountOrderByAggregateInput = {
 export type AuthSessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  familyId?: Prisma.SortOrder
+  replacedBySessionId?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -396,6 +438,8 @@ export type AuthSessionMaxOrderByAggregateInput = {
 export type AuthSessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  familyId?: Prisma.SortOrder
+  replacedBySessionId?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -449,6 +493,8 @@ export type AuthSessionUncheckedUpdateManyWithoutUserNestedInput = {
 
 export type AuthSessionCreateWithoutUserInput = {
   id?: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -460,6 +506,8 @@ export type AuthSessionCreateWithoutUserInput = {
 
 export type AuthSessionUncheckedCreateWithoutUserInput = {
   id?: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -501,6 +549,8 @@ export type AuthSessionScalarWhereInput = {
   NOT?: Prisma.AuthSessionScalarWhereInput | Prisma.AuthSessionScalarWhereInput[]
   id?: Prisma.UuidFilter<"AuthSession"> | string
   userId?: Prisma.UuidFilter<"AuthSession"> | string
+  familyId?: Prisma.UuidFilter<"AuthSession"> | string
+  replacedBySessionId?: Prisma.UuidNullableFilter<"AuthSession"> | string | null
   refreshTokenHash?: Prisma.StringFilter<"AuthSession"> | string
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuthSession"> | string | null
@@ -512,6 +562,8 @@ export type AuthSessionScalarWhereInput = {
 
 export type AuthSessionCreateManyUserInput = {
   id?: string
+  familyId: string
+  replacedBySessionId?: string | null
   refreshTokenHash: string
   ipAddress?: string | null
   userAgent?: string | null
@@ -523,6 +575,8 @@ export type AuthSessionCreateManyUserInput = {
 
 export type AuthSessionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -534,6 +588,8 @@ export type AuthSessionUpdateWithoutUserInput = {
 
 export type AuthSessionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -545,6 +601,8 @@ export type AuthSessionUncheckedUpdateWithoutUserInput = {
 
 export type AuthSessionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  familyId?: Prisma.StringFieldUpdateOperationsInput | string
+  replacedBySessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refreshTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -559,6 +617,8 @@ export type AuthSessionUncheckedUpdateManyWithoutUserInput = {
 export type AuthSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  familyId?: boolean
+  replacedBySessionId?: boolean
   refreshTokenHash?: boolean
   ipAddress?: boolean
   userAgent?: boolean
@@ -572,6 +632,8 @@ export type AuthSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
 export type AuthSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  familyId?: boolean
+  replacedBySessionId?: boolean
   refreshTokenHash?: boolean
   ipAddress?: boolean
   userAgent?: boolean
@@ -585,6 +647,8 @@ export type AuthSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
 export type AuthSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  familyId?: boolean
+  replacedBySessionId?: boolean
   refreshTokenHash?: boolean
   ipAddress?: boolean
   userAgent?: boolean
@@ -598,6 +662,8 @@ export type AuthSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type AuthSessionSelectScalar = {
   id?: boolean
   userId?: boolean
+  familyId?: boolean
+  replacedBySessionId?: boolean
   refreshTokenHash?: boolean
   ipAddress?: boolean
   userAgent?: boolean
@@ -607,7 +673,7 @@ export type AuthSessionSelectScalar = {
   createdAt?: boolean
 }
 
-export type AuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "refreshTokenHash" | "ipAddress" | "userAgent" | "expiresAt" | "revokedAt" | "lastUsedAt" | "createdAt", ExtArgs["result"]["authSession"]>
+export type AuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "familyId" | "replacedBySessionId" | "refreshTokenHash" | "ipAddress" | "userAgent" | "expiresAt" | "revokedAt" | "lastUsedAt" | "createdAt", ExtArgs["result"]["authSession"]>
 export type AuthSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -626,6 +692,8 @@ export type $AuthSessionPayload<ExtArgs extends runtime.Types.Extensions.Interna
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    familyId: string
+    replacedBySessionId: string | null
     refreshTokenHash: string
     ipAddress: string | null
     userAgent: string | null
@@ -1059,6 +1127,8 @@ export interface Prisma__AuthSessionClient<T, Null = never, ExtArgs extends runt
 export interface AuthSessionFieldRefs {
   readonly id: Prisma.FieldRef<"AuthSession", 'String'>
   readonly userId: Prisma.FieldRef<"AuthSession", 'String'>
+  readonly familyId: Prisma.FieldRef<"AuthSession", 'String'>
+  readonly replacedBySessionId: Prisma.FieldRef<"AuthSession", 'String'>
   readonly refreshTokenHash: Prisma.FieldRef<"AuthSession", 'String'>
   readonly ipAddress: Prisma.FieldRef<"AuthSession", 'String'>
   readonly userAgent: Prisma.FieldRef<"AuthSession", 'String'>

@@ -32,6 +32,7 @@ export type RestaurantMinAggregateOutputType = {
   email: string | null
   phone: string | null
   gstin: string | null
+  logoUrl: string | null
   status: $Enums.RestaurantStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -45,6 +46,7 @@ export type RestaurantMaxAggregateOutputType = {
   email: string | null
   phone: string | null
   gstin: string | null
+  logoUrl: string | null
   status: $Enums.RestaurantStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +60,7 @@ export type RestaurantCountAggregateOutputType = {
   email: number
   phone: number
   gstin: number
+  logoUrl: number
   status: number
   createdAt: number
   updatedAt: number
@@ -73,6 +76,7 @@ export type RestaurantMinAggregateInputType = {
   email?: true
   phone?: true
   gstin?: true
+  logoUrl?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -86,6 +90,7 @@ export type RestaurantMaxAggregateInputType = {
   email?: true
   phone?: true
   gstin?: true
+  logoUrl?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +104,7 @@ export type RestaurantCountAggregateInputType = {
   email?: true
   phone?: true
   gstin?: true
+  logoUrl?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -185,6 +191,7 @@ export type RestaurantGroupByOutputType = {
   email: string | null
   phone: string | null
   gstin: string | null
+  logoUrl: string | null
   status: $Enums.RestaurantStatus
   createdAt: Date
   updatedAt: Date
@@ -219,12 +226,19 @@ export type RestaurantWhereInput = {
   email?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   phone?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   gstin?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   status?: Prisma.EnumRestaurantStatusFilter<"Restaurant"> | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFilter<"Restaurant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Restaurant"> | Date | string
   branches?: Prisma.BranchListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   settings?: Prisma.XOR<Prisma.RestaurantSettingsNullableScalarRelationFilter, Prisma.RestaurantSettingsWhereInput> | null
+  staffInvitations?: Prisma.StaffInvitationListRelationFilter
+  menus?: Prisma.MenuListRelationFilter
+  menuCategories?: Prisma.MenuCategoryListRelationFilter
+  menuItems?: Prisma.MenuItemListRelationFilter
+  customers?: Prisma.CustomerListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }
 
 export type RestaurantOrderByWithRelationInput = {
@@ -235,12 +249,19 @@ export type RestaurantOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   gstin?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   branches?: Prisma.BranchOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   settings?: Prisma.RestaurantSettingsOrderByWithRelationInput
+  staffInvitations?: Prisma.StaffInvitationOrderByRelationAggregateInput
+  menus?: Prisma.MenuOrderByRelationAggregateInput
+  menuCategories?: Prisma.MenuCategoryOrderByRelationAggregateInput
+  menuItems?: Prisma.MenuItemOrderByRelationAggregateInput
+  customers?: Prisma.CustomerOrderByRelationAggregateInput
+  orders?: Prisma.OrderOrderByRelationAggregateInput
 }
 
 export type RestaurantWhereUniqueInput = Prisma.AtLeast<{
@@ -254,12 +275,19 @@ export type RestaurantWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   phone?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   gstin?: Prisma.StringNullableFilter<"Restaurant"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Restaurant"> | string | null
   status?: Prisma.EnumRestaurantStatusFilter<"Restaurant"> | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFilter<"Restaurant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Restaurant"> | Date | string
   branches?: Prisma.BranchListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   settings?: Prisma.XOR<Prisma.RestaurantSettingsNullableScalarRelationFilter, Prisma.RestaurantSettingsWhereInput> | null
+  staffInvitations?: Prisma.StaffInvitationListRelationFilter
+  menus?: Prisma.MenuListRelationFilter
+  menuCategories?: Prisma.MenuCategoryListRelationFilter
+  menuItems?: Prisma.MenuItemListRelationFilter
+  customers?: Prisma.CustomerListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }, "id" | "slug">
 
 export type RestaurantOrderByWithAggregationInput = {
@@ -270,6 +298,7 @@ export type RestaurantOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   gstin?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -289,6 +318,7 @@ export type RestaurantScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   gstin?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Restaurant"> | string | null
   status?: Prisma.EnumRestaurantStatusWithAggregatesFilter<"Restaurant"> | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Restaurant"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Restaurant"> | Date | string
@@ -302,12 +332,19 @@ export type RestaurantCreateInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateInput = {
@@ -318,12 +355,19 @@ export type RestaurantUncheckedCreateInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUpdateInput = {
@@ -334,12 +378,19 @@ export type RestaurantUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateInput = {
@@ -350,12 +401,19 @@ export type RestaurantUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateManyInput = {
@@ -366,6 +424,7 @@ export type RestaurantCreateManyInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -379,6 +438,7 @@ export type RestaurantUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +452,7 @@ export type RestaurantUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +466,7 @@ export type RestaurantCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   gstin?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -418,6 +480,7 @@ export type RestaurantMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   gstin?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -431,6 +494,7 @@ export type RestaurantMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   gstin?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -485,6 +549,20 @@ export type RestaurantUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutMembershipsInput, Prisma.RestaurantUpdateWithoutMembershipsInput>, Prisma.RestaurantUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type RestaurantCreateNestedOneWithoutStaffInvitationsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedCreateWithoutStaffInvitationsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutStaffInvitationsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutStaffInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedCreateWithoutStaffInvitationsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutStaffInvitationsInput
+  upsert?: Prisma.RestaurantUpsertWithoutStaffInvitationsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutStaffInvitationsInput, Prisma.RestaurantUpdateWithoutStaffInvitationsInput>, Prisma.RestaurantUncheckedUpdateWithoutStaffInvitationsInput>
+}
+
 export type RestaurantCreateNestedOneWithoutSettingsInput = {
   create?: Prisma.XOR<Prisma.RestaurantCreateWithoutSettingsInput, Prisma.RestaurantUncheckedCreateWithoutSettingsInput>
   connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutSettingsInput
@@ -499,6 +577,76 @@ export type RestaurantUpdateOneRequiredWithoutSettingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutSettingsInput, Prisma.RestaurantUpdateWithoutSettingsInput>, Prisma.RestaurantUncheckedUpdateWithoutSettingsInput>
 }
 
+export type RestaurantCreateNestedOneWithoutMenusInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenusInput, Prisma.RestaurantUncheckedCreateWithoutMenusInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenusInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutMenusNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenusInput, Prisma.RestaurantUncheckedCreateWithoutMenusInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenusInput
+  upsert?: Prisma.RestaurantUpsertWithoutMenusInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutMenusInput, Prisma.RestaurantUpdateWithoutMenusInput>, Prisma.RestaurantUncheckedUpdateWithoutMenusInput>
+}
+
+export type RestaurantCreateNestedOneWithoutMenuCategoriesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutMenuCategoriesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenuCategoriesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutMenuCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutMenuCategoriesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenuCategoriesInput
+  upsert?: Prisma.RestaurantUpsertWithoutMenuCategoriesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutMenuCategoriesInput, Prisma.RestaurantUpdateWithoutMenuCategoriesInput>, Prisma.RestaurantUncheckedUpdateWithoutMenuCategoriesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutMenuItemsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuItemsInput, Prisma.RestaurantUncheckedCreateWithoutMenuItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenuItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutMenuItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuItemsInput, Prisma.RestaurantUncheckedCreateWithoutMenuItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutMenuItemsInput
+  upsert?: Prisma.RestaurantUpsertWithoutMenuItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutMenuItemsInput, Prisma.RestaurantUpdateWithoutMenuItemsInput>, Prisma.RestaurantUncheckedUpdateWithoutMenuItemsInput>
+}
+
+export type RestaurantCreateNestedOneWithoutCustomersInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutCustomersInput, Prisma.RestaurantUncheckedCreateWithoutCustomersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutCustomersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutCustomersNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutCustomersInput, Prisma.RestaurantUncheckedCreateWithoutCustomersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutCustomersInput
+  upsert?: Prisma.RestaurantUpsertWithoutCustomersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutCustomersInput, Prisma.RestaurantUpdateWithoutCustomersInput>, Prisma.RestaurantUncheckedUpdateWithoutCustomersInput>
+}
+
+export type RestaurantCreateNestedOneWithoutOrdersInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutOrdersInput, Prisma.RestaurantUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutOrdersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutOrdersInput, Prisma.RestaurantUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutOrdersInput
+  upsert?: Prisma.RestaurantUpsertWithoutOrdersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutOrdersInput, Prisma.RestaurantUpdateWithoutOrdersInput>, Prisma.RestaurantUncheckedUpdateWithoutOrdersInput>
+}
+
 export type RestaurantCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -507,11 +655,18 @@ export type RestaurantCreateWithoutBranchesInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutBranchesInput = {
@@ -522,11 +677,18 @@ export type RestaurantUncheckedCreateWithoutBranchesInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutBranchesInput = {
@@ -553,11 +715,18 @@ export type RestaurantUpdateWithoutBranchesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutBranchesInput = {
@@ -568,11 +737,18 @@ export type RestaurantUncheckedUpdateWithoutBranchesInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutMembershipsInput = {
@@ -583,11 +759,18 @@ export type RestaurantCreateWithoutMembershipsInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutMembershipsInput = {
@@ -598,11 +781,18 @@ export type RestaurantUncheckedCreateWithoutMembershipsInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
   settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutMembershipsInput = {
@@ -629,11 +819,18 @@ export type RestaurantUpdateWithoutMembershipsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutMembershipsInput = {
@@ -644,11 +841,122 @@ export type RestaurantUncheckedUpdateWithoutMembershipsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
   settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutStaffInvitationsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutStaffInvitationsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutStaffInvitationsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedCreateWithoutStaffInvitationsInput>
+}
+
+export type RestaurantUpsertWithoutStaffInvitationsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedUpdateWithoutStaffInvitationsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedCreateWithoutStaffInvitationsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutStaffInvitationsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutStaffInvitationsInput, Prisma.RestaurantUncheckedUpdateWithoutStaffInvitationsInput>
+}
+
+export type RestaurantUpdateWithoutStaffInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutStaffInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutSettingsInput = {
@@ -659,11 +967,18 @@ export type RestaurantCreateWithoutSettingsInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutSettingsInput = {
@@ -674,11 +989,18 @@ export type RestaurantUncheckedCreateWithoutSettingsInput = {
   email?: string | null
   phone?: string | null
   gstin?: string | null
+  logoUrl?: string | null
   status?: $Enums.RestaurantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutSettingsInput = {
@@ -705,11 +1027,18 @@ export type RestaurantUpdateWithoutSettingsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutSettingsInput = {
@@ -720,11 +1049,538 @@ export type RestaurantUncheckedUpdateWithoutSettingsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutMenusInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutMenusInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutMenusInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenusInput, Prisma.RestaurantUncheckedCreateWithoutMenusInput>
+}
+
+export type RestaurantUpsertWithoutMenusInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenusInput, Prisma.RestaurantUncheckedUpdateWithoutMenusInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenusInput, Prisma.RestaurantUncheckedCreateWithoutMenusInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutMenusInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenusInput, Prisma.RestaurantUncheckedUpdateWithoutMenusInput>
+}
+
+export type RestaurantUpdateWithoutMenusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutMenusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutMenuCategoriesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutMenuCategoriesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutMenuCategoriesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutMenuCategoriesInput>
+}
+
+export type RestaurantUpsertWithoutMenuCategoriesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedUpdateWithoutMenuCategoriesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutMenuCategoriesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutMenuCategoriesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenuCategoriesInput, Prisma.RestaurantUncheckedUpdateWithoutMenuCategoriesInput>
+}
+
+export type RestaurantUpdateWithoutMenuCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutMenuCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutMenuItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutMenuItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutMenuItemsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuItemsInput, Prisma.RestaurantUncheckedCreateWithoutMenuItemsInput>
+}
+
+export type RestaurantUpsertWithoutMenuItemsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenuItemsInput, Prisma.RestaurantUncheckedUpdateWithoutMenuItemsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutMenuItemsInput, Prisma.RestaurantUncheckedCreateWithoutMenuItemsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutMenuItemsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutMenuItemsInput, Prisma.RestaurantUncheckedUpdateWithoutMenuItemsInput>
+}
+
+export type RestaurantUpdateWithoutMenuItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutMenuItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutCustomersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutCustomersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutCustomersInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutCustomersInput, Prisma.RestaurantUncheckedCreateWithoutCustomersInput>
+}
+
+export type RestaurantUpsertWithoutCustomersInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutCustomersInput, Prisma.RestaurantUncheckedUpdateWithoutCustomersInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutCustomersInput, Prisma.RestaurantUncheckedCreateWithoutCustomersInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutCustomersInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutCustomersInput, Prisma.RestaurantUncheckedUpdateWithoutCustomersInput>
+}
+
+export type RestaurantUpdateWithoutCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutOrdersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutOrdersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutOrdersInput, Prisma.RestaurantUncheckedCreateWithoutOrdersInput>
+}
+
+export type RestaurantUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutOrdersInput, Prisma.RestaurantUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutOrdersInput, Prisma.RestaurantUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutOrdersInput, Prisma.RestaurantUncheckedUpdateWithoutOrdersInput>
+}
+
+export type RestaurantUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 
@@ -735,11 +1591,23 @@ export type RestaurantUncheckedUpdateWithoutSettingsInput = {
 export type RestaurantCountOutputType = {
   branches: number
   memberships: number
+  staffInvitations: number
+  menus: number
+  menuCategories: number
+  menuItems: number
+  customers: number
+  orders: number
 }
 
 export type RestaurantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | RestaurantCountOutputTypeCountBranchesArgs
   memberships?: boolean | RestaurantCountOutputTypeCountMembershipsArgs
+  staffInvitations?: boolean | RestaurantCountOutputTypeCountStaffInvitationsArgs
+  menus?: boolean | RestaurantCountOutputTypeCountMenusArgs
+  menuCategories?: boolean | RestaurantCountOutputTypeCountMenuCategoriesArgs
+  menuItems?: boolean | RestaurantCountOutputTypeCountMenuItemsArgs
+  customers?: boolean | RestaurantCountOutputTypeCountCustomersArgs
+  orders?: boolean | RestaurantCountOutputTypeCountOrdersArgs
 }
 
 /**
@@ -766,6 +1634,48 @@ export type RestaurantCountOutputTypeCountMembershipsArgs<ExtArgs extends runtim
   where?: Prisma.MembershipWhereInput
 }
 
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountStaffInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffInvitationWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountMenusArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MenuWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountMenuCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MenuCategoryWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountMenuItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MenuItemWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderWhereInput
+}
+
 
 export type RestaurantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -775,12 +1685,19 @@ export type RestaurantSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   email?: boolean
   phone?: boolean
   gstin?: boolean
+  logoUrl?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   branches?: boolean | Prisma.Restaurant$branchesArgs<ExtArgs>
   memberships?: boolean | Prisma.Restaurant$membershipsArgs<ExtArgs>
   settings?: boolean | Prisma.Restaurant$settingsArgs<ExtArgs>
+  staffInvitations?: boolean | Prisma.Restaurant$staffInvitationsArgs<ExtArgs>
+  menus?: boolean | Prisma.Restaurant$menusArgs<ExtArgs>
+  menuCategories?: boolean | Prisma.Restaurant$menuCategoriesArgs<ExtArgs>
+  menuItems?: boolean | Prisma.Restaurant$menuItemsArgs<ExtArgs>
+  customers?: boolean | Prisma.Restaurant$customersArgs<ExtArgs>
+  orders?: boolean | Prisma.Restaurant$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.RestaurantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["restaurant"]>
 
@@ -792,6 +1709,7 @@ export type RestaurantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   email?: boolean
   phone?: boolean
   gstin?: boolean
+  logoUrl?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -805,6 +1723,7 @@ export type RestaurantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   email?: boolean
   phone?: boolean
   gstin?: boolean
+  logoUrl?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -818,16 +1737,23 @@ export type RestaurantSelectScalar = {
   email?: boolean
   phone?: boolean
   gstin?: boolean
+  logoUrl?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RestaurantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "legalName" | "slug" | "email" | "phone" | "gstin" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurant"]>
+export type RestaurantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "legalName" | "slug" | "email" | "phone" | "gstin" | "logoUrl" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurant"]>
 export type RestaurantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | Prisma.Restaurant$branchesArgs<ExtArgs>
   memberships?: boolean | Prisma.Restaurant$membershipsArgs<ExtArgs>
   settings?: boolean | Prisma.Restaurant$settingsArgs<ExtArgs>
+  staffInvitations?: boolean | Prisma.Restaurant$staffInvitationsArgs<ExtArgs>
+  menus?: boolean | Prisma.Restaurant$menusArgs<ExtArgs>
+  menuCategories?: boolean | Prisma.Restaurant$menuCategoriesArgs<ExtArgs>
+  menuItems?: boolean | Prisma.Restaurant$menuItemsArgs<ExtArgs>
+  customers?: boolean | Prisma.Restaurant$customersArgs<ExtArgs>
+  orders?: boolean | Prisma.Restaurant$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.RestaurantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RestaurantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -839,6 +1765,12 @@ export type $RestaurantPayload<ExtArgs extends runtime.Types.Extensions.Internal
     branches: Prisma.$BranchPayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     settings: Prisma.$RestaurantSettingsPayload<ExtArgs> | null
+    staffInvitations: Prisma.$StaffInvitationPayload<ExtArgs>[]
+    menus: Prisma.$MenuPayload<ExtArgs>[]
+    menuCategories: Prisma.$MenuCategoryPayload<ExtArgs>[]
+    menuItems: Prisma.$MenuItemPayload<ExtArgs>[]
+    customers: Prisma.$CustomerPayload<ExtArgs>[]
+    orders: Prisma.$OrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -848,6 +1780,7 @@ export type $RestaurantPayload<ExtArgs extends runtime.Types.Extensions.Internal
     email: string | null
     phone: string | null
     gstin: string | null
+    logoUrl: string | null
     status: $Enums.RestaurantStatus
     createdAt: Date
     updatedAt: Date
@@ -1248,6 +2181,12 @@ export interface Prisma__RestaurantClient<T, Null = never, ExtArgs extends runti
   branches<T extends Prisma.Restaurant$branchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.Restaurant$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settings<T extends Prisma.Restaurant$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$settingsArgs<ExtArgs>>): Prisma.Prisma__RestaurantSettingsClient<runtime.Types.Result.GetResult<Prisma.$RestaurantSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  staffInvitations<T extends Prisma.Restaurant$staffInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$staffInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  menus<T extends Prisma.Restaurant$menusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$menusArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  menuCategories<T extends Prisma.Restaurant$menuCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$menuCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  menuItems<T extends Prisma.Restaurant$menuItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$menuItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customers<T extends Prisma.Restaurant$customersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$customersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orders<T extends Prisma.Restaurant$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1284,6 +2223,7 @@ export interface RestaurantFieldRefs {
   readonly email: Prisma.FieldRef<"Restaurant", 'String'>
   readonly phone: Prisma.FieldRef<"Restaurant", 'String'>
   readonly gstin: Prisma.FieldRef<"Restaurant", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"Restaurant", 'String'>
   readonly status: Prisma.FieldRef<"Restaurant", 'RestaurantStatus'>
   readonly createdAt: Prisma.FieldRef<"Restaurant", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Restaurant", 'DateTime'>
@@ -1744,6 +2684,150 @@ export type Restaurant$settingsArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.RestaurantSettingsInclude<ExtArgs> | null
   where?: Prisma.RestaurantSettingsWhereInput
+}
+
+/**
+ * Restaurant.staffInvitations
+ */
+export type Restaurant$staffInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffInvitation
+   */
+  select?: Prisma.StaffInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffInvitation
+   */
+  omit?: Prisma.StaffInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffInvitationInclude<ExtArgs> | null
+  where?: Prisma.StaffInvitationWhereInput
+  orderBy?: Prisma.StaffInvitationOrderByWithRelationInput | Prisma.StaffInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.StaffInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffInvitationScalarFieldEnum | Prisma.StaffInvitationScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.menus
+ */
+export type Restaurant$menusArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Menu
+   */
+  select?: Prisma.MenuSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Menu
+   */
+  omit?: Prisma.MenuOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MenuInclude<ExtArgs> | null
+  where?: Prisma.MenuWhereInput
+  orderBy?: Prisma.MenuOrderByWithRelationInput | Prisma.MenuOrderByWithRelationInput[]
+  cursor?: Prisma.MenuWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MenuScalarFieldEnum | Prisma.MenuScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.menuCategories
+ */
+export type Restaurant$menuCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MenuCategory
+   */
+  select?: Prisma.MenuCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MenuCategory
+   */
+  omit?: Prisma.MenuCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MenuCategoryInclude<ExtArgs> | null
+  where?: Prisma.MenuCategoryWhereInput
+  orderBy?: Prisma.MenuCategoryOrderByWithRelationInput | Prisma.MenuCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.MenuCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MenuCategoryScalarFieldEnum | Prisma.MenuCategoryScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.menuItems
+ */
+export type Restaurant$menuItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MenuItem
+   */
+  select?: Prisma.MenuItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MenuItem
+   */
+  omit?: Prisma.MenuItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MenuItemInclude<ExtArgs> | null
+  where?: Prisma.MenuItemWhereInput
+  orderBy?: Prisma.MenuItemOrderByWithRelationInput | Prisma.MenuItemOrderByWithRelationInput[]
+  cursor?: Prisma.MenuItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MenuItemScalarFieldEnum | Prisma.MenuItemScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.customers
+ */
+export type Restaurant$customersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Customer
+   */
+  select?: Prisma.CustomerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Customer
+   */
+  omit?: Prisma.CustomerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerInclude<ExtArgs> | null
+  where?: Prisma.CustomerWhereInput
+  orderBy?: Prisma.CustomerOrderByWithRelationInput | Prisma.CustomerOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerScalarFieldEnum | Prisma.CustomerScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.orders
+ */
+export type Restaurant$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Order
+   */
+  select?: Prisma.OrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Order
+   */
+  omit?: Prisma.OrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderInclude<ExtArgs> | null
+  where?: Prisma.OrderWhereInput
+  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
+  cursor?: Prisma.OrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
 }
 
 /**

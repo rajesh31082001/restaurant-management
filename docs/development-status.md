@@ -1,0 +1,25 @@
+# Development Status
+
+- **Current Phase**: Phase 6 – Customer Ordering Application (Complete)
+- **Completed Phases**:
+  - Phase 1 – Project Foundation
+  - Phase 2 – Authentication and Multi-Tenancy
+  - Phase 3 – Restaurant and Branch Management
+  - Phase 4 – Menu Management
+  - Phase 5 – Table Management and QR System
+  - Phase 6 – Customer Ordering Application
+- **Completed Features**:
+  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches, Invitations, Menu, Tables/QR, and Customer QR Ordering (`POST/GET /api/v1/qr/resolve/:token/orders`, `waiter-call`, `bill-request`) with backend price validation, idempotency keys, snapshot items, and WhatsApp consent persistence
+  - Customer Web PWA (`@restro/customer-web`): React + TypeScript + Vite + Tailwind CSS + React Router + TanStack Query + Zustand mobile-first ordering app
+- **Pending Features**:
+  - Phase 7: Order Management and Kitchen Display System (KDS state machine, kitchen tickets, stations, Socket.IO real-time updates)
+  - Phases 8–14: Staff Ops, Billing/GST/Payments, WhatsApp Business Cloud API, Inventory, Reporting/Google Sheets, Feedback, Production Launch
+- **Database Migrations**:
+  - `20261214170458_init_core_schema` (applied)
+  - `20261214175059_add_phase2_auth_tokens_and_session_families` (applied)
+  - `20261214180109_add_phase3_restaurant_branch_and_invitations` (applied)
+  - `20261214180743_add_phase4_menu_management` (applied)
+  - `20261214182125_add_phase5_tables_and_qr` (applied)
+  - `20261214182738_add_phase6_customer_orders_and_waiter_calls` (applied)
+- **Next Development Task**:
+  - Begin Phase 7 – Order Management and Kitchen Display System (staff/kitchen order status workflow `PLACED -> ACCEPTED -> PREPARING -> READY -> SERVED -> COMPLETED`, kitchen tickets/stations, and real-time Socket.IO branch-scoped updates).

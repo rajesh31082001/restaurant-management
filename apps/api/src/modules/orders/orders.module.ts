@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { MenuModule } from '../menu/menu.module.js';
+import { TablesModule } from '../tables/tables.module.js';
+import { CustomerOrdersController } from './customer-orders.controller.js';
+import { OrdersService } from './orders.service.js';
+
+@Module({
+  imports: [TablesModule, MenuModule],
+  controllers: [CustomerOrdersController],
+  providers: [OrdersService],
+  exports: [OrdersService],
+})
+export class OrdersModule {}

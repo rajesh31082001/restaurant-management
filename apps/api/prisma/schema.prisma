@@ -50,6 +50,98 @@ enum BranchRole {
   INVENTORY_MANAGER
 }
 
+enum AuthTokenType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum DietaryType {
+  VEG
+  NON_VEG
+  EGG
+  VEGAN
+}
+
+enum SpiceLevel {
+  NONE
+  MILD
+  MEDIUM
+  HOT
+  EXTRA_HOT
+}
+
+enum AllergenType {
+  GLUTEN
+  DAIRY
+  NUTS
+  PEANUTS
+  SOY
+  EGGS
+  FISH
+  SHELLFISH
+  SESAME
+  MUSTARD
+  SULFITES
+}
+
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  CLEANING
+  OUT_OF_SERVICE
+}
+
+enum TableSessionStatus {
+  OPEN
+  BILL_REQUESTED
+  CLOSED
+}
+
+enum ConsentChannel {
+  WHATSAPP
+  SMS
+  EMAIL
+}
+
+enum ConsentPurpose {
+  ORDER_UPDATES
+  RECEIPTS
+  MARKETING
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  READY
+  SERVED
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+enum OrderItemStatus {
+  PLACED
+  PREPARING
+  READY
+  SERVED
+  CANCELLED
+}
+
+enum WaiterCallStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
 // --------------------------------
 // RESTAURANTS
 // --------------------------------
@@ -60,18 +152,25 @@ model Restaurant {
   legalName String? @db.VarChar(200)
   slug      String  @unique @db.VarChar(100)
 
-  email String? @db.VarChar(255)
-  phone String? @db.VarChar(20)
-  gstin String? @db.VarChar(15)
+  email   String? @db.VarChar(255)
+  phone   String? @db.VarChar(20)
+  gstin   String? @db.VarChar(15)
+  logoUrl String? @db.VarChar(500)
 
   status RestaurantStatus @default(PENDING)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  branches    Branch[]
-  memberships Membership[]
-  settings    RestaurantSettings?
+  branches         Branch[]
+  memberships      Membership[]
+  settings         RestaurantSettings?
+  staffInvitations StaffInvitation[]
+  menus            Menu[]
+  menuCategories   MenuCategory[]
+  menuItems        MenuItem[]
+  customers        Customer[]
+  orders           Order[]
 
   @@index([status])
   @@map("restaurants")
@@ -108,7 +207,13 @@ model Branch {
 
   restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
 
-  branchMemberships BranchMembership[]
+  branchMemberships  BranchMembership[]
+  operatingHours     BranchOperatingHour[]
+  invitationBranches StaffInvitationBranch[]
+  menuAvailabilities MenuItemBranchAvailability[]
+  tables             RestaurantTable[]
+  orders             Order[]
+  waiterCalls        WaiterCall[]
 
   @@unique([restaurantId, code])
   @@unique([id, restaurantId])
@@ -141,8 +246,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  memberships Membership[]
-  sessions    AuthSession[]
+  memberships        Membership[]
+  sessions           AuthSession[]
+  authTokens         AuthToken[]
+  sentInvitations    StaffInvitation[] @relation("InvitedByUser")
 
   @@index([status])
   @@map("users")
@@ -213,7 +320,9 @@ model BranchMembership {
 model AuthSession {
   id String @id @default(uuid()) @db.Uuid
 
-  userId String @db.Uuid
+  userId              String  @db.Uuid
+  familyId            String  @db.Uuid
+  replacedBySessionId String? @db.Uuid
 
   refreshTokenHash String @unique @db.VarChar(255)
 
@@ -229,8 +338,109 @@ model AuthSession {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, revokedAt])
+  @@index([familyId, revokedAt])
   @@index([expiresAt])
   @@map("auth_sessions")
+}
+
+// --------------------------------
+// AUTH TOKENS (VERIFICATION / RESET)
+// --------------------------------
+
+model AuthToken {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @db.Uuid
+
+  type      AuthTokenType
+  tokenHash String        @unique @db.VarChar(255)
+
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type, usedAt])
+  @@index([expiresAt])
+  @@map("auth_tokens")
+}
+
+// --------------------------------
+// BRANCH OPERATING HOURS
+// --------------------------------
+
+model BranchOperatingHour {
+  id String @id @default(uuid()) @db.Uuid
+
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+
+  dayOfWeek Int     @db.SmallInt
+  openTime  String? @db.VarChar(5)
+  closeTime String? @db.VarChar(5)
+  isClosed  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch Branch @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([branchId, dayOfWeek])
+  @@index([restaurantId, branchId])
+  @@map("branch_operating_hours")
+}
+
+// --------------------------------
+// STAFF INVITATIONS
+// --------------------------------
+
+model StaffInvitation {
+  id String @id @default(uuid()) @db.Uuid
+
+  restaurantId    String @db.Uuid
+  invitedByUserId String @db.Uuid
+
+  email      String      @db.VarChar(320)
+  tenantRole TenantRole?
+
+  tokenHash String           @unique @db.VarChar(255)
+  status    InvitationStatus @default(PENDING)
+
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  revokedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  invitedBy  User       @relation("InvitedByUser", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+
+  branchAssignments StaffInvitationBranch[]
+
+  @@unique([id, restaurantId])
+  @@index([restaurantId, email, status])
+  @@index([expiresAt])
+  @@map("staff_invitations")
+}
+
+model StaffInvitationBranch {
+  id String @id @default(uuid()) @db.Uuid
+
+  invitationId String @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+
+  role BranchRole
+
+  invitation StaffInvitation @relation(fields: [invitationId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  branch     Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([invitationId, branchId])
+  @@index([restaurantId, branchId])
+  @@map("staff_invitation_branches")
 }
 
 // --------------------------------
@@ -284,4 +494,455 @@ model AuditLog {
   @@index([branchId, createdAt])
   @@index([actorUserId, createdAt])
   @@map("audit_logs")
+}
+
+// --------------------------------
+// MENU MANAGEMENT
+// --------------------------------
+
+model Menu {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+
+  name        String  @db.VarChar(120)
+  description String? @db.VarChar(500)
+
+  isDefault    Boolean   @default(false)
+  isPublished  Boolean   @default(false)
+  publishedAt  DateTime?
+  displayOrder Int       @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categories MenuCategory[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, name])
+  @@index([restaurantId, isPublished])
+  @@map("menus")
+}
+
+model MenuCategory {
+  id           String  @id @default(uuid()) @db.Uuid
+  restaurantId String  @db.Uuid
+  menuId       String? @db.Uuid
+
+  name        String  @db.VarChar(120)
+  description String? @db.VarChar(500)
+
+  displayOrder Int     @default(0)
+  isActive     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  menu       Menu?      @relation(fields: [menuId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
+  items      MenuItem[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, name])
+  @@index([restaurantId, isActive, displayOrder])
+  @@map("menu_categories")
+}
+
+model MenuItem {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  categoryId   String @db.Uuid
+
+  name        String  @db.VarChar(150)
+  description String? @db.VarChar(1000)
+
+  basePrice Decimal @db.Decimal(10, 2)
+
+  dietaryType     DietaryType @default(VEG)
+  spiceLevel      SpiceLevel  @default(NONE)
+  prepTimeMinutes Int?
+
+  isPublished  Boolean   @default(false)
+  publishedAt  DateTime?
+  isActive     Boolean   @default(true)
+  displayOrder Int       @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  category   MenuCategory @relation(fields: [categoryId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  variants           MenuItemVariant[]
+  addons             MenuItemAddon[]
+  images             MenuItemImage[]
+  allergens          MenuItemAllergen[]
+  branchAvailability MenuItemBranchAvailability[]
+
+  @@unique([id, restaurantId])
+  @@index([restaurantId, categoryId, isPublished, isActive])
+  @@map("menu_items")
+}
+
+model MenuItemVariant {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  menuItemId   String @db.Uuid
+
+  name         String  @db.VarChar(80)
+  price        Decimal @db.Decimal(10, 2)
+  isDefault    Boolean @default(false)
+  isAvailable  Boolean @default(true)
+  displayOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([menuItemId, name])
+  @@index([restaurantId, menuItemId])
+  @@map("menu_item_variants")
+}
+
+model MenuItemAddon {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  menuItemId   String @db.Uuid
+
+  name         String  @db.VarChar(100)
+  price        Decimal @db.Decimal(10, 2)
+  isAvailable  Boolean @default(true)
+  maxQuantity  Int     @default(5)
+  displayOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([menuItemId, name])
+  @@index([restaurantId, menuItemId])
+  @@map("menu_item_addons")
+}
+
+model MenuItemImage {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  menuItemId   String @db.Uuid
+
+  url          String  @db.VarChar(500)
+  altText      String? @db.VarChar(200)
+  isPrimary    Boolean @default(false)
+  displayOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, menuItemId])
+  @@map("menu_item_images")
+}
+
+model MenuItemAllergen {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  menuItemId   String @db.Uuid
+
+  allergen AllergenType
+  notes    String?      @db.VarChar(200)
+
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([menuItemId, allergen])
+  @@index([restaurantId, menuItemId])
+  @@map("menu_item_allergens")
+}
+
+model MenuItemBranchAvailability {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+  menuItemId   String @db.Uuid
+
+  isAvailable   Boolean  @default(true)
+  isSoldOut     Boolean  @default(false)
+  priceOverride Decimal? @db.Decimal(10, 2)
+
+  updatedAt DateTime @updatedAt
+
+  branch   Branch   @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([branchId, menuItemId])
+  @@index([restaurantId, branchId, isAvailable, isSoldOut])
+  @@map("menu_item_availability")
+}
+
+// --------------------------------
+// TABLES, QR TOKENS & SESSIONS
+// --------------------------------
+
+model RestaurantTable {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+
+  tableNumber String      @db.VarChar(30)
+  label       String?     @db.VarChar(100)
+  capacity    Int         @default(4)
+  floorArea   String?     @db.VarChar(80)
+  status      TableStatus @default(AVAILABLE)
+  isActive    Boolean     @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch   Branch         @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  qrTokens TableQrToken[]
+  sessions TableSession[]
+  orders   Order[]
+  waiterCalls WaiterCall[]
+
+  @@unique([branchId, tableNumber])
+  @@unique([id, restaurantId])
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, status, isActive])
+  @@map("restaurant_tables")
+}
+
+model TableQrToken {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+  tableId      String @db.Uuid
+
+  token           String    @unique @db.VarChar(128)
+  isActive        Boolean   @default(true)
+  expiresAt       DateTime?
+  revokedAt       DateTime?
+  lastScannedAt   DateTime?
+  createdByUserId String?   @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  table RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, branchId, tableId, isActive])
+  @@map("table_qr_tokens")
+}
+
+model TableSession {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+  tableId      String @db.Uuid
+
+  status           TableSessionStatus @default(OPEN)
+  guestCount       Int?
+  customerPhone    String?            @db.VarChar(20)
+  notes            String?            @db.VarChar(500)
+  openedByUserId   String?            @db.Uuid
+  assignedWaiterId String?            @db.Uuid
+  openedAt         DateTime           @default(now())
+  closedAt         DateTime?
+  closedByUserId   String?            @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  table RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Cascade)
+  orders      Order[]
+  waiterCalls WaiterCall[]
+
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, status])
+  @@index([tableId, status])
+  @@map("table_sessions")
+}
+
+// --------------------------------
+// CUSTOMERS & CONSENTS
+// --------------------------------
+
+model Customer {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+
+  name           String? @db.VarChar(150)
+  phone          String  @db.VarChar(20)
+  whatsappNumber String? @db.VarChar(20)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant        @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  consents   CustomerConsent[]
+  orders     Order[]
+
+  @@unique([restaurantId, phone])
+  @@unique([id, restaurantId])
+  @@map("customers")
+}
+
+model CustomerConsent {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  customerId   String @db.Uuid
+
+  channel   ConsentChannel
+  purpose   ConsentPurpose
+  isGranted Boolean        @default(false)
+  source    String?        @db.VarChar(60)
+  grantedAt DateTime?
+  revokedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([customerId, channel, purpose])
+  @@index([restaurantId, customerId])
+  @@map("customer_consents")
+}
+
+// --------------------------------
+// ORDERS & WAITER CALLS
+// --------------------------------
+
+model Order {
+  id             String  @id @default(uuid()) @db.Uuid
+  restaurantId   String  @db.Uuid
+  branchId       String  @db.Uuid
+  tableId        String  @db.Uuid
+  tableSessionId String  @db.Uuid
+  customerId     String? @db.Uuid
+
+  orderNumber    String      @db.VarChar(40)
+  idempotencyKey String      @db.VarChar(120)
+  status         OrderStatus @default(PLACED)
+
+  subtotalAmount Decimal @db.Decimal(10, 2)
+  discountAmount Decimal @default(0) @db.Decimal(10, 2)
+  taxAmount      Decimal @default(0) @db.Decimal(10, 2)
+  totalAmount    Decimal @db.Decimal(10, 2)
+  currency       String  @default("INR") @db.VarChar(3)
+
+  specialInstructions String? @db.VarChar(500)
+  customerWhatsapp    String? @db.VarChar(20)
+
+  placedAt    DateTime  @default(now())
+  acceptedAt  DateTime?
+  preparingAt DateTime?
+  readyAt     DateTime?
+  servedAt    DateTime?
+  completedAt DateTime?
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant   Restaurant      @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch       Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  table        RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  tableSession TableSession    @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  customer     Customer?       @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
+
+  items         OrderItem[]
+  statusHistory OrderStatusHistory[]
+
+  @@unique([branchId, idempotencyKey])
+  @@unique([branchId, orderNumber])
+  @@unique([id, restaurantId])
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, status, placedAt])
+  @@index([tableSessionId, placedAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String  @id @default(uuid()) @db.Uuid
+  restaurantId String  @db.Uuid
+  orderId      String  @db.Uuid
+  menuItemId   String  @db.Uuid
+  variantId    String? @db.Uuid
+
+  itemName    String  @db.VarChar(150)
+  variantName String? @db.VarChar(80)
+  quantity    Int
+  unitPrice   Decimal @db.Decimal(10, 2)
+  totalPrice  Decimal @db.Decimal(10, 2)
+
+  specialInstructions String?         @db.VarChar(300)
+  status              OrderItemStatus @default(PLACED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order  Order            @relation(fields: [orderId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  addons OrderItemAddon[]
+
+  @@unique([id, restaurantId])
+  @@index([restaurantId, orderId])
+  @@map("order_items")
+}
+
+model OrderItemAddon {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  orderItemId  String @db.Uuid
+  addonId      String @db.Uuid
+
+  addonName  String  @db.VarChar(100)
+  quantity   Int
+  unitPrice  Decimal @db.Decimal(10, 2)
+  totalPrice Decimal @db.Decimal(10, 2)
+
+  orderItem OrderItem @relation(fields: [orderItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, orderItemId])
+  @@map("order_item_addons")
+}
+
+model OrderStatusHistory {
+  id              String       @id @default(uuid()) @db.Uuid
+  restaurantId    String       @db.Uuid
+  orderId         String       @db.Uuid
+  fromStatus      OrderStatus?
+  toStatus        OrderStatus
+  changedByUserId String?      @db.Uuid
+  reason          String?      @db.VarChar(300)
+  createdAt       DateTime     @default(now())
+
+  order Order @relation(fields: [orderId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, orderId, createdAt])
+  @@map("order_status_history")
+}
+
+model WaiterCall {
+  id             String @id @default(uuid()) @db.Uuid
+  restaurantId   String @db.Uuid
+  branchId       String @db.Uuid
+  tableId        String @db.Uuid
+  tableSessionId String @db.Uuid
+
+  reason               String?          @db.VarChar(150)
+  status               WaiterCallStatus @default(OPEN)
+  acknowledgedByUserId String?          @db.Uuid
+  acknowledgedAt       DateTime?
+  resolvedByUserId     String?          @db.Uuid
+  resolvedAt           DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch       Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  table        RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  tableSession TableSession    @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+
+  @@index([restaurantId, branchId, status, createdAt])
+  @@map("waiter_calls")
 }

@@ -1,0 +1,323 @@
+import { randomUUID } from 'node:crypto';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { Test, TestingModule } from '@nestjs/testing';
+import request from 'supertest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { AppModule } from '../src/app.module.js';
+import { configureApp } from '../src/common/bootstrap/configure-app.js';
+import { PasswordHasher } from '../src/common/security/password-hasher.service.js';
+import { PrismaService } from '../src/database/prisma.service.js';
+import {
+  OrderStatus,
+  TableSessionStatus,
+  WaiterCallStatus,
+} from '../src/generated/prisma/enums.js';
+
+describe('Phase 6 Customer QR Ordering (e2e)', () => {
+  let app: NestExpressApplication;
+  let prisma: PrismaService;
+
+  const runId = randomUUID().slice(0, 8);
+  const createdUserIds: string[] = [];
+  const createdRestaurantIds: string[] = [];
+
+  let ownerAToken: string;
+  let restaurantAId: string;
+  let restaurantBId: string;
+  let branchAId: string;
+  let tableAId: string;
+  let qrTokenA: string;
+
+  let itemId: string;
+  let variantId: string;
+  let addonId: string;
+  let soldOutItemId: string;
+  let otherRestaurantItemId: string;
+
+  beforeAll(async () => {
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
+    })
+      .overrideProvider(PasswordHasher)
+      .useValue(
+        new PasswordHasher({ memoryCost: 1024, timeCost: 1, parallelism: 1 }),
+      )
+      .compile();
+
+    app = moduleFixture.createNestApplication<NestExpressApplication>();
+    configureApp(app);
+    await app.init();
+
+    prisma = app.get(PrismaService);
+  });
+
+  afterAll(async () => {
+    if (createdRestaurantIds.length > 0) {
+      await prisma.waiterCall.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.order.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.customer.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.tableSession.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.tableQrToken.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.restaurantTable.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.menuItem.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.menuCategory.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.branch.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.membership.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.restaurant.deleteMany({
+        where: { id: { in: createdRestaurantIds } },
+      });
+    }
+    if (createdUserIds.length > 0) {
+      await prisma.auditLog.deleteMany({
+        where: { actorUserId: { in: createdUserIds } },
+      });
+      await prisma.user.deleteMany({
+        where: { id: { in: createdUserIds } },
+      });
+    }
+    await app.close();
+  });
+
+  it('sets up restaurant menu, table QR, and second restaurant isolation target', async () => {
+    const regA = await request(app.getHttpServer())
+      .post('/api/v1/auth/register-restaurant')
+      .send({
+        name: 'QR Customer Owner A',
+        email: `p6-owner-a-${runId}@example.com`,
+        password: 'OwnerAPassword#123',
+        restaurantName: `QR Diner ${runId}`,
+      })
+      .expect(201);
+
+    ownerAToken = regA.body.tokens.accessToken;
+    restaurantAId = regA.body.restaurant.id;
+    branchAId = regA.body.branch.id;
+    createdUserIds.push(regA.body.user.id);
+    createdRestaurantIds.push(restaurantAId);
+
+    const regB = await request(app.getHttpServer())
+      .post('/api/v1/auth/register-restaurant')
+      .send({
+        name: 'QR Customer Owner B',
+        email: `p6-owner-b-${runId}@example.com`,
+        password: 'OwnerBPassword#123',
+        restaurantName: `QR Other ${runId}`,
+      })
+      .expect(201);
+
+    restaurantBId = regB.body.restaurant.id;
+    const ownerBToken = regB.body.tokens.accessToken;
+    createdUserIds.push(regB.body.user.id);
+    createdRestaurantIds.push(restaurantBId);
+
+    const catA = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/categories`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({ name: 'Bowls' })
+      .expect(201);
+
+    const itemRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/items`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        categoryId: catA.body.id,
+        name: 'Paneer Tikka Bowl',
+        basePrice: 250,
+        isPublished: true,
+        variants: [{ name: 'Large', price: 320, isDefault: false }],
+        addons: [{ name: 'Extra Paneer', price: 60, maxQuantity: 3 }],
+      })
+      .expect(201);
+
+    itemId = itemRes.body.id;
+    variantId = itemRes.body.variants[0].id;
+    addonId = itemRes.body.addons[0].id;
+
+    const soldOutRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/items`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        categoryId: catA.body.id,
+        name: 'Sold Out Item',
+        basePrice: 150,
+        isPublished: true,
+      })
+      .expect(201);
+    soldOutItemId = soldOutRes.body.id;
+
+    await request(app.getHttpServer())
+      .patch(
+        `/api/v1/branches/${branchAId}/menu/items/${soldOutItemId}/availability`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({ isSoldOut: true })
+      .expect(200);
+
+    const catB = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantBId}/menu/categories`)
+      .set('Authorization', `Bearer ${ownerBToken}`)
+      .send({ name: 'Other Bowls' })
+      .expect(201);
+
+    const itemB = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantBId}/menu/items`)
+      .set('Authorization', `Bearer ${ownerBToken}`)
+      .send({
+        categoryId: catB.body.id,
+        name: 'Other Restro Dish',
+        basePrice: 100,
+        isPublished: true,
+      })
+      .expect(201);
+    otherRestaurantItemId = itemB.body.id;
+
+    const tableRes = await request(app.getHttpServer())
+      .post(`/api/v1/branches/${branchAId}/tables`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({ tableNumber: 'T-05', capacity: 4 })
+      .expect(201);
+    tableAId = tableRes.body.id;
+    qrTokenA = tableRes.body.activeQr.token;
+  });
+
+  it('calculates totals server-side, blocks tampered fields/sold-out/cross-tenant items, handles idempotency, and preserves price snapshots', async () => {
+    // Rejects arbitrary restaurantId / price injection via forbidNonWhitelisted
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-tamper-${runId}`,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        restaurantId: restaurantBId,
+        items: [{ menuItemId: itemId, quantity: 1 }],
+      })
+      .expect(400);
+
+    // Rejects ordering a sold-out item
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-soldout-${runId}`,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        items: [{ menuItemId: soldOutItemId, quantity: 1 }],
+      })
+      .expect(409);
+
+    // Rejects ordering an item belonging to Restaurant B using Restaurant A's QR token
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-cross-${runId}`,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        items: [{ menuItemId: otherRestaurantItemId, quantity: 1 }],
+      })
+      .expect(404);
+
+    // Valid order: 2 * (320 variant + 1 * 60 addon) = 2 * 380 = 760.00
+    const idempotencyKey = `idem-valid-${runId}`;
+    const placed = await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey,
+        customerName: 'Aarav',
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        specialInstructions: 'Ring bell on arrival',
+        items: [
+          {
+            menuItemId: itemId,
+            variantId,
+            quantity: 2,
+            specialInstructions: 'Less spicy',
+            addons: [{ addonId, quantity: 1 }],
+          },
+        ],
+      })
+      .expect(201);
+
+    expect(placed.body.isDuplicate).toBe(false);
+    expect(placed.body.order.status).toBe(OrderStatus.PLACED);
+    expect(placed.body.order.restaurantId).toBe(restaurantAId);
+    expect(placed.body.order.branchId).toBe(branchAId);
+    expect(placed.body.order.tableId).toBe(tableAId);
+    expect(placed.body.order.totalAmount).toBe('760.00');
+    expect(placed.body.order.items[0].totalPrice).toBe('760.00');
+
+    // Duplicate submission with same idempotencyKey returns existing order cleanly
+    const duplicate = await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        items: [{ menuItemId: itemId, variantId, quantity: 2 }],
+      })
+      .expect(201);
+
+    expect(duplicate.body.isDuplicate).toBe(true);
+    expect(duplicate.body.order.id).toBe(placed.body.order.id);
+
+    // Verify customer & WhatsApp consent persisted
+    const consents = await prisma.customerConsent.findMany({
+      where: { restaurantId: restaurantAId },
+    });
+    expect(consents.some((c) => c.isGranted && c.purpose === 'ORDER_UPDATES')).toBe(
+      true,
+    );
+
+    // Updating menu price does NOT alter the historical order snapshot
+    await request(app.getHttpServer())
+      .patch(
+        `/api/v1/restaurants/${restaurantAId}/menu/items/${itemId}/variants/${variantId}`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({ price: 450 })
+      .expect(200);
+
+    const tracked = await request(app.getHttpServer())
+      .get(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .expect(200);
+
+    expect(tracked.body.orders).toHaveLength(1);
+    expect(tracked.body.orders[0].totalAmount).toBe('760.00');
+  });
+
+  it('supports one-tap waiter calls and bill requests on the QR table session', async () => {
+    const waiterRes = await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/waiter-call`)
+      .send({ reason: 'Need water and tissues' })
+      .expect(201);
+
+    expect(waiterRes.body.status).toBe(WaiterCallStatus.OPEN);
+    expect(waiterRes.body.tableId).toBe(tableAId);
+
+    const billRes = await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/bill-request`)
+      .send({ notes: 'Paying via UPI' })
+      .expect(200);
+
+    expect(billRes.body.status).toBe(TableSessionStatus.BILL_REQUESTED);
+  });
+});

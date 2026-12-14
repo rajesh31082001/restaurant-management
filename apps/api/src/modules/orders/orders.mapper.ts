@@ -1,0 +1,125 @@
+import { Prisma } from '../../generated/prisma/client.js';
+import { formatMoney } from '../menu/menu.mapper.js';
+
+export const ORDER_FULL_SELECT = {
+  id: true,
+  restaurantId: true,
+  branchId: true,
+  tableId: true,
+  tableSessionId: true,
+  customerId: true,
+  orderNumber: true,
+  idempotencyKey: true,
+  status: true,
+  subtotalAmount: true,
+  discountAmount: true,
+  taxAmount: true,
+  totalAmount: true,
+  currency: true,
+  specialInstructions: true,
+  customerWhatsapp: true,
+  placedAt: true,
+  acceptedAt: true,
+  preparingAt: true,
+  readyAt: true,
+  servedAt: true,
+  completedAt: true,
+  cancelledAt: true,
+  createdAt: true,
+  updatedAt: true,
+  table: {
+    select: {
+      id: true,
+      tableNumber: true,
+      label: true,
+    },
+  },
+  items: {
+    orderBy: { createdAt: 'asc' },
+    select: {
+      id: true,
+      menuItemId: true,
+      variantId: true,
+      itemName: true,
+      variantName: true,
+      quantity: true,
+      unitPrice: true,
+      totalPrice: true,
+      specialInstructions: true,
+      status: true,
+      addons: {
+        select: {
+          id: true,
+          addonId: true,
+          addonName: true,
+          quantity: true,
+          unitPrice: true,
+          totalPrice: true,
+        },
+      },
+    },
+  },
+  statusHistory: {
+    orderBy: { createdAt: 'asc' },
+    select: {
+      id: true,
+      fromStatus: true,
+      toStatus: true,
+      reason: true,
+      createdAt: true,
+    },
+  },
+} satisfies Prisma.OrderSelect;
+
+export type SelectedOrder = Prisma.OrderGetPayload<{
+  select: typeof ORDER_FULL_SELECT;
+}>;
+
+export function serializeOrder(order: SelectedOrder) {
+  return {
+    id: order.id,
+    restaurantId: order.restaurantId,
+    branchId: order.branchId,
+    tableId: order.tableId,
+    tableSessionId: order.tableSessionId,
+    customerId: order.customerId,
+    orderNumber: order.orderNumber,
+    status: order.status,
+    subtotalAmount: formatMoney(order.subtotalAmount),
+    discountAmount: formatMoney(order.discountAmount),
+    taxAmount: formatMoney(order.taxAmount),
+    totalAmount: formatMoney(order.totalAmount),
+    currency: order.currency,
+    specialInstructions: order.specialInstructions,
+    customerWhatsapp: order.customerWhatsapp,
+    table: order.table,
+    items: order.items.map((item) => ({
+      id: item.id,
+      menuItemId: item.menuItemId,
+      variantId: item.variantId,
+      itemName: item.itemName,
+      variantName: item.variantName,
+      quantity: item.quantity,
+      unitPrice: formatMoney(item.unitPrice),
+      totalPrice: formatMoney(item.totalPrice),
+      specialInstructions: item.specialInstructions,
+      status: item.status,
+      addons: item.addons.map((addon) => ({
+        id: addon.id,
+        addonId: addon.addonId,
+        addonName: addon.addonName,
+        quantity: addon.quantity,
+        unitPrice: formatMoney(addon.unitPrice),
+        totalPrice: formatMoney(addon.totalPrice),
+      })),
+    })),
+    statusHistory: order.statusHistory,
+    placedAt: order.placedAt,
+    acceptedAt: order.acceptedAt,
+    preparingAt: order.preparingAt,
+    readyAt: order.readyAt,
+    servedAt: order.servedAt,
+    completedAt: order.completedAt,
+    cancelledAt: order.cancelledAt,
+  };
+}

@@ -72,6 +72,26 @@ export type BranchMembership = Prisma.BranchMembershipModel
  */
 export type AuthSession = Prisma.AuthSessionModel
 /**
+ * Model AuthToken
+ * 
+ */
+export type AuthToken = Prisma.AuthTokenModel
+/**
+ * Model BranchOperatingHour
+ * 
+ */
+export type BranchOperatingHour = Prisma.BranchOperatingHourModel
+/**
+ * Model StaffInvitation
+ * 
+ */
+export type StaffInvitation = Prisma.StaffInvitationModel
+/**
+ * Model StaffInvitationBranch
+ * 
+ */
+export type StaffInvitationBranch = Prisma.StaffInvitationBranchModel
+/**
  * Model RestaurantSettings
  * 
  */
@@ -81,3 +101,93 @@ export type RestaurantSettings = Prisma.RestaurantSettingsModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Menu
+ * 
+ */
+export type Menu = Prisma.MenuModel
+/**
+ * Model MenuCategory
+ * 
+ */
+export type MenuCategory = Prisma.MenuCategoryModel
+/**
+ * Model MenuItem
+ * 
+ */
+export type MenuItem = Prisma.MenuItemModel
+/**
+ * Model MenuItemVariant
+ * 
+ */
+export type MenuItemVariant = Prisma.MenuItemVariantModel
+/**
+ * Model MenuItemAddon
+ * 
+ */
+export type MenuItemAddon = Prisma.MenuItemAddonModel
+/**
+ * Model MenuItemImage
+ * 
+ */
+export type MenuItemImage = Prisma.MenuItemImageModel
+/**
+ * Model MenuItemAllergen
+ * 
+ */
+export type MenuItemAllergen = Prisma.MenuItemAllergenModel
+/**
+ * Model MenuItemBranchAvailability
+ * 
+ */
+export type MenuItemBranchAvailability = Prisma.MenuItemBranchAvailabilityModel
+/**
+ * Model RestaurantTable
+ * 
+ */
+export type RestaurantTable = Prisma.RestaurantTableModel
+/**
+ * Model TableQrToken
+ * 
+ */
+export type TableQrToken = Prisma.TableQrTokenModel
+/**
+ * Model TableSession
+ * 
+ */
+export type TableSession = Prisma.TableSessionModel
+/**
+ * Model Customer
+ * 
+ */
+export type Customer = Prisma.CustomerModel
+/**
+ * Model CustomerConsent
+ * 
+ */
+export type CustomerConsent = Prisma.CustomerConsentModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel
+/**
+ * Model OrderItemAddon
+ * 
+ */
+export type OrderItemAddon = Prisma.OrderItemAddonModel
+/**
+ * Model OrderStatusHistory
+ * 
+ */
+export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
+/**
+ * Model WaiterCall
+ * 
+ */
+export type WaiterCall = Prisma.WaiterCallModel

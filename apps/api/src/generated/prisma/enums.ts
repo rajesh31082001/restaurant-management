@@ -64,3 +64,131 @@ export const BranchRole = {
 } as const
 
 export type BranchRole = (typeof BranchRole)[keyof typeof BranchRole]
+
+
+export const AuthTokenType = {
+  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
+  PASSWORD_RESET: 'PASSWORD_RESET'
+} as const
+
+export type AuthTokenType = (typeof AuthTokenType)[keyof typeof AuthTokenType]
+
+
+export const InvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type InvitationStatus = (typeof InvitationStatus)[keyof typeof InvitationStatus]
+
+
+export const DietaryType = {
+  VEG: 'VEG',
+  NON_VEG: 'NON_VEG',
+  EGG: 'EGG',
+  VEGAN: 'VEGAN'
+} as const
+
+export type DietaryType = (typeof DietaryType)[keyof typeof DietaryType]
+
+
+export const SpiceLevel = {
+  NONE: 'NONE',
+  MILD: 'MILD',
+  MEDIUM: 'MEDIUM',
+  HOT: 'HOT',
+  EXTRA_HOT: 'EXTRA_HOT'
+} as const
+
+export type SpiceLevel = (typeof SpiceLevel)[keyof typeof SpiceLevel]
+
+
+export const AllergenType = {
+  GLUTEN: 'GLUTEN',
+  DAIRY: 'DAIRY',
+  NUTS: 'NUTS',
+  PEANUTS: 'PEANUTS',
+  SOY: 'SOY',
+  EGGS: 'EGGS',
+  FISH: 'FISH',
+  SHELLFISH: 'SHELLFISH',
+  SESAME: 'SESAME',
+  MUSTARD: 'MUSTARD',
+  SULFITES: 'SULFITES'
+} as const
+
+export type AllergenType = (typeof AllergenType)[keyof typeof AllergenType]
+
+
+export const TableStatus = {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  RESERVED: 'RESERVED',
+  CLEANING: 'CLEANING',
+  OUT_OF_SERVICE: 'OUT_OF_SERVICE'
+} as const
+
+export type TableStatus = (typeof TableStatus)[keyof typeof TableStatus]
+
+
+export const TableSessionStatus = {
+  OPEN: 'OPEN',
+  BILL_REQUESTED: 'BILL_REQUESTED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TableSessionStatus = (typeof TableSessionStatus)[keyof typeof TableSessionStatus]
+
+
+export const ConsentChannel = {
+  WHATSAPP: 'WHATSAPP',
+  SMS: 'SMS',
+  EMAIL: 'EMAIL'
+} as const
+
+export type ConsentChannel = (typeof ConsentChannel)[keyof typeof ConsentChannel]
+
+
+export const ConsentPurpose = {
+  ORDER_UPDATES: 'ORDER_UPDATES',
+  RECEIPTS: 'RECEIPTS',
+  MARKETING: 'MARKETING'
+} as const
+
+export type ConsentPurpose = (typeof ConsentPurpose)[keyof typeof ConsentPurpose]
+
+
+export const OrderStatus = {
+  PLACED: 'PLACED',
+  ACCEPTED: 'ACCEPTED',
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  SERVED: 'SERVED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const OrderItemStatus = {
+  PLACED: 'PLACED',
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  SERVED: 'SERVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OrderItemStatus = (typeof OrderItemStatus)[keyof typeof OrderItemStatus]
+
+
+export const WaiterCallStatus = {
+  OPEN: 'OPEN',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type WaiterCallStatus = (typeof WaiterCallStatus)[keyof typeof WaiterCallStatus]

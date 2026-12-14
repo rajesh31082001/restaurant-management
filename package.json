@@ -9,6 +9,13 @@
   "scripts": {
     "dev:api": "npm run start:dev --workspace=@restro/api",
     "build:api": "npm run build --workspace=@restro/api",
-    "test:api": "npm run test --workspace=@restro/api"
+    "test:api": "npm run test --workspace=@restro/api",
+    "test:e2e:api": "npm run test:e2e --workspace=@restro/api",
+    "lint:api": "npm run lint --workspace=@restro/api",
+    "format:api": "npm run format --workspace=@restro/api",
+    "dev:customer": "npm run dev --workspace=@restro/customer-web",
+    "build:customer": "npm run build --workspace=@restro/customer-web",
+    "test:customer": "npm run test --workspace=@restro/customer-web",
+    "lint:customer": "npm run lint --workspace=@restro/customer-web"
   }
 }

@@ -1,0 +1,176 @@
+export type DietaryType = 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN';
+export type SpiceLevel = 'NONE' | 'MILD' | 'MEDIUM' | 'HOT' | 'EXTRA_HOT';
+export type OrderStatus =
+  | 'PLACED'
+  | 'ACCEPTED'
+  | 'PREPARING'
+  | 'READY'
+  | 'SERVED'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'REJECTED';
+
+export interface QrResolutionResponse {
+  qrTokenId: string;
+  restaurant: {
+    id: string;
+    name: string;
+    slug: string;
+    logoUrl: string | null;
+    currency: string;
+    taxInclusivePrices: boolean;
+    allowOnlineOrders: boolean;
+    allowCashPayments: boolean;
+  };
+  branch: {
+    id: string;
+    name: string;
+    code: string;
+    timezone: string;
+  };
+  table: {
+    id: string;
+    tableNumber: string;
+    label: string | null;
+    capacity: number;
+    floorArea: string | null;
+    status: string;
+  };
+  activeSession: {
+    id: string;
+    status: 'OPEN' | 'BILL_REQUESTED' | 'CLOSED';
+    guestCount: number | null;
+    openedAt: string;
+  } | null;
+}
+
+export interface MenuCategory {
+  id: string;
+  name: string;
+  description: string | null;
+  displayOrder: number;
+}
+
+export interface MenuItemVariant {
+  id: string;
+  name: string;
+  price: string;
+  isDefault: boolean;
+  isAvailable: boolean;
+}
+
+export interface MenuItemAddon {
+  id: string;
+  name: string;
+  price: string;
+  isAvailable: boolean;
+  maxQuantity: number;
+}
+
+export interface MenuItemImage {
+  id: string;
+  url: string;
+  altText: string | null;
+  isPrimary: boolean;
+}
+
+export interface MenuItemAllergen {
+  id: string;
+  allergen: string;
+  notes: string | null;
+}
+
+export interface MenuItem {
+  id: string;
+  categoryId: string;
+  category: { id: string; name: string };
+  name: string;
+  description: string | null;
+  basePrice: string;
+  effectivePrice: string;
+  dietaryType: DietaryType;
+  spiceLevel: SpiceLevel;
+  prepTimeMinutes: number | null;
+  isSoldOut: boolean;
+  isOrderable: boolean;
+  variants: MenuItemVariant[];
+  addons: MenuItemAddon[];
+  images: MenuItemImage[];
+  allergens: MenuItemAllergen[];
+}
+
+export interface PublicBranchMenuResponse {
+  restaurant: {
+    id: string;
+    name: string;
+    slug: string;
+    logoUrl: string | null;
+    currency: string;
+    taxInclusivePrices: boolean;
+  };
+  branch: {
+    id: string;
+    name: string;
+    code: string;
+    timezone: string;
+  };
+  categories: MenuCategory[];
+  items: MenuItem[];
+}
+
+export interface CustomerOrderItemAddon {
+  id: string;
+  addonId: string;
+  addonName: string;
+  quantity: number;
+  unitPrice: string;
+  totalPrice: string;
+}
+
+export interface CustomerOrderItem {
+  id: string;
+  menuItemId: string;
+  variantId: string | null;
+  itemName: string;
+  variantName: string | null;
+  quantity: number;
+  unitPrice: string;
+  totalPrice: string;
+  specialInstructions: string | null;
+  status: string;
+  addons: CustomerOrderItemAddon[];
+}
+
+export interface CustomerOrder {
+  id: string;
+  orderNumber: string;
+  status: OrderStatus;
+  subtotalAmount: string;
+  discountAmount: string;
+  taxAmount: string;
+  totalAmount: string;
+  currency: string;
+  specialInstructions: string | null;
+  placedAt: string;
+  items: CustomerOrderItem[];
+}
+
+export interface SessionOrdersResponse extends QrResolutionResponse {
+  orders: CustomerOrder[];
+}
+
+export interface PlaceOrderPayload {
+  idempotencyKey: string;
+  customerName?: string;
+  whatsappNumber: string;
+  whatsappOrderUpdatesConsent: boolean;
+  whatsappMarketingConsent?: boolean;
+  specialInstructions?: string;
+  items: {
+    menuItemId: string;
+    variantId?: string;
+    quantity: number;
+    specialInstructions?: string;
+    addons?: { addonId: string; quantity: number }[];
+  }[];
+}
