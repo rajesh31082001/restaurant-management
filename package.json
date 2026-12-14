@@ -1,0 +1,14 @@
+{
+  "name": "restaurant-management",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace=@restro/api",
+    "build:api": "npm run build --workspace=@restro/api",
+    "test:api": "npm run test --workspace=@restro/api"
+  }
+}

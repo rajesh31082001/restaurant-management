@@ -1,0 +1,33 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: restro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: restro_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: restro_management
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - restro_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U restro_user -d restro_management"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: restro-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - restro_redis_data:/data
+
+volumes:
+  restro_postgres_data:
+  restro_redis_data:
