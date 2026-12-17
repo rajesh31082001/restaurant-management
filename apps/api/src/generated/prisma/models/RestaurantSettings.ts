@@ -33,6 +33,10 @@ export type RestaurantSettingsMinAggregateOutputType = {
   taxInclusivePrices: boolean | null
   allowOnlineOrders: boolean | null
   allowCashPayments: boolean | null
+  upiVpa: string | null
+  upiPayeeName: string | null
+  invoicePrefix: string | null
+  defaultGstType: $Enums.GstType | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +50,10 @@ export type RestaurantSettingsMaxAggregateOutputType = {
   taxInclusivePrices: boolean | null
   allowOnlineOrders: boolean | null
   allowCashPayments: boolean | null
+  upiVpa: string | null
+  upiPayeeName: string | null
+  invoicePrefix: string | null
+  defaultGstType: $Enums.GstType | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +67,10 @@ export type RestaurantSettingsCountAggregateOutputType = {
   taxInclusivePrices: number
   allowOnlineOrders: number
   allowCashPayments: number
+  upiVpa: number
+  upiPayeeName: number
+  invoicePrefix: number
+  defaultGstType: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +86,10 @@ export type RestaurantSettingsMinAggregateInputType = {
   taxInclusivePrices?: true
   allowOnlineOrders?: true
   allowCashPayments?: true
+  upiVpa?: true
+  upiPayeeName?: true
+  invoicePrefix?: true
+  defaultGstType?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +103,10 @@ export type RestaurantSettingsMaxAggregateInputType = {
   taxInclusivePrices?: true
   allowOnlineOrders?: true
   allowCashPayments?: true
+  upiVpa?: true
+  upiPayeeName?: true
+  invoicePrefix?: true
+  defaultGstType?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +120,10 @@ export type RestaurantSettingsCountAggregateInputType = {
   taxInclusivePrices?: true
   allowOnlineOrders?: true
   allowCashPayments?: true
+  upiVpa?: true
+  upiPayeeName?: true
+  invoicePrefix?: true
+  defaultGstType?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +210,10 @@ export type RestaurantSettingsGroupByOutputType = {
   taxInclusivePrices: boolean
   allowOnlineOrders: boolean
   allowCashPayments: boolean
+  upiVpa: string | null
+  upiPayeeName: string | null
+  invoicePrefix: string
+  defaultGstType: $Enums.GstType
   createdAt: Date
   updatedAt: Date
   _count: RestaurantSettingsCountAggregateOutputType | null
@@ -220,6 +248,10 @@ export type RestaurantSettingsWhereInput = {
   taxInclusivePrices?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   allowOnlineOrders?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   allowCashPayments?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
+  upiVpa?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
+  upiPayeeName?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
+  invoicePrefix?: Prisma.StringFilter<"RestaurantSettings"> | string
+  defaultGstType?: Prisma.EnumGstTypeFilter<"RestaurantSettings"> | $Enums.GstType
   createdAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
@@ -234,6 +266,10 @@ export type RestaurantSettingsOrderByWithRelationInput = {
   taxInclusivePrices?: Prisma.SortOrder
   allowOnlineOrders?: Prisma.SortOrder
   allowCashPayments?: Prisma.SortOrder
+  upiVpa?: Prisma.SortOrderInput | Prisma.SortOrder
+  upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  defaultGstType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   restaurant?: Prisma.RestaurantOrderByWithRelationInput
@@ -251,6 +287,10 @@ export type RestaurantSettingsWhereUniqueInput = Prisma.AtLeast<{
   taxInclusivePrices?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   allowOnlineOrders?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   allowCashPayments?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
+  upiVpa?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
+  upiPayeeName?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
+  invoicePrefix?: Prisma.StringFilter<"RestaurantSettings"> | string
+  defaultGstType?: Prisma.EnumGstTypeFilter<"RestaurantSettings"> | $Enums.GstType
   createdAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
@@ -265,6 +305,10 @@ export type RestaurantSettingsOrderByWithAggregationInput = {
   taxInclusivePrices?: Prisma.SortOrder
   allowOnlineOrders?: Prisma.SortOrder
   allowCashPayments?: Prisma.SortOrder
+  upiVpa?: Prisma.SortOrderInput | Prisma.SortOrder
+  upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  defaultGstType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RestaurantSettingsCountOrderByAggregateInput
@@ -284,6 +328,10 @@ export type RestaurantSettingsScalarWhereWithAggregatesInput = {
   taxInclusivePrices?: Prisma.BoolWithAggregatesFilter<"RestaurantSettings"> | boolean
   allowOnlineOrders?: Prisma.BoolWithAggregatesFilter<"RestaurantSettings"> | boolean
   allowCashPayments?: Prisma.BoolWithAggregatesFilter<"RestaurantSettings"> | boolean
+  upiVpa?: Prisma.StringNullableWithAggregatesFilter<"RestaurantSettings"> | string | null
+  upiPayeeName?: Prisma.StringNullableWithAggregatesFilter<"RestaurantSettings"> | string | null
+  invoicePrefix?: Prisma.StringWithAggregatesFilter<"RestaurantSettings"> | string
+  defaultGstType?: Prisma.EnumGstTypeWithAggregatesFilter<"RestaurantSettings"> | $Enums.GstType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RestaurantSettings"> | Date | string
 }
@@ -296,6 +344,10 @@ export type RestaurantSettingsCreateInput = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  invoicePrefix?: string
+  defaultGstType?: $Enums.GstType
   createdAt?: Date | string
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutSettingsInput
@@ -310,6 +362,10 @@ export type RestaurantSettingsUncheckedCreateInput = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  invoicePrefix?: string
+  defaultGstType?: $Enums.GstType
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -322,6 +378,10 @@ export type RestaurantSettingsUpdateInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutSettingsNestedInput
@@ -336,6 +396,10 @@ export type RestaurantSettingsUncheckedUpdateInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -349,6 +413,10 @@ export type RestaurantSettingsCreateManyInput = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  invoicePrefix?: string
+  defaultGstType?: $Enums.GstType
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -361,6 +429,10 @@ export type RestaurantSettingsUpdateManyMutationInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -374,6 +446,10 @@ export type RestaurantSettingsUncheckedUpdateManyInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +468,10 @@ export type RestaurantSettingsCountOrderByAggregateInput = {
   taxInclusivePrices?: Prisma.SortOrder
   allowOnlineOrders?: Prisma.SortOrder
   allowCashPayments?: Prisma.SortOrder
+  upiVpa?: Prisma.SortOrder
+  upiPayeeName?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  defaultGstType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -405,6 +485,10 @@ export type RestaurantSettingsMaxOrderByAggregateInput = {
   taxInclusivePrices?: Prisma.SortOrder
   allowOnlineOrders?: Prisma.SortOrder
   allowCashPayments?: Prisma.SortOrder
+  upiVpa?: Prisma.SortOrder
+  upiPayeeName?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  defaultGstType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -418,6 +502,10 @@ export type RestaurantSettingsMinOrderByAggregateInput = {
   taxInclusivePrices?: Prisma.SortOrder
   allowOnlineOrders?: Prisma.SortOrder
   allowCashPayments?: Prisma.SortOrder
+  upiVpa?: Prisma.SortOrder
+  upiPayeeName?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  defaultGstType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -454,6 +542,10 @@ export type RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantSettingsUpdateToOneWithWhereWithoutRestaurantInput, Prisma.RestaurantSettingsUpdateWithoutRestaurantInput>, Prisma.RestaurantSettingsUncheckedUpdateWithoutRestaurantInput>
 }
 
+export type EnumGstTypeFieldUpdateOperationsInput = {
+  set?: $Enums.GstType
+}
+
 export type RestaurantSettingsCreateWithoutRestaurantInput = {
   id?: string
   currency?: string
@@ -462,6 +554,10 @@ export type RestaurantSettingsCreateWithoutRestaurantInput = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  invoicePrefix?: string
+  defaultGstType?: $Enums.GstType
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -474,6 +570,10 @@ export type RestaurantSettingsUncheckedCreateWithoutRestaurantInput = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  invoicePrefix?: string
+  defaultGstType?: $Enums.GstType
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -502,6 +602,10 @@ export type RestaurantSettingsUpdateWithoutRestaurantInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -514,6 +618,10 @@ export type RestaurantSettingsUncheckedUpdateWithoutRestaurantInput = {
   taxInclusivePrices?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowOnlineOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCashPayments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -529,6 +637,10 @@ export type RestaurantSettingsSelect<ExtArgs extends runtime.Types.Extensions.In
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: boolean
+  upiPayeeName?: boolean
+  invoicePrefix?: boolean
+  defaultGstType?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -543,6 +655,10 @@ export type RestaurantSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: boolean
+  upiPayeeName?: boolean
+  invoicePrefix?: boolean
+  defaultGstType?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -557,6 +673,10 @@ export type RestaurantSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: boolean
+  upiPayeeName?: boolean
+  invoicePrefix?: boolean
+  defaultGstType?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -571,11 +691,15 @@ export type RestaurantSettingsSelectScalar = {
   taxInclusivePrices?: boolean
   allowOnlineOrders?: boolean
   allowCashPayments?: boolean
+  upiVpa?: boolean
+  upiPayeeName?: boolean
+  invoicePrefix?: boolean
+  defaultGstType?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RestaurantSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "currency" | "timezone" | "locale" | "taxInclusivePrices" | "allowOnlineOrders" | "allowCashPayments" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurantSettings"]>
+export type RestaurantSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "currency" | "timezone" | "locale" | "taxInclusivePrices" | "allowOnlineOrders" | "allowCashPayments" | "upiVpa" | "upiPayeeName" | "invoicePrefix" | "defaultGstType" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurantSettings"]>
 export type RestaurantSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
 }
@@ -600,6 +724,10 @@ export type $RestaurantSettingsPayload<ExtArgs extends runtime.Types.Extensions.
     taxInclusivePrices: boolean
     allowOnlineOrders: boolean
     allowCashPayments: boolean
+    upiVpa: string | null
+    upiPayeeName: string | null
+    invoicePrefix: string
+    defaultGstType: $Enums.GstType
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["restaurantSettings"]>
@@ -1034,6 +1162,10 @@ export interface RestaurantSettingsFieldRefs {
   readonly taxInclusivePrices: Prisma.FieldRef<"RestaurantSettings", 'Boolean'>
   readonly allowOnlineOrders: Prisma.FieldRef<"RestaurantSettings", 'Boolean'>
   readonly allowCashPayments: Prisma.FieldRef<"RestaurantSettings", 'Boolean'>
+  readonly upiVpa: Prisma.FieldRef<"RestaurantSettings", 'String'>
+  readonly upiPayeeName: Prisma.FieldRef<"RestaurantSettings", 'String'>
+  readonly invoicePrefix: Prisma.FieldRef<"RestaurantSettings", 'String'>
+  readonly defaultGstType: Prisma.FieldRef<"RestaurantSettings", 'GstType'>
   readonly createdAt: Prisma.FieldRef<"RestaurantSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RestaurantSettings", 'DateTime'>
 }

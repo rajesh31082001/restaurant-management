@@ -192,3 +192,80 @@ export const WaiterCallStatus = {
 } as const
 
 export type WaiterCallStatus = (typeof WaiterCallStatus)[keyof typeof WaiterCallStatus]
+
+
+export const KitchenTicketStatus = {
+  PENDING: 'PENDING',
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  SERVED: 'SERVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type KitchenTicketStatus = (typeof KitchenTicketStatus)[keyof typeof KitchenTicketStatus]
+
+
+export const GstType = {
+  CGST_SGST: 'CGST_SGST',
+  IGST: 'IGST',
+  EXEMPT: 'EXEMPT'
+} as const
+
+export type GstType = (typeof GstType)[keyof typeof GstType]
+
+
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  VOID: 'VOID',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const PaymentMethod = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  UPI_INTENT: 'UPI_INTENT',
+  UPI_QR: 'UPI_QR',
+  GATEWAY_LINK: 'GATEWAY_LINK',
+  OTHER: 'OTHER'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const PaymentProviderType = {
+  RAZORPAY: 'RAZORPAY',
+  CASHFREE: 'CASHFREE',
+  UPI_DEEP_LINK: 'UPI_DEEP_LINK',
+  MANUAL_CASH: 'MANUAL_CASH',
+  DEV_SANDBOX: 'DEV_SANDBOX'
+} as const
+
+export type PaymentProviderType = (typeof PaymentProviderType)[keyof typeof PaymentProviderType]
+
+
+export const PaymentStatus = {
+  CREATED: 'CREATED',
+  PENDING: 'PENDING',
+  AUTHORIZED: 'AUTHORIZED',
+  CAPTURED: 'CAPTURED',
+  FAILED: 'FAILED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const RefundStatus = {
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]

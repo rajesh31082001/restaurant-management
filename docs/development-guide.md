@@ -30,6 +30,12 @@
    npm run test:api
    npm run test:e2e:api
    npm run lint:api
+   npm run build:customer
+   npm run test:customer
+   npm run lint:customer
+   npm run build:admin
+   npm run test:admin
+   npm run lint:admin
    ```
 
 ## Coding & Safety Standards

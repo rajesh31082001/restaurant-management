@@ -142,6 +142,62 @@ enum WaiterCallStatus {
   RESOLVED
 }
 
+enum KitchenTicketStatus {
+  PENDING
+  PREPARING
+  READY
+  SERVED
+  CANCELLED
+}
+
+enum GstType {
+  CGST_SGST
+  IGST
+  EXEMPT
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  VOID
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI_INTENT
+  UPI_QR
+  GATEWAY_LINK
+  OTHER
+}
+
+enum PaymentProviderType {
+  RAZORPAY
+  CASHFREE
+  UPI_DEEP_LINK
+  MANUAL_CASH
+  DEV_SANDBOX
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
 // --------------------------------
 // RESTAURANTS
 // --------------------------------
@@ -171,6 +227,10 @@ model Restaurant {
   menuItems        MenuItem[]
   customers        Customer[]
   orders           Order[]
+  taxRates         TaxRate[]
+  invoices         Invoice[]
+  payments         Payment[]
+  refunds          Refund[]
 
   @@index([status])
   @@map("restaurants")
@@ -199,6 +259,9 @@ model Branch {
   country    String  @default("IN") @db.VarChar(2)
 
   timezone String @default("Asia/Kolkata")
+  gstin    String? @db.VarChar(15)
+  upiVpa   String? @db.VarChar(120)
+  upiPayeeName String? @db.VarChar(120)
 
   status BranchStatus @default(ACTIVE)
 
@@ -214,6 +277,12 @@ model Branch {
   tables             RestaurantTable[]
   orders             Order[]
   waiterCalls        WaiterCall[]
+  kitchenStations    KitchenStation[]
+  kitchenTickets     KitchenTicket[]
+  taxRates           TaxRate[]
+  invoices           Invoice[]
+  payments           Payment[]
+  refunds            Refund[]
 
   @@unique([restaurantId, code])
   @@unique([id, restaurantId])
@@ -460,6 +529,11 @@ model RestaurantSettings {
 
   allowOnlineOrders Boolean @default(true)
   allowCashPayments Boolean @default(true)
+
+  upiVpa         String? @db.VarChar(120)
+  upiPayeeName   String? @db.VarChar(120)
+  invoicePrefix  String  @default("INV") @db.VarChar(20)
+  defaultGstType GstType @default(CGST_SGST)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -755,6 +829,7 @@ model TableSession {
   table RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Cascade)
   orders      Order[]
   waiterCalls WaiterCall[]
+  invoices    Invoice[]
 
   @@unique([id, branchId, restaurantId])
   @@index([restaurantId, branchId, status])
@@ -780,6 +855,7 @@ model Customer {
   restaurant Restaurant        @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   consents   CustomerConsent[]
   orders     Order[]
+  invoices   Invoice[]
 
   @@unique([restaurantId, phone])
   @@unique([id, restaurantId])
@@ -819,6 +895,7 @@ model Order {
   tableId        String  @db.Uuid
   tableSessionId String  @db.Uuid
   customerId     String? @db.Uuid
+  invoiceId      String? @db.Uuid
 
   orderNumber    String      @db.VarChar(40)
   idempotencyKey String      @db.VarChar(120)
@@ -840,6 +917,7 @@ model Order {
   servedAt    DateTime?
   completedAt DateTime?
   cancelledAt DateTime?
+  rejectedAt  DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -849,9 +927,12 @@ model Order {
   table        RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
   tableSession TableSession    @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
   customer     Customer?       @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
+  invoice      Invoice?        @relation(fields: [invoiceId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: SetNull)
 
-  items         OrderItem[]
-  statusHistory OrderStatusHistory[]
+  items          OrderItem[]
+  statusHistory  OrderStatusHistory[]
+  kitchenTickets KitchenTicket[]
+  cancellation   OrderCancellation?
 
   @@unique([branchId, idempotencyKey])
   @@unique([branchId, orderNumber])
@@ -859,6 +940,7 @@ model Order {
   @@unique([id, branchId, restaurantId])
   @@index([restaurantId, branchId, status, placedAt])
   @@index([tableSessionId, placedAt])
+  @@index([invoiceId])
   @@map("orders")
 }
 
@@ -883,6 +965,7 @@ model OrderItem {
 
   order  Order            @relation(fields: [orderId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
   addons OrderItemAddon[]
+  kitchenTicketItems KitchenTicketItem[]
 
   @@unique([id, restaurantId])
   @@index([restaurantId, orderId])
@@ -945,4 +1028,327 @@ model WaiterCall {
 
   @@index([restaurantId, branchId, status, createdAt])
   @@map("waiter_calls")
+}
+
+// --------------------------------
+// KITCHEN DISPLAY SYSTEM & CANCELLATIONS
+// --------------------------------
+
+model OrderCancellation {
+  id              String      @id @default(uuid()) @db.Uuid
+  restaurantId    String      @db.Uuid
+  orderId         String      @unique @db.Uuid
+  previousStatus  OrderStatus
+  cancellationType OrderStatus
+  reason          String      @db.VarChar(300)
+  actorUserId     String?     @db.Uuid
+  createdAt       DateTime    @default(now())
+
+  order Order @relation(fields: [orderId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([orderId, restaurantId])
+  @@index([restaurantId, createdAt])
+  @@map("order_cancellations")
+}
+
+model KitchenStation {
+  id           String @id @default(uuid()) @db.Uuid
+  restaurantId String @db.Uuid
+  branchId     String @db.Uuid
+
+  name      String  @db.VarChar(100)
+  code      String  @db.VarChar(30)
+  isDefault Boolean @default(false)
+  isActive  Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch  Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  tickets KitchenTicket[]
+
+  @@unique([branchId, code])
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, isActive])
+  @@map("kitchen_stations")
+}
+
+model KitchenTicket {
+  id           String  @id @default(uuid()) @db.Uuid
+  restaurantId String  @db.Uuid
+  branchId     String  @db.Uuid
+  orderId      String  @db.Uuid
+  stationId    String? @db.Uuid
+
+  ticketNumber         String              @db.VarChar(40)
+  status               KitchenTicketStatus @default(PENDING)
+  estimatedPrepMinutes Int?
+
+  acceptedAt  DateTime?
+  startedAt   DateTime?
+  readyAt     DateTime?
+  servedAt    DateTime?
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch  Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  order   Order           @relation(fields: [orderId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Cascade)
+  station KitchenStation? @relation(fields: [stationId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: SetNull)
+
+  items KitchenTicketItem[]
+
+  @@unique([branchId, ticketNumber])
+  @@unique([id, restaurantId])
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, status, createdAt])
+  @@index([orderId])
+  @@map("kitchen_tickets")
+}
+
+model KitchenTicketItem {
+  id           String          @id @default(uuid()) @db.Uuid
+  restaurantId String          @db.Uuid
+  ticketId     String          @db.Uuid
+  orderItemId  String          @db.Uuid
+  status       OrderItemStatus @default(PLACED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ticket    KitchenTicket @relation(fields: [ticketId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  orderItem OrderItem     @relation(fields: [orderItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([ticketId, orderItemId])
+  @@index([restaurantId, ticketId])
+  @@map("kitchen_ticket_items")
+}
+
+// --------------------------------
+// BILLING, GST & PAYMENTS
+// --------------------------------
+
+model TaxRate {
+  id           String  @id @default(uuid()) @db.Uuid
+  restaurantId String  @db.Uuid
+  branchId     String? @db.Uuid
+
+  name        String  @db.VarChar(120)
+  ratePercent Decimal @db.Decimal(5, 2)
+  gstType     GstType @default(CGST_SGST)
+  hsnSacCode  String? @db.VarChar(20)
+  isDefault   Boolean @default(false)
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  branch     Branch?    @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, branchId, isActive, isDefault])
+  @@map("tax_rates")
+}
+
+model Invoice {
+  id             String  @id @default(uuid()) @db.Uuid
+  restaurantId   String  @db.Uuid
+  branchId       String  @db.Uuid
+  tableSessionId String  @db.Uuid
+  customerId     String? @db.Uuid
+  issuedByUserId String? @db.Uuid
+
+  invoiceNumber String        @db.VarChar(40)
+  status        InvoiceStatus @default(ISSUED)
+  currency      String        @default("INR") @db.VarChar(3)
+
+  // Rule 46 CGST seller & recipient snapshots
+  sellerLegalName String  @db.VarChar(200)
+  sellerTradeName String  @db.VarChar(150)
+  sellerGstin     String? @db.VarChar(15)
+  branchName      String  @db.VarChar(150)
+  branchAddress   String? @db.VarChar(500)
+  branchState     String? @db.VarChar(100)
+  branchPhone     String? @db.VarChar(20)
+
+  tableNumber   String? @db.VarChar(30)
+  customerName  String? @db.VarChar(150)
+  customerPhone String? @db.VarChar(20)
+  customerGstin String? @db.VarChar(15)
+  placeOfSupply String? @db.VarChar(100)
+
+  taxRateNameSnapshot    String? @db.VarChar(120)
+  taxRatePercentSnapshot Decimal @default(0) @db.Decimal(5, 2)
+  gstType                GstType @default(CGST_SGST)
+
+  subtotalAmount Decimal @db.Decimal(10, 2)
+  discountAmount Decimal @default(0) @db.Decimal(10, 2)
+  taxableAmount  Decimal @db.Decimal(10, 2)
+  cgstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  sgstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  igstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  taxAmount      Decimal @default(0) @db.Decimal(10, 2)
+  tipAmount      Decimal @default(0) @db.Decimal(10, 2)
+  roundOffAmount Decimal @default(0) @db.Decimal(10, 2)
+  totalAmount    Decimal @db.Decimal(10, 2)
+  paidAmount     Decimal @default(0) @db.Decimal(10, 2)
+  refundedAmount Decimal @default(0) @db.Decimal(10, 2)
+
+  notes    String?   @db.VarChar(500)
+  issuedAt DateTime  @default(now())
+  paidAt   DateTime?
+  voidedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch       Branch       @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  tableSession TableSession @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  customer     Customer?    @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
+
+  items    InvoiceItem[]
+  orders   Order[]
+  payments Payment[]
+  refunds  Refund[]
+
+  @@unique([branchId, invoiceNumber])
+  @@unique([id, restaurantId])
+  @@unique([id, branchId, restaurantId])
+  @@index([restaurantId, branchId, status, issuedAt])
+  @@index([tableSessionId])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id           String  @id @default(uuid()) @db.Uuid
+  restaurantId String  @db.Uuid
+  invoiceId    String  @db.Uuid
+  orderId      String? @db.Uuid
+  orderItemId  String? @db.Uuid
+
+  description    String  @db.VarChar(300)
+  hsnSacCode     String? @db.VarChar(20)
+  quantity       Int
+  unitPrice      Decimal @db.Decimal(10, 2)
+  discountAmount Decimal @default(0) @db.Decimal(10, 2)
+  taxableAmount  Decimal @db.Decimal(10, 2)
+  taxRatePercent Decimal @default(0) @db.Decimal(5, 2)
+  cgstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  sgstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  igstAmount     Decimal @default(0) @db.Decimal(10, 2)
+  totalAmount    Decimal @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, invoiceId])
+  @@map("invoice_items")
+}
+
+model Payment {
+  id                String  @id @default(uuid()) @db.Uuid
+  restaurantId      String  @db.Uuid
+  branchId          String  @db.Uuid
+  invoiceId         String  @db.Uuid
+  initiatedByUserId String? @db.Uuid
+
+  idempotencyKey String              @db.VarChar(120)
+  provider       PaymentProviderType
+  method         PaymentMethod
+  status         PaymentStatus       @default(CREATED)
+
+  amount    Decimal @db.Decimal(10, 2)
+  tipAmount Decimal @default(0) @db.Decimal(10, 2)
+  currency  String  @default("INR") @db.VarChar(3)
+
+  providerOrderId   String? @db.VarChar(120)
+  providerPaymentId String? @db.VarChar(120)
+  paymentLinkUrl    String? @db.VarChar(500)
+  upiUri            String? @db.VarChar(500)
+  upiQrDataUrl      String?
+  referenceNumber   String? @db.VarChar(120)
+  failureReason     String? @db.VarChar(300)
+
+  paidAt    DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch     Branch     @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  invoice    Invoice    @relation(fields: [invoiceId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+
+  transactions PaymentTransaction[]
+  refunds      Refund[]
+
+  @@unique([branchId, idempotencyKey])
+  @@unique([id, restaurantId])
+  @@unique([id, branchId, restaurantId])
+  @@index([provider, providerOrderId])
+  @@index([restaurantId, branchId, invoiceId, status])
+  @@map("payments")
+}
+
+model PaymentTransaction {
+  id           String        @id @default(uuid()) @db.Uuid
+  restaurantId String        @db.Uuid
+  paymentId    String        @db.Uuid
+
+  eventType             String        @db.VarChar(60)
+  status                PaymentStatus
+  amount                Decimal       @db.Decimal(10, 2)
+  providerTransactionId String?       @db.VarChar(120)
+  rawPayload            Json?
+
+  createdAt DateTime @default(now())
+
+  payment Payment @relation(fields: [paymentId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@index([restaurantId, paymentId, createdAt])
+  @@map("payment_transactions")
+}
+
+model Refund {
+  id                String  @id @default(uuid()) @db.Uuid
+  restaurantId      String  @db.Uuid
+  branchId          String  @db.Uuid
+  invoiceId         String  @db.Uuid
+  paymentId         String  @db.Uuid
+  initiatedByUserId String? @db.Uuid
+
+  idempotencyKey   String       @db.VarChar(120)
+  amount           Decimal      @db.Decimal(10, 2)
+  reason           String       @db.VarChar(300)
+  status           RefundStatus @default(PENDING)
+  providerRefundId String?      @db.VarChar(120)
+
+  processedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch     Branch     @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  invoice    Invoice    @relation(fields: [invoiceId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  payment    Payment    @relation(fields: [paymentId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+
+  @@unique([branchId, idempotencyKey])
+  @@index([restaurantId, branchId, invoiceId])
+  @@map("refunds")
+}
+
+model PaymentWebhookEvent {
+  id                String              @id @default(uuid()) @db.Uuid
+  provider          PaymentProviderType
+  externalEventId   String              @db.VarChar(150)
+  signatureVerified Boolean
+  status            String              @db.VarChar(40)
+  errorMessage      String?             @db.VarChar(300)
+  payload           Json
+  processedAt       DateTime            @default(now())
+
+  @@unique([provider, externalEventId])
+  @@index([processedAt])
+  @@map("payment_webhook_events")
 }

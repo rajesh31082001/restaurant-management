@@ -1,4 +1,5 @@
 import type {
+  CustomerInvoice,
   CustomerOrder,
   DietaryType,
   PlaceOrderPayload,
@@ -81,4 +82,35 @@ export function requestBill(
       body: JSON.stringify(notes ? { notes } : {}),
     },
   );
+}
+
+export function fetchCustomerInvoice(
+  token: string,
+): Promise<{ invoice: CustomerInvoice }> {
+  return apiFetch<{ invoice: CustomerInvoice }>(
+    `/qr/resolve/${encodeURIComponent(token)}/invoice`,
+  );
+}
+
+export function initiateCustomerUpiQrPayment(
+  token: string,
+  idempotencyKey: string,
+): Promise<{
+  payment: {
+    id: string;
+    status: string;
+    amount: string;
+    upiUri: string | null;
+    upiQrDataUrl: string | null;
+  };
+  invoice: CustomerInvoice;
+}> {
+  return apiFetch(`/qr/resolve/${encodeURIComponent(token)}/payments`, {
+    method: 'POST',
+    body: JSON.stringify({
+      idempotencyKey,
+      method: 'UPI_QR',
+      provider: 'UPI_DEEP_LINK',
+    }),
+  });
 }

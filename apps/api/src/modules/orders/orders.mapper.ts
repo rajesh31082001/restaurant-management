@@ -25,6 +25,7 @@ export const ORDER_FULL_SELECT = {
   servedAt: true,
   completedAt: true,
   cancelledAt: true,
+  rejectedAt: true,
   createdAt: true,
   updatedAt: true,
   table: {
@@ -65,8 +66,29 @@ export const ORDER_FULL_SELECT = {
       id: true,
       fromStatus: true,
       toStatus: true,
+      changedByUserId: true,
       reason: true,
       createdAt: true,
+    },
+  },
+  cancellation: {
+    select: {
+      id: true,
+      previousStatus: true,
+      cancellationType: true,
+      reason: true,
+      actorUserId: true,
+      createdAt: true,
+    },
+  },
+  kitchenTickets: {
+    orderBy: { createdAt: 'asc' },
+    select: {
+      id: true,
+      ticketNumber: true,
+      status: true,
+      stationId: true,
+      estimatedPrepMinutes: true,
     },
   },
 } satisfies Prisma.OrderSelect;
@@ -114,6 +136,8 @@ export function serializeOrder(order: SelectedOrder) {
       })),
     })),
     statusHistory: order.statusHistory,
+    cancellation: order.cancellation,
+    kitchenTickets: order.kitchenTickets,
     placedAt: order.placedAt,
     acceptedAt: order.acceptedAt,
     preparingAt: order.preparingAt,
@@ -121,5 +145,6 @@ export function serializeOrder(order: SelectedOrder) {
     servedAt: order.servedAt,
     completedAt: order.completedAt,
     cancelledAt: order.cancelledAt,
+    rejectedAt: order.rejectedAt,
   };
 }

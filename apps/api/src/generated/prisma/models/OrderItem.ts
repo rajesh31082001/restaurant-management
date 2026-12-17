@@ -298,6 +298,7 @@ export type OrderItemWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
   addons?: Prisma.OrderItemAddonListRelationFilter
+  kitchenTicketItems?: Prisma.KitchenTicketItemListRelationFilter
 }
 
 export type OrderItemOrderByWithRelationInput = {
@@ -317,6 +318,7 @@ export type OrderItemOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
   addons?: Prisma.OrderItemAddonOrderByRelationAggregateInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemOrderByRelationAggregateInput
 }
 
 export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +342,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
   addons?: Prisma.OrderItemAddonListRelationFilter
+  kitchenTicketItems?: Prisma.KitchenTicketItemListRelationFilter
 }, "id" | "id_restaurantId">
 
 export type OrderItemOrderByWithAggregationInput = {
@@ -399,6 +402,7 @@ export type OrderItemCreateInput = {
   updatedAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   addons?: Prisma.OrderItemAddonCreateNestedManyWithoutOrderItemInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemUncheckedCreateInput = {
@@ -417,6 +421,7 @@ export type OrderItemUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   addons?: Prisma.OrderItemAddonUncheckedCreateNestedManyWithoutOrderItemInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemUpdateInput = {
@@ -434,6 +439,7 @@ export type OrderItemUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   addons?: Prisma.OrderItemAddonUpdateManyWithoutOrderItemNestedInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemUncheckedUpdateInput = {
@@ -452,6 +458,7 @@ export type OrderItemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   addons?: Prisma.OrderItemAddonUncheckedUpdateManyWithoutOrderItemNestedInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemCreateManyInput = {
@@ -646,6 +653,20 @@ export type OrderItemUpdateOneRequiredWithoutAddonsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderItemUpdateToOneWithWhereWithoutAddonsInput, Prisma.OrderItemUpdateWithoutAddonsInput>, Prisma.OrderItemUncheckedUpdateWithoutAddonsInput>
 }
 
+export type OrderItemCreateNestedOneWithoutKitchenTicketItemsInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedCreateWithoutKitchenTicketItemsInput>
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutKitchenTicketItemsInput
+  connect?: Prisma.OrderItemWhereUniqueInput
+}
+
+export type OrderItemUpdateOneRequiredWithoutKitchenTicketItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedCreateWithoutKitchenTicketItemsInput>
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutKitchenTicketItemsInput
+  upsert?: Prisma.OrderItemUpsertWithoutKitchenTicketItemsInput
+  connect?: Prisma.OrderItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderItemUpdateToOneWithWhereWithoutKitchenTicketItemsInput, Prisma.OrderItemUpdateWithoutKitchenTicketItemsInput>, Prisma.OrderItemUncheckedUpdateWithoutKitchenTicketItemsInput>
+}
+
 export type OrderItemCreateWithoutOrderInput = {
   id?: string
   menuItemId: string
@@ -660,6 +681,7 @@ export type OrderItemCreateWithoutOrderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   addons?: Prisma.OrderItemAddonCreateNestedManyWithoutOrderItemInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemUncheckedCreateWithoutOrderInput = {
@@ -676,6 +698,7 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   addons?: Prisma.OrderItemAddonUncheckedCreateNestedManyWithoutOrderItemInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemCreateOrConnectWithoutOrderInput = {
@@ -738,6 +761,7 @@ export type OrderItemCreateWithoutAddonsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemUncheckedCreateWithoutAddonsInput = {
@@ -755,6 +779,7 @@ export type OrderItemUncheckedCreateWithoutAddonsInput = {
   status?: $Enums.OrderItemStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedCreateNestedManyWithoutOrderItemInput
 }
 
 export type OrderItemCreateOrConnectWithoutAddonsInput = {
@@ -787,6 +812,7 @@ export type OrderItemUpdateWithoutAddonsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutAddonsInput = {
@@ -804,6 +830,93 @@ export type OrderItemUncheckedUpdateWithoutAddonsInput = {
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemCreateWithoutKitchenTicketItemsInput = {
+  id?: string
+  menuItemId: string
+  variantId?: string | null
+  itemName: string
+  variantName?: string | null
+  quantity: number
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  specialInstructions?: string | null
+  status?: $Enums.OrderItemStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  addons?: Prisma.OrderItemAddonCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemUncheckedCreateWithoutKitchenTicketItemsInput = {
+  id?: string
+  restaurantId: string
+  orderId: string
+  menuItemId: string
+  variantId?: string | null
+  itemName: string
+  variantName?: string | null
+  quantity: number
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  specialInstructions?: string | null
+  status?: $Enums.OrderItemStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addons?: Prisma.OrderItemAddonUncheckedCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemCreateOrConnectWithoutKitchenTicketItemsInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedCreateWithoutKitchenTicketItemsInput>
+}
+
+export type OrderItemUpsertWithoutKitchenTicketItemsInput = {
+  update: Prisma.XOR<Prisma.OrderItemUpdateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedUpdateWithoutKitchenTicketItemsInput>
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedCreateWithoutKitchenTicketItemsInput>
+  where?: Prisma.OrderItemWhereInput
+}
+
+export type OrderItemUpdateToOneWithWhereWithoutKitchenTicketItemsInput = {
+  where?: Prisma.OrderItemWhereInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateWithoutKitchenTicketItemsInput, Prisma.OrderItemUncheckedUpdateWithoutKitchenTicketItemsInput>
+}
+
+export type OrderItemUpdateWithoutKitchenTicketItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  variantName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  addons?: Prisma.OrderItemAddonUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateWithoutKitchenTicketItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  variantName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addons?: Prisma.OrderItemAddonUncheckedUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemCreateManyOrderInput = {
@@ -835,6 +948,7 @@ export type OrderItemUpdateWithoutOrderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   addons?: Prisma.OrderItemAddonUpdateManyWithoutOrderItemNestedInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutOrderInput = {
@@ -851,6 +965,7 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   addons?: Prisma.OrderItemAddonUncheckedUpdateManyWithoutOrderItemNestedInput
+  kitchenTicketItems?: Prisma.KitchenTicketItemUncheckedUpdateManyWithoutOrderItemNestedInput
 }
 
 export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
@@ -875,10 +990,12 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
 
 export type OrderItemCountOutputType = {
   addons: number
+  kitchenTicketItems: number
 }
 
 export type OrderItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addons?: boolean | OrderItemCountOutputTypeCountAddonsArgs
+  kitchenTicketItems?: boolean | OrderItemCountOutputTypeCountKitchenTicketItemsArgs
 }
 
 /**
@@ -896,6 +1013,13 @@ export type OrderItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type OrderItemCountOutputTypeCountAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderItemAddonWhereInput
+}
+
+/**
+ * OrderItemCountOutputType without action
+ */
+export type OrderItemCountOutputTypeCountKitchenTicketItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KitchenTicketItemWhereInput
 }
 
 
@@ -916,6 +1040,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   addons?: boolean | Prisma.OrderItem$addonsArgs<ExtArgs>
+  kitchenTicketItems?: boolean | Prisma.OrderItem$kitchenTicketItemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
@@ -976,6 +1101,7 @@ export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   addons?: boolean | Prisma.OrderItem$addonsArgs<ExtArgs>
+  kitchenTicketItems?: boolean | Prisma.OrderItem$kitchenTicketItemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -990,6 +1116,7 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     order: Prisma.$OrderPayload<ExtArgs>
     addons: Prisma.$OrderItemAddonPayload<ExtArgs>[]
+    kitchenTicketItems: Prisma.$KitchenTicketItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1402,6 +1529,7 @@ export interface Prisma__OrderItemClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   order<T extends Prisma.OrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   addons<T extends Prisma.OrderItem$addonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$addonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemAddonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kitchenTicketItems<T extends Prisma.OrderItem$kitchenTicketItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$kitchenTicketItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KitchenTicketItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1867,6 +1995,30 @@ export type OrderItem$addonsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.OrderItemAddonScalarFieldEnum | Prisma.OrderItemAddonScalarFieldEnum[]
+}
+
+/**
+ * OrderItem.kitchenTicketItems
+ */
+export type OrderItem$kitchenTicketItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KitchenTicketItem
+   */
+  select?: Prisma.KitchenTicketItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KitchenTicketItem
+   */
+  omit?: Prisma.KitchenTicketItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KitchenTicketItemInclude<ExtArgs> | null
+  where?: Prisma.KitchenTicketItemWhereInput
+  orderBy?: Prisma.KitchenTicketItemOrderByWithRelationInput | Prisma.KitchenTicketItemOrderByWithRelationInput[]
+  cursor?: Prisma.KitchenTicketItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KitchenTicketItemScalarFieldEnum | Prisma.KitchenTicketItemScalarFieldEnum[]
 }
 
 /**

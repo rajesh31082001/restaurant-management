@@ -1,6 +1,6 @@
 # Development Status
 
-- **Current Phase**: Phase 6 – Customer Ordering Application (Complete)
+- **Current Phase**: Phase 9 – Billing, GST, and Payments (Complete)
 - **Completed Phases**:
   - Phase 1 – Project Foundation
   - Phase 2 – Authentication and Multi-Tenancy
@@ -8,12 +8,16 @@
   - Phase 4 – Menu Management
   - Phase 5 – Table Management and QR System
   - Phase 6 – Customer Ordering Application
+  - Phase 7 – Order Management and Kitchen Display System (KDS)
+  - Phase 8 – Staff and Table Operations
+  - Phase 9 – Billing, GST, and Payments
 - **Completed Features**:
-  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches, Invitations, Menu, Tables/QR, and Customer QR Ordering (`POST/GET /api/v1/qr/resolve/:token/orders`, `waiter-call`, `bill-request`) with backend price validation, idempotency keys, snapshot items, and WhatsApp consent persistence
-  - Customer Web PWA (`@restro/customer-web`): React + TypeScript + Vite + Tailwind CSS + React Router + TanStack Query + Zustand mobile-first ordering app
+  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches (including branch GSTIN & UPI VPA config), Invitations, Menu, Tables/QR, Customer QR Ordering & Bill/Payment initiation, Branch Order State Machine, Kitchen Stations & Tickets, authenticated branch-scoped Socket.IO `KitchenGateway`, Waiter Calls, Staff orders & Add Items, Safe Table Closing (order + invoice obligation checks), CGST Rule 46 GST Invoices + `pdfkit` PDF generation, Configurable Tax Rates, Free NPCI `upi://pay` QR with staff UTR verification, Razorpay/Cashfree/Dev-Sandbox payment providers with HMAC webhook verification & deduplication, Split/Tip payments, and Auditable Refunds
+  - Customer Web PWA (`@restro/customer-web`): Mobile-first QR ordering, menu browsing, cart, checkout, order tracking, waiter call, bill request, GST bill view, and free `upi://pay` QR display
+  - Staff & Admin Console (`@restro/admin-web`): Role-based single-app frontend with restaurant/branch switchers, Floor & Tables, Waiter Calls, Orders, KDS, Cashier & GST Billing/Payment/Refund Desk, and Branch/Staff/Tax Slab views
 - **Pending Features**:
-  - Phase 7: Order Management and Kitchen Display System (KDS state machine, kitchen tickets, stations, Socket.IO real-time updates)
-  - Phases 8–14: Staff Ops, Billing/GST/Payments, WhatsApp Business Cloud API, Inventory, Reporting/Google Sheets, Feedback, Production Launch
+  - Phase 10: WhatsApp Business Cloud API Automation (BullMQ async templates, opt-in/out logs, utility vs marketing separation)
+  - Phases 11–14: Inventory Management, Owner Reporting & Google Sheets Sync, Customer Feedback & Google Reviews, Production Testing & Security Hardening
 - **Database Migrations**:
   - `20261214170458_init_core_schema` (applied)
   - `20261214175059_add_phase2_auth_tokens_and_session_families` (applied)
@@ -21,5 +25,7 @@
   - `20261214180743_add_phase4_menu_management` (applied)
   - `20261214182125_add_phase5_tables_and_qr` (applied)
   - `20261214182738_add_phase6_customer_orders_and_waiter_calls` (applied)
+  - `20261214184806_add_phase7_kitchen_kds` (applied)
+  - `20261217180523_add_phase9_billing_gst_payments` (applied)
 - **Next Development Task**:
-  - Begin Phase 7 – Order Management and Kitchen Display System (staff/kitchen order status workflow `PLACED -> ACCEPTED -> PREPARING -> READY -> SERVED -> COMPLETED`, kitchen tickets/stations, and real-time Socket.IO branch-scoped updates).
+  - Begin Phase 10 – WhatsApp Business Automation (BullMQ asynchronous worker & template engine, official Meta WhatsApp Business Cloud API integration module, opt-in/opt-out enforcement, and delivery/retry logging).

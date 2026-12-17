@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { CartCheckoutSheet } from '@/features/cart/CartCheckoutSheet';
 import { ItemDetailModal } from '@/features/menu/ItemDetailModal';
 import { MenuItemCard } from '@/features/menu/MenuItemCard';
+import { CustomerBillSheet } from '@/features/orders/CustomerBillSheet';
 import { OrderTrackingView } from '@/features/orders/OrderTrackingView';
 import { WaiterBillActions } from '@/features/orders/WaiterBillActions';
 import {
@@ -49,6 +50,7 @@ export function TableOrderingPage() {
   const [search, setSearch] = useState('');
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [billOpen, setBillOpen] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
 
   const { items: cartItems, bindToken, addItem, clearCart } = useCartStore();
@@ -183,8 +185,18 @@ export function TableOrderingPage() {
             }}
             onRequestBill={async () => {
               await billRequestMutation.mutateAsync(undefined);
+              setBillOpen(true);
             }}
           />
+          {orders.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setBillOpen(true)}
+              className="mt-2 text-xs font-semibold text-orange-600 hover:underline cursor-pointer"
+            >
+              View GST Bill & Pay via UPI QR →
+            </button>
+          )}
         </div>
       </header>
 
@@ -312,6 +324,12 @@ export function TableOrderingPage() {
         isSubmitting={placeOrderMutation.isPending}
         errorMessage={orderError}
         onSubmitOrder={handlePlaceOrder}
+      />
+
+      <CustomerBillSheet
+        open={billOpen}
+        onClose={() => setBillOpen(false)}
+        token={token}
       />
     </CustomerLayout>
   );

@@ -40,6 +40,10 @@ const RESTAURANT_DETAIL_SELECT = {
       taxInclusivePrices: true,
       allowOnlineOrders: true,
       allowCashPayments: true,
+      upiVpa: true,
+      upiPayeeName: true,
+      invoicePrefix: true,
+      defaultGstType: true,
     },
   },
   _count: {
@@ -250,6 +254,16 @@ export class RestaurantsService {
             ...(s.allowCashPayments !== undefined
               ? { allowCashPayments: s.allowCashPayments }
               : {}),
+            ...(s.upiVpa !== undefined ? { upiVpa: s.upiVpa.trim() } : {}),
+            ...(s.upiPayeeName !== undefined
+              ? { upiPayeeName: s.upiPayeeName.trim() }
+              : {}),
+            ...(s.invoicePrefix !== undefined
+              ? { invoicePrefix: s.invoicePrefix.trim().toUpperCase() }
+              : {}),
+            ...(s.defaultGstType !== undefined
+              ? { defaultGstType: s.defaultGstType }
+              : {}),
           },
           update: {
             ...(s.currency !== undefined ? { currency: s.currency } : {}),
@@ -263,6 +277,16 @@ export class RestaurantsService {
               : {}),
             ...(s.allowCashPayments !== undefined
               ? { allowCashPayments: s.allowCashPayments }
+              : {}),
+            ...(s.upiVpa !== undefined ? { upiVpa: s.upiVpa.trim() } : {}),
+            ...(s.upiPayeeName !== undefined
+              ? { upiPayeeName: s.upiPayeeName.trim() }
+              : {}),
+            ...(s.invoicePrefix !== undefined
+              ? { invoicePrefix: s.invoicePrefix.trim().toUpperCase() }
+              : {}),
+            ...(s.defaultGstType !== undefined
+              ? { defaultGstType: s.defaultGstType }
               : {}),
           },
         });

@@ -174,3 +174,34 @@ export interface PlaceOrderPayload {
     addons?: { addonId: string; quantity: number }[];
   }[];
 }
+
+export interface CustomerInvoice {
+  id: string;
+  invoiceNumber: string;
+  status: 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'VOID' | 'REFUNDED';
+  currency: string;
+  sellerLegalName: string;
+  sellerGstin: string | null;
+  gstType: 'CGST_SGST' | 'IGST' | 'EXEMPT';
+  subtotalAmount: string;
+  discountAmount: string;
+  taxableAmount: string;
+  cgstAmount: string;
+  sgstAmount: string;
+  igstAmount: string;
+  taxAmount: string;
+  tipAmount: string;
+  totalAmount: string;
+  paidAmount: string;
+  balanceDue: string;
+  payments: Array<{
+    id: string;
+    provider: string;
+    method: string;
+    status: string;
+    amount: string;
+    upiUri: string | null;
+    upiQrDataUrl: string | null;
+    paymentLinkUrl: string | null;
+  }>;
+}

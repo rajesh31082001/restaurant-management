@@ -16,6 +16,10 @@
     "dev:customer": "npm run dev --workspace=@restro/customer-web",
     "build:customer": "npm run build --workspace=@restro/customer-web",
     "test:customer": "npm run test --workspace=@restro/customer-web",
-    "lint:customer": "npm run lint --workspace=@restro/customer-web"
+    "lint:customer": "npm run lint --workspace=@restro/customer-web",
+    "dev:admin": "npm run dev --workspace=@restro/admin-web",
+    "build:admin": "npm run build --workspace=@restro/admin-web",
+    "test:admin": "npm run test --workspace=@restro/admin-web",
+    "lint:admin": "npm run lint --workspace=@restro/admin-web"
   }
 }

@@ -80,7 +80,18 @@ export const ModelName = {
   OrderItem: 'OrderItem',
   OrderItemAddon: 'OrderItemAddon',
   OrderStatusHistory: 'OrderStatusHistory',
-  WaiterCall: 'WaiterCall'
+  WaiterCall: 'WaiterCall',
+  OrderCancellation: 'OrderCancellation',
+  KitchenStation: 'KitchenStation',
+  KitchenTicket: 'KitchenTicket',
+  KitchenTicketItem: 'KitchenTicketItem',
+  TaxRate: 'TaxRate',
+  Invoice: 'Invoice',
+  InvoiceItem: 'InvoiceItem',
+  Payment: 'Payment',
+  PaymentTransaction: 'PaymentTransaction',
+  Refund: 'Refund',
+  PaymentWebhookEvent: 'PaymentWebhookEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -130,6 +141,9 @@ export const BranchScalarFieldEnum = {
   postalCode: 'postalCode',
   country: 'country',
   timezone: 'timezone',
+  gstin: 'gstin',
+  upiVpa: 'upiVpa',
+  upiPayeeName: 'upiPayeeName',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -268,6 +282,10 @@ export const RestaurantSettingsScalarFieldEnum = {
   taxInclusivePrices: 'taxInclusivePrices',
   allowOnlineOrders: 'allowOnlineOrders',
   allowCashPayments: 'allowCashPayments',
+  upiVpa: 'upiVpa',
+  upiPayeeName: 'upiPayeeName',
+  invoicePrefix: 'invoicePrefix',
+  defaultGstType: 'defaultGstType',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -507,6 +525,7 @@ export const OrderScalarFieldEnum = {
   tableId: 'tableId',
   tableSessionId: 'tableSessionId',
   customerId: 'customerId',
+  invoiceId: 'invoiceId',
   orderNumber: 'orderNumber',
   idempotencyKey: 'idempotencyKey',
   status: 'status',
@@ -524,6 +543,7 @@ export const OrderScalarFieldEnum = {
   servedAt: 'servedAt',
   completedAt: 'completedAt',
   cancelledAt: 'cancelledAt',
+  rejectedAt: 'rejectedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -598,6 +618,234 @@ export const WaiterCallScalarFieldEnum = {
 export type WaiterCallScalarFieldEnum = (typeof WaiterCallScalarFieldEnum)[keyof typeof WaiterCallScalarFieldEnum]
 
 
+export const OrderCancellationScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  orderId: 'orderId',
+  previousStatus: 'previousStatus',
+  cancellationType: 'cancellationType',
+  reason: 'reason',
+  actorUserId: 'actorUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderCancellationScalarFieldEnum = (typeof OrderCancellationScalarFieldEnum)[keyof typeof OrderCancellationScalarFieldEnum]
+
+
+export const KitchenStationScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  name: 'name',
+  code: 'code',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KitchenStationScalarFieldEnum = (typeof KitchenStationScalarFieldEnum)[keyof typeof KitchenStationScalarFieldEnum]
+
+
+export const KitchenTicketScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  orderId: 'orderId',
+  stationId: 'stationId',
+  ticketNumber: 'ticketNumber',
+  status: 'status',
+  estimatedPrepMinutes: 'estimatedPrepMinutes',
+  acceptedAt: 'acceptedAt',
+  startedAt: 'startedAt',
+  readyAt: 'readyAt',
+  servedAt: 'servedAt',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KitchenTicketScalarFieldEnum = (typeof KitchenTicketScalarFieldEnum)[keyof typeof KitchenTicketScalarFieldEnum]
+
+
+export const KitchenTicketItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  ticketId: 'ticketId',
+  orderItemId: 'orderItemId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KitchenTicketItemScalarFieldEnum = (typeof KitchenTicketItemScalarFieldEnum)[keyof typeof KitchenTicketItemScalarFieldEnum]
+
+
+export const TaxRateScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  name: 'name',
+  ratePercent: 'ratePercent',
+  gstType: 'gstType',
+  hsnSacCode: 'hsnSacCode',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaxRateScalarFieldEnum = (typeof TaxRateScalarFieldEnum)[keyof typeof TaxRateScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableSessionId: 'tableSessionId',
+  customerId: 'customerId',
+  issuedByUserId: 'issuedByUserId',
+  invoiceNumber: 'invoiceNumber',
+  status: 'status',
+  currency: 'currency',
+  sellerLegalName: 'sellerLegalName',
+  sellerTradeName: 'sellerTradeName',
+  sellerGstin: 'sellerGstin',
+  branchName: 'branchName',
+  branchAddress: 'branchAddress',
+  branchState: 'branchState',
+  branchPhone: 'branchPhone',
+  tableNumber: 'tableNumber',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  customerGstin: 'customerGstin',
+  placeOfSupply: 'placeOfSupply',
+  taxRateNameSnapshot: 'taxRateNameSnapshot',
+  taxRatePercentSnapshot: 'taxRatePercentSnapshot',
+  gstType: 'gstType',
+  subtotalAmount: 'subtotalAmount',
+  discountAmount: 'discountAmount',
+  taxableAmount: 'taxableAmount',
+  cgstAmount: 'cgstAmount',
+  sgstAmount: 'sgstAmount',
+  igstAmount: 'igstAmount',
+  taxAmount: 'taxAmount',
+  tipAmount: 'tipAmount',
+  roundOffAmount: 'roundOffAmount',
+  totalAmount: 'totalAmount',
+  paidAmount: 'paidAmount',
+  refundedAmount: 'refundedAmount',
+  notes: 'notes',
+  issuedAt: 'issuedAt',
+  paidAt: 'paidAt',
+  voidedAt: 'voidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  invoiceId: 'invoiceId',
+  orderId: 'orderId',
+  orderItemId: 'orderItemId',
+  description: 'description',
+  hsnSacCode: 'hsnSacCode',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  discountAmount: 'discountAmount',
+  taxableAmount: 'taxableAmount',
+  taxRatePercent: 'taxRatePercent',
+  cgstAmount: 'cgstAmount',
+  sgstAmount: 'sgstAmount',
+  igstAmount: 'igstAmount',
+  totalAmount: 'totalAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  invoiceId: 'invoiceId',
+  initiatedByUserId: 'initiatedByUserId',
+  idempotencyKey: 'idempotencyKey',
+  provider: 'provider',
+  method: 'method',
+  status: 'status',
+  amount: 'amount',
+  tipAmount: 'tipAmount',
+  currency: 'currency',
+  providerOrderId: 'providerOrderId',
+  providerPaymentId: 'providerPaymentId',
+  paymentLinkUrl: 'paymentLinkUrl',
+  upiUri: 'upiUri',
+  upiQrDataUrl: 'upiQrDataUrl',
+  referenceNumber: 'referenceNumber',
+  failureReason: 'failureReason',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  paymentId: 'paymentId',
+  eventType: 'eventType',
+  status: 'status',
+  amount: 'amount',
+  providerTransactionId: 'providerTransactionId',
+  rawPayload: 'rawPayload',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  invoiceId: 'invoiceId',
+  paymentId: 'paymentId',
+  initiatedByUserId: 'initiatedByUserId',
+  idempotencyKey: 'idempotencyKey',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  providerRefundId: 'providerRefundId',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const PaymentWebhookEventScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  externalEventId: 'externalEventId',
+  signatureVerified: 'signatureVerified',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  payload: 'payload',
+  processedAt: 'processedAt'
+} as const
+
+export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -612,6 +860,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

@@ -105,7 +105,7 @@ export class JwtAuthGuard implements CanActivate {
   }
 
   private extractBearerToken(request: AuthenticatedRequest): string | null {
-    const header = request.headers.authorization;
+    const header = request?.headers?.authorization;
     if (typeof header !== 'string') {
       return null;
     }

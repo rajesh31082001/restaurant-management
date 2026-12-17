@@ -34,6 +34,9 @@ const BRANCH_DETAIL_SELECT = {
   postalCode: true,
   country: true,
   timezone: true,
+  gstin: true,
+  upiVpa: true,
+  upiPayeeName: true,
   status: true,
   createdAt: true,
   updatedAt: true,
@@ -111,6 +114,9 @@ export class BranchesService {
             postalCode: dto.postalCode?.trim() || null,
             country: dto.country ?? 'IN',
             timezone: dto.timezone ?? 'Asia/Kolkata',
+            gstin: dto.gstin?.trim().toUpperCase() || null,
+            upiVpa: dto.upiVpa?.trim() || null,
+            upiPayeeName: dto.upiPayeeName?.trim() || null,
             status: BranchStatus.ACTIVE,
           },
           select: { id: true, code: true },
@@ -205,7 +211,10 @@ export class BranchesService {
           dto.state !== undefined ||
           dto.postalCode !== undefined ||
           dto.country !== undefined ||
-          dto.timezone !== undefined;
+          dto.timezone !== undefined ||
+          dto.gstin !== undefined ||
+          dto.upiVpa !== undefined ||
+          dto.upiPayeeName !== undefined;
 
         if (hasScalarFields) {
           await tx.branch.update({
@@ -232,6 +241,15 @@ export class BranchesService {
                 : {}),
               ...(dto.country !== undefined ? { country: dto.country } : {}),
               ...(dto.timezone !== undefined ? { timezone: dto.timezone } : {}),
+              ...(dto.gstin !== undefined
+                ? { gstin: dto.gstin.trim().toUpperCase() }
+                : {}),
+              ...(dto.upiVpa !== undefined
+                ? { upiVpa: dto.upiVpa.trim() }
+                : {}),
+              ...(dto.upiPayeeName !== undefined
+                ? { upiPayeeName: dto.upiPayeeName.trim() }
+                : {}),
             },
           });
         }

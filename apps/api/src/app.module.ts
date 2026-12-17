@@ -8,13 +8,17 @@ import { SecurityModule } from './common/security/security.module.js';
 import { validateEnv } from './config/env.validation.js';
 import { PrismaModule } from './database/prisma.module.js';
 import { RedisModule } from './database/redis.module.js';
+import { RealtimeModule } from './gateways/realtime.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { BranchesModule } from './modules/branches/branches.module.js';
+import { BillingModule } from './modules/billing/billing.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { KitchenModule } from './modules/kitchen/kitchen.module.js';
 import { MembershipsModule } from './modules/memberships/memberships.module.js';
 import { MenuModule } from './modules/menu/menu.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
+import { PaymentsModule } from './modules/payments/payments.module.js';
 import { PlatformModule } from './modules/platform/platform.module.js';
 import { RestaurantsModule } from './modules/restaurants/restaurants.module.js';
 import { TablesModule } from './modules/tables/tables.module.js';
@@ -73,6 +77,7 @@ import { UsersModule } from './modules/users/users.module.js';
     RedisModule,
     SecurityModule,
     AuditModule,
+    RealtimeModule,
     HealthModule,
     UsersModule,
     AuthModule,
@@ -82,6 +87,9 @@ import { UsersModule } from './modules/users/users.module.js';
     MenuModule,
     TablesModule,
     OrdersModule,
+    KitchenModule,
+    BillingModule,
+    PaymentsModule,
     PlatformModule,
   ],
   controllers: [AppController],

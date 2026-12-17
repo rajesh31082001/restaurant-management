@@ -15,6 +15,8 @@
 4. `20261214180743_add_phase4_menu_management` — Added `menus`, `menu_categories`, `menu_items`, `menu_item_variants`, `menu_item_addons`, `menu_item_images`, `menu_item_allergens`, and `menu_item_availability` with composite `(id, restaurantId)` / `(branchId, restaurantId)` foreign keys and `Decimal(10,2)` monetary columns.
 5. `20261214182125_add_phase5_tables_and_qr` — Added `restaurant_tables`, `table_qr_tokens`, and `table_sessions` with composite FKs `(tableId, branchId, restaurantId)` and a PostgreSQL partial unique index enforcing at most one `OPEN` / `BILL_REQUESTED` session per table.
 6. `20261214182738_add_phase6_customer_orders_and_waiter_calls` — Added `customers`, `customer_consents`, `orders`, `order_items`, `order_item_addons`, `order_status_history`, and `waiter_calls` with composite FKs, unique `(branchId, idempotencyKey)` and `(branchId, orderNumber)` constraints, and `Decimal(10,2)` snapshot pricing.
+7. `20261214184806_add_phase7_kitchen_kds` — Added `kitchen_stations`, `kitchen_tickets`, `kitchen_ticket_items`, `order_cancellations`, and `Order.rejectedAt` with composite `(id, branchId, restaurantId)` foreign keys.
+8. `20261217180523_add_phase9_billing_gst_payments` — Added `tax_rates`, `invoices`, `invoice_items`, `payments`, `payment_transactions`, `refunds`, `payment_webhook_events`, `Order.invoiceId`, `Branch.gstin/upiVpa/upiPayeeName`, and `RestaurantSettings.upiVpa/upiPayeeName/invoicePrefix/defaultGstType` with composite tenant/branch FKs, idempotency unique keys, and immutable `Decimal(10,2)` invoice snapshots.
 
 ## Core Schema Summary
 
@@ -33,3 +35,7 @@
 | `menu_item_availability` | Branch-specific pricing, availability & sold-out | Composite FKs to `branches(id, restaurantId)` and `menu_items(id, restaurantId)`, `Decimal(10,2)` `priceOverride` |
 | `restaurant_settings` | Tenant-level operational settings | Unique `restaurantId` FK (`ON DELETE CASCADE`) |
 | `audit_logs` | Sensitive operation audit trail | Indexed by `(restaurantId, createdAt)`, `(branchId, createdAt)`, `(actorUserId, createdAt)` |
+| `tax_rates` | Configurable GST slabs (`CGST_SGST`, `IGST`, `EXEMPT`) | Optional branch override (`branchId`), `Decimal(5,2)` `ratePercent`, default flag |
+| `invoices` / `invoice_items` | CGST Rule 46 GST invoices & snapshots | Composite FKs, unique `(branchId, invoiceNumber)`, legal/GSTIN/tax snapshots, `Decimal(10,2)` amounts |
+| `payments` / `payment_transactions` | Split/partial payments & transaction ledger | Unique `(branchId, idempotencyKey)`, provider refs, NPCI `upiUri`, never marked paid client-side |
+| `refunds` / `payment_webhook_events` | Auditable refunds & webhook deduplication | Unique `(branchId, idempotencyKey)` on refunds; unique `(provider, externalEventId)` on webhook events |

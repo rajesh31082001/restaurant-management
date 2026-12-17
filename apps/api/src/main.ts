@@ -9,6 +9,7 @@ import { configureApp } from './common/bootstrap/configure-app.js';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: true,
+    rawBody: true,
   });
 
   const logger = app.get(Logger);

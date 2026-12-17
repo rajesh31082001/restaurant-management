@@ -30,14 +30,17 @@ import {
 } from '../../common/security/decorators.js';
 import { Permission } from '../../common/security/permissions.js';
 import {
+  AssignWaiterDto,
   CloseTableSessionDto,
   CreateTableDto,
   ListTableSessionsQueryDto,
   ListTablesQueryDto,
+  ListWaiterCallsQueryDto,
   OpenTableSessionDto,
   PublicOpenSessionDto,
   QrDownloadQueryDto,
   RegenerateQrDto,
+  StaffRequestBillDto,
   ToggleQrStatusDto,
   UpdateTableDto,
 } from './dto/tables.dto.js';
@@ -254,6 +257,33 @@ export class TablesController {
   }
 
   @ApiBearerAuth()
+  @Get('branches/:branchId/staff/waiters')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_READ)
+  @ApiOperation({
+    summary: 'List active staff members eligible for waiter assignment in a branch',
+  })
+  @ApiOkResponse({ description: 'Assignable waiters' })
+  listAssignableWaiters(@CurrentTenant() tenant: TenantContext) {
+    return this.tablesService.listAssignableWaiters(tenant);
+  }
+
+  @ApiBearerAuth()
+  @Get('branches/:branchId/sessions/:sessionId')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_READ)
+  @ApiOperation({
+    summary: 'Get detailed table session with orders, waiter calls, and billing summary',
+  })
+  @ApiOkResponse({ description: 'Detailed table session' })
+  getSession(
+    @CurrentTenant() tenant: TenantContext,
+    @Param('sessionId', ParseUUIDPipe) sessionId: string,
+  ) {
+    return this.tablesService.getBranchSession(tenant, sessionId);
+  }
+
+  @ApiBearerAuth()
   @Post('branches/:branchId/tables/:tableId/sessions')
   @TenantScope({ branchParam: 'branchId' })
   @RequirePermissions(Permission.TABLE_MANAGE)
@@ -276,11 +306,61 @@ export class TablesController {
   }
 
   @ApiBearerAuth()
+  @Patch('branches/:branchId/sessions/:sessionId/assign-waiter')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_MANAGE)
+  @ApiOperation({ summary: 'Assign or unassign a waiter to an active table session' })
+  @ApiOkResponse({ description: 'Waiter assignment updated' })
+  assignWaiter(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('sessionId', ParseUUIDPipe) sessionId: string,
+    @Body() dto: AssignWaiterDto,
+    @Req() req: Request,
+  ) {
+    return this.tablesService.assignWaiterToSession(
+      tenant,
+      sessionId,
+      actorUserId,
+      dto,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
+  @Post('branches/:branchId/sessions/:sessionId/request-bill')
+  @HttpCode(HttpStatus.OK)
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_READ)
+  @ApiOperation({
+    summary: 'Mark an active table session as BILL_REQUESTED (waiter/cashier/manager)',
+  })
+  @ApiOkResponse({ description: 'Bill requested' })
+  staffRequestBill(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('sessionId', ParseUUIDPipe) sessionId: string,
+    @Body() dto: StaffRequestBillDto,
+    @Req() req: Request,
+  ) {
+    return this.tablesService.staffRequestBill(
+      tenant,
+      sessionId,
+      actorUserId,
+      dto,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
   @Post('branches/:branchId/sessions/:sessionId/close')
   @HttpCode(HttpStatus.OK)
   @TenantScope({ branchParam: 'branchId' })
-  @RequirePermissions(Permission.TABLE_MANAGE)
-  @ApiOperation({ summary: 'Close an active table session' })
+  @RequirePermissions(Permission.TABLE_READ)
+  @ApiOperation({
+    summary:
+      'Close an active table session (blocks unresolved obligations unless authorized force-close)',
+  })
   @ApiOkResponse({ description: 'Table session closed' })
   closeSession(
     @CurrentTenant() tenant: TenantContext,
@@ -294,6 +374,65 @@ export class TablesController {
       sessionId,
       actorUserId,
       dto,
+      req.ip,
+    );
+  }
+
+  // --------------------------------
+  // WAITER CALLS (STAFF)
+  // --------------------------------
+
+  @ApiBearerAuth()
+  @Get('branches/:branchId/waiter-calls')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_READ)
+  @ApiOperation({ summary: 'List waiter assistance calls for a branch' })
+  @ApiOkResponse({ description: 'Branch waiter calls' })
+  listWaiterCalls(
+    @CurrentTenant() tenant: TenantContext,
+    @Query() query: ListWaiterCallsQueryDto,
+  ) {
+    return this.tablesService.listWaiterCalls(tenant, query);
+  }
+
+  @ApiBearerAuth()
+  @Post('branches/:branchId/waiter-calls/:callId/acknowledge')
+  @HttpCode(HttpStatus.OK)
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_MANAGE)
+  @ApiOperation({ summary: 'Acknowledge an open waiter call' })
+  @ApiOkResponse({ description: 'Waiter call acknowledged' })
+  acknowledgeWaiterCall(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('callId', ParseUUIDPipe) callId: string,
+    @Req() req: Request,
+  ) {
+    return this.tablesService.acknowledgeWaiterCall(
+      tenant,
+      callId,
+      actorUserId,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
+  @Post('branches/:branchId/waiter-calls/:callId/resolve')
+  @HttpCode(HttpStatus.OK)
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.TABLE_MANAGE)
+  @ApiOperation({ summary: 'Resolve a waiter assistance call' })
+  @ApiOkResponse({ description: 'Waiter call resolved' })
+  resolveWaiterCall(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('callId', ParseUUIDPipe) callId: string,
+    @Req() req: Request,
+  ) {
+    return this.tablesService.resolveWaiterCall(
+      tenant,
+      callId,
+      actorUserId,
       req.ip,
     );
   }

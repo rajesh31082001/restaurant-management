@@ -191,3 +191,58 @@ export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
  * 
  */
 export type WaiterCall = Prisma.WaiterCallModel
+/**
+ * Model OrderCancellation
+ * 
+ */
+export type OrderCancellation = Prisma.OrderCancellationModel
+/**
+ * Model KitchenStation
+ * 
+ */
+export type KitchenStation = Prisma.KitchenStationModel
+/**
+ * Model KitchenTicket
+ * 
+ */
+export type KitchenTicket = Prisma.KitchenTicketModel
+/**
+ * Model KitchenTicketItem
+ * 
+ */
+export type KitchenTicketItem = Prisma.KitchenTicketItemModel
+/**
+ * Model TaxRate
+ * 
+ */
+export type TaxRate = Prisma.TaxRateModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceItem
+ * 
+ */
+export type InvoiceItem = Prisma.InvoiceItemModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model PaymentTransaction
+ * 
+ */
+export type PaymentTransaction = Prisma.PaymentTransactionModel
+/**
+ * Model Refund
+ * 
+ */
+export type Refund = Prisma.RefundModel
+/**
+ * Model PaymentWebhookEvent
+ * 
+ */
+export type PaymentWebhookEvent = Prisma.PaymentWebhookEventModel

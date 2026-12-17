@@ -1,16 +1,38 @@
 # Changelog
 
+## Phase 9 – Billing, GST, and Payments
+
+- Added `20261217180523_add_phase9_billing_gst_payments` migration (`tax_rates`, `invoices`, `invoice_items`, `payments`, `payment_transactions`, `refunds`, `payment_webhook_events`, `Order.invoiceId`, `Branch.gstin/upiVpa/upiPayeeName`, `RestaurantSettings.upiVpa/upiPayeeName/invoicePrefix/defaultGstType`).
+- Implemented `BillingModule` (`gst-calculator.ts`, `invoice-pdf.ts` via `pdfkit`, `BillingService`, `BillingController`) for configurable CGST/SGST/IGST calculations (tax-exclusive & tax-inclusive), immutable Rule 46 GST invoice snapshots, PDF downloads, and safe invoice voiding.
+- Implemented `PaymentsModule` (`RazorpayPaymentProvider`, `CashfreePaymentProvider`, free `UpiDeepLinkProvider` generating `upi://pay?pa=...` QR codes with staff UTR verification, and non-production `DevSandboxPaymentProvider`), plus idempotent payment creation, HMAC-SHA256 raw-body webhook reconciliation, automatic `SERVED -> COMPLETED` order transition on full payment, auditable refunds, and customer QR bill/payment endpoints.
+- Integrated open-invoice settlement checks into `TablesService.closeTableSession` and real-time `invoice.updated` / `payment.updated` events into `KitchenGateway`.
+- Connected Cashier GST billing, PDF download, split payments, free UPI QR + UTR confirmation, refunds, and Tax Rate management in `apps/admin-web`, plus `CustomerBillSheet` (`upi://pay` QR & invoice breakdown) in `apps/customer-web`.
+- Added unit tests (`gst-calculator.spec.ts`, `upi-and-webhook.spec.ts`) and full Phase 9 e2e integration tests (`billing-payments.e2e-spec.ts`).
+
+## Phase 8 – Staff and Table Operations
+
+- Extended `TablesModule` (`TablesController`, `TablesService`, `tables.dto.ts`) with assignable branch waiter lookup, detailed table session check summaries, waiter assignment validation, staff bill requests, waiter call queue/acknowledge/resolve workflows, and safe table closing (blocking unresolved order obligations unless `force: true` with `billing:manage` authorization and `forceReason` audit trail).
+- Extended `OrdersModule` (`OrdersController`, `OrdersService`, `staff-orders.dto.ts`) with `activeOnly` order filtering, staff order creation (`POST /branches/:branchId/orders`), and adding items to active orders (`POST /branches/:branchId/orders/:orderId/items`) with server-side Decimal recalculation and open/supplemental `KitchenTicket` synchronization.
+- Extended `KitchenGateway` (`RealtimeModule`) to emit `waiter_call.created`, `waiter_call.updated`, and `table_session.updated` events and include `openWaiterCalls` in `kds_snapshot`.
+- Added unit tests in `tables.service.spec.ts` and WebSocket + HTTP end-to-end tests in `apps/api/test/staff-table-ops.e2e-spec.ts`.
+- Scaffolded the unified role-based `@restro/admin-web` console (`apps/admin-web`) supporting Owner, Restaurant Admin, Branch Manager, Waiter, Kitchen, Cashier, and Inventory views driven by backend RBAC permissions and Socket.IO updates, along with Vitest component/unit tests.
+
+## Phase 7 – Order Management and Kitchen Display System (KDS)
+
+- Installed `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io`, and `socket.io-client` in `@restro/api`.
+- Added `20261214184806_add_phase7_kitchen_kds` migration (`kitchen_stations`, `kitchen_tickets`, `kitchen_ticket_items`, `order_cancellations`, and `Order.rejectedAt`).
+- Implemented validated order state machine (`order-state-machine.ts`) and staff order lifecycle endpoints (`OrdersController`: list/history, accept + ticket generation, reject, cancel, transition status).
+- Implemented `KitchenModule` (`KitchenController`, `KitchenService`, `kitchen.mapper.ts`) for kitchen stations, ticket listing, station assignment, ticket status transitions, and item-level status roll-ups.
+- Implemented `RealtimeModule` / `KitchenGateway` with authenticated Socket.IO connections, branch-scoped room authorization, reconnect `kds_snapshot` hydration, and post-commit `order.*` / `kitchen.ticket.*` broadcasts.
+- Added unit tests (`order-state-machine.spec.ts`) and e2e WebSocket + KDS workflow tests (`kds-orders.e2e-spec.ts`).
+
 ## Phase 6 – Customer Ordering Application
 
-- Added `20261214182738_add_phase6_customer_orders_and_waiter_calls` migration (`customers`, `customer_consents`, `orders`, `order_items`, `order_item_addons`, `order_status_history`, `waiter_calls`).
-- Implemented `OrdersModule` (`CustomerOrdersController`, `OrdersService`, `orders.mapper.ts`, `customer-orders.dto.ts`) for QR-anchored customer order placement (backend-verified prices, snapshot items/add-ons, idempotency deduplication, WhatsApp consent persistence), order tracking, 1-tap waiter calls, and bill requests.
-- Scaffolded `apps/customer-web` PWA (`@restro/customer-web`) using React 19, TypeScript, Vite 8, Tailwind CSS v4, shadcn/ui-style UI components, React Router, TanStack Query, and Zustand.
-- Built mobile-first QR landing, restaurant/branch/table identification, category/dietary/search menu browsing, dish detail modal (variants, add-ons, spice levels, allergens, cooking notes), cart & WhatsApp checkout, live order tracking, and 1-tap Waiter Call / Bill Request controls.
-- Added backend e2e tests (`customer-ordering.e2e-spec.ts`) and frontend unit/component tests (`cart-store.spec.ts`, `MenuItemCard.spec.tsx`).
+- Added `20261214182738_add_phase6_customer_orders_and_waiter_calls` migration, `OrdersModule` customer QR endpoints, and `apps/customer-web` PWA.
 
 ## Phase 5 – Table Management and QR System
 
-- Added `20261214182125_add_phase5_tables_and_qr` migration and implemented `TablesModule` with `qrcode` PNG/SVG generation, token rotation/activation, and table session management.
+- Added `20261214182125_add_phase5_tables_and_qr` migration and implemented `TablesModule`.
 
 ## Phase 4 – Menu Management
 
@@ -18,12 +40,12 @@
 
 ## Phase 3 – Restaurant and Branch Management
 
-- Added `20261214180109_add_phase3_restaurant_branch_and_invitations` migration and implemented `RestaurantsModule`, `BranchesModule`, staff invitations, and branch-manager scoping.
+- Added `20261214180109_add_phase3_restaurant_branch_and_invitations` migration and implemented `RestaurantsModule` and `BranchesModule`.
 
 ## Phase 2 – Authentication and Multi-Tenancy
 
-- Added `20261214175059_add_phase2_auth_tokens_and_session_families` migration and implemented Argon2id auth, rotating refresh tokens, RBAC guards, `AuditModule`, `UsersModule`, `AuthModule`, `MembershipsModule`, and `PlatformModule`.
+- Added `20261214175059_add_phase2_auth_tokens_and_session_families` migration and implemented auth, RBAC guards, `AuditModule`, `UsersModule`, `AuthModule`, `MembershipsModule`, and `PlatformModule`.
 
 ## Phase 1 – Project Foundation
 
-- Initialized npm workspaces monorepo, Docker Compose, NestJS 12 ESM backend, Vitest, Prisma 7 (`@prisma/adapter-pg`), Redis (`ioredis`), Pino logging, `HttpExceptionFilter`, and `/api/v1/health`.
+- Initialized monorepo, Docker Compose, NestJS 12 ESM backend, Vitest, Prisma 7, Redis, Pino logging, and `/api/v1/health`.

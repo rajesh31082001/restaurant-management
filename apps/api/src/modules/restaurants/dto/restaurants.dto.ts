@@ -3,6 +3,7 @@ import { Type } from 'class-transformer';
 import {
   IsBoolean,
   IsEmail,
+  IsEnum,
   IsOptional,
   IsString,
   IsUrl,
@@ -12,9 +13,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { IsIanaTimeZone } from '../../../common/validators/is-timezone.validator.js';
+import { GstType } from '../../../generated/prisma/enums.js';
 
 export const GSTIN_REGEX =
   /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+export const UPI_VPA_REGEX = /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z0-9.-]{2,48}$/;
 
 export class CreateRestaurantDto {
   @ApiProperty({ example: 'Spice Garden Kitchen', maxLength: 150 })
@@ -115,6 +118,33 @@ export class UpdateRestaurantSettingsDto {
   @IsOptional()
   @IsBoolean()
   allowCashPayments?: boolean;
+
+  @ApiPropertyOptional({ example: 'spicegarden@okaxis', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @Matches(UPI_VPA_REGEX, {
+    message: 'upiVpa must be a valid UPI ID (e.g. restaurant@bank)',
+  })
+  upiVpa?: string;
+
+  @ApiPropertyOptional({ example: 'Spice Garden Kitchen', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  upiPayeeName?: string;
+
+  @ApiPropertyOptional({ example: 'INV', maxLength: 20 })
+  @IsOptional()
+  @IsString()
+  @Matches(/^[A-Z0-9-]{2,20}$/, {
+    message: 'invoicePrefix must be 2-20 uppercase alphanumeric or hyphen characters',
+  })
+  invoicePrefix?: string;
+
+  @ApiPropertyOptional({ enum: GstType })
+  @IsOptional()
+  @IsEnum(GstType)
+  defaultGstType?: GstType;
 }
 
 export class UpdateRestaurantDto {

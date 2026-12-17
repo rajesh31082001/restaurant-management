@@ -19,6 +19,10 @@ import {
 } from 'class-validator';
 import { IsIanaTimeZone } from '../../../common/validators/is-timezone.validator.js';
 import { BranchStatus } from '../../../generated/prisma/enums.js';
+import {
+  GSTIN_REGEX,
+  UPI_VPA_REGEX,
+} from '../../restaurants/dto/restaurants.dto.js';
 
 const TIME_HH_MM_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -113,6 +117,28 @@ export class CreateBranchDto {
   @IsIanaTimeZone()
   timezone?: string;
 
+  @ApiPropertyOptional({ example: '19AABCU9603R1ZM', maxLength: 15 })
+  @IsOptional()
+  @IsString()
+  @Matches(GSTIN_REGEX, {
+    message: 'gstin must be a valid 15-character Indian GSTIN',
+  })
+  gstin?: string;
+
+  @ApiPropertyOptional({ example: 'spicegarden.kol@okaxis', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @Matches(UPI_VPA_REGEX, {
+    message: 'upiVpa must be a valid UPI ID',
+  })
+  upiVpa?: string;
+
+  @ApiPropertyOptional({ example: 'Spice Garden Kolkata', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  upiPayeeName?: string;
+
   @ApiPropertyOptional({ type: [OperatingHourInputDto] })
   @IsOptional()
   @IsArray()
@@ -190,6 +216,28 @@ export class UpdateBranchDto {
   @IsOptional()
   @IsIanaTimeZone()
   timezone?: string;
+
+  @ApiPropertyOptional({ example: '19AABCU9603R1ZM', maxLength: 15 })
+  @IsOptional()
+  @IsString()
+  @Matches(GSTIN_REGEX, {
+    message: 'gstin must be a valid 15-character Indian GSTIN',
+  })
+  gstin?: string;
+
+  @ApiPropertyOptional({ example: 'spicegarden.kol@okaxis', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @Matches(UPI_VPA_REGEX, {
+    message: 'upiVpa must be a valid UPI ID',
+  })
+  upiVpa?: string;
+
+  @ApiPropertyOptional({ example: 'Spice Garden Kolkata', maxLength: 120 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  upiPayeeName?: string;
 
   @ApiPropertyOptional({ type: [OperatingHourInputDto] })
   @IsOptional()

@@ -27,6 +27,20 @@ export const envValidationSchema = Joi.object({
   CUSTOMER_WEB_URL: Joi.string()
     .uri({ scheme: ['http', 'https'] })
     .default('http://localhost:5173'),
+
+  PAYMENT_DEFAULT_PROVIDER: Joi.string()
+    .valid('RAZORPAY', 'CASHFREE', 'DEV_SANDBOX')
+    .default('DEV_SANDBOX'),
+  PAYMENT_WEBHOOK_SECRET: Joi.string().min(16).optional(),
+
+  RAZORPAY_KEY_ID: Joi.string().optional().allow(''),
+  RAZORPAY_KEY_SECRET: Joi.string().optional().allow(''),
+  RAZORPAY_WEBHOOK_SECRET: Joi.string().optional().allow(''),
+
+  CASHFREE_CLIENT_ID: Joi.string().optional().allow(''),
+  CASHFREE_CLIENT_SECRET: Joi.string().optional().allow(''),
+  CASHFREE_WEBHOOK_SECRET: Joi.string().optional().allow(''),
+  CASHFREE_ENV: Joi.string().valid('SANDBOX', 'PRODUCTION').default('SANDBOX'),
 });
 
 export function validateEnv(

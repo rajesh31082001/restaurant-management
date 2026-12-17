@@ -149,3 +149,58 @@ All unhandled and HTTP exceptions are normalized by `HttpExceptionFilter`:
 | `GET` | `/api/v1/qr/resolve/:token/orders` | Public (QR token) | Track active table session orders |
 | `POST` | `/api/v1/qr/resolve/:token/waiter-call` | Public (QR token) | Create a waiter assistance request for the table |
 | `POST` | `/api/v1/qr/resolve/:token/bill-request` | Public (QR token) | Request the bill (`BILL_REQUESTED` on active `TableSession`) |
+
+## Phase 7 Endpoints – Branch Orders & Kitchen Display System (KDS)
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/branches/:branchId/orders` | `order:read` | List active and historical orders with filters & pagination |
+| `GET` | `/api/v1/branches/:branchId/orders/:orderId` | `order:read` | Get full order details, items, cancellation, and status history |
+| `POST` | `/api/v1/branches/:branchId/orders/:orderId/accept` | `kitchen:update` | Accept placed order and generate a kitchen ticket |
+| `POST` | `/api/v1/branches/:branchId/orders/:orderId/reject` | `kitchen:update` | Reject placed order with reason (`OrderCancellation`) |
+| `POST` | `/api/v1/branches/:branchId/orders/:orderId/cancel` | `order:manage` | Cancel order and sync open kitchen tickets |
+| `PATCH` | `/api/v1/branches/:branchId/orders/:orderId/status` | `order:read` + transition role check | Transition order status (`PREPARING`, `READY`, `SERVED`, `COMPLETED`) |
+| `GET` / `POST` | `/api/v1/branches/:branchId/kitchen/stations` | `kitchen:read` / `branch:update` | List or create branch kitchen stations |
+| `PATCH` | `/api/v1/branches/:branchId/kitchen/stations/:stationId` | `branch:update` | Update kitchen station |
+| `GET` | `/api/v1/branches/:branchId/kitchen/tickets` | `kitchen:read` | List kitchen tickets for KDS |
+| `PATCH` | `/api/v1/branches/:branchId/kitchen/tickets/:ticketId/assign-station` | `kitchen:update` | Assign ticket to a branch kitchen station |
+| `PATCH` | `/api/v1/branches/:branchId/kitchen/tickets/:ticketId/status` | `kitchen:update` | Transition kitchen ticket status (syncs parent order) |
+| `PATCH` | `/api/v1/branches/:branchId/kitchen/tickets/:ticketId/items/:ticketItemId/status` | `kitchen:update` | Update individual item status (rolls up ticket & order status) |
+
+### Socket.IO Events (`/`)
+
+- **Client -> Server**: `join_branch` (`{ branchId }`, requires staff JWT + branch access), `join_table_session` (requires QR token).
+- **Server -> Client**: `kds_snapshot`, `order.created`, `order.updated`, `kitchen.ticket.created`, `kitchen.ticket.updated`, `waiter_call.created`, `waiter_call.updated`, `table_session.updated` (each carrying `{ eventId, occurredAt, payload }`).
+
+## Phase 8 Endpoints – Staff & Table Operations
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/branches/:branchId/staff/waiters` | `table:read` | List active branch staff eligible for waiter assignment |
+| `GET` | `/api/v1/branches/:branchId/sessions` | `table:read` | List branch table sessions with order counts, unresolved count, waiter calls, and bill totals |
+| `GET` | `/api/v1/branches/:branchId/sessions/:sessionId` | `table:read` | Get full table session check breakdown (orders, waiter calls, summary) |
+| `PATCH` | `/api/v1/branches/:branchId/sessions/:sessionId/assign-waiter` | `table:manage` | Assign or unassign a verified active branch waiter/manager |
+| `POST` | `/api/v1/branches/:branchId/sessions/:sessionId/request-bill` | `table:read` (`table:manage` or `billing:manage`) | Mark an active session `BILL_REQUESTED` and broadcast update |
+| `POST` | `/api/v1/branches/:branchId/sessions/:sessionId/close` | `table:read` (`table:manage` or `billing:manage`; `force` requires `billing:manage`) | Close table session safely; blocks unresolved orders unless authorized `force` with `forceReason` |
+| `GET` | `/api/v1/branches/:branchId/waiter-calls` | `table:read` | List branch waiter assistance calls (`status`, `activeOnly` filters) |
+| `POST` | `/api/v1/branches/:branchId/waiter-calls/:callId/acknowledge` | `table:manage` | Acknowledge an open waiter call |
+| `POST` | `/api/v1/branches/:branchId/waiter-calls/:callId/resolve` | `table:manage` | Resolve an open/acknowledged waiter call |
+| `POST` | `/api/v1/branches/:branchId/orders` | `order:create` | Create a staff/waiter order for a table (opens or reuses active `TableSession`) |
+| `POST` | `/api/v1/branches/:branchId/orders/:orderId/items` | `order:create` | Add items to a non-terminal order, recalculate totals, and sync/create kitchen tickets |
+
+## Phase 9 Endpoints – Billing, GST & Payments
+
+| Method | Path | Access / Permission | Description |
+|---|---|---|---|
+| `GET` / `POST` / `PATCH` | `/api/v1/restaurants/:restaurantId/billing/tax-rates` | `billing:read` / `billing:manage` | Configure restaurant or branch GST tax slabs (CGST+SGST, IGST, Exempt) |
+| `GET` | `/api/v1/branches/:branchId/billing/tax-rates` | `billing:read` | List active GST tax slabs applicable to a branch |
+| `POST` | `/api/v1/branches/:branchId/invoices/from-session/:sessionId` | `billing:manage` | Issue an immutable Rule 46 GST invoice from unbilled session orders |
+| `GET` | `/api/v1/branches/:branchId/invoices` | `billing:read` | List branch invoices with status/session filters |
+| `GET` | `/api/v1/branches/:branchId/invoices/:invoiceId` | `billing:read` | Get full invoice snapshot, items, payments, refunds, and balance due |
+| `GET` | `/api/v1/branches/:branchId/invoices/:invoiceId/pdf` | `billing:read` | Download CGST Rule 46 GST invoice PDF |
+| `POST` | `/api/v1/branches/:branchId/invoices/:invoiceId/void` | `billing:manage` | Void an unpaid invoice and release linked orders |
+| `POST` | `/api/v1/branches/:branchId/invoices/:invoiceId/payments` | `billing:manage` | Initiate split or full payment (Cash, UPI QR `upi://pay`, Razorpay, Cashfree, or Dev Sandbox) |
+| `POST` | `/api/v1/branches/:branchId/payments/:paymentId/confirm-manual` | `billing:manage` | Verify UTR / POS slip reference and settle pending UPI deep-link or manual payments |
+| `POST` | `/api/v1/branches/:branchId/payments/:paymentId/refunds` | `billing:manage` | Create an idempotent, auditable full or partial refund |
+| `GET` / `POST` | `/api/v1/qr/resolve/:token/invoice` & `/payments` | Public (QR token) | Customer GST invoice summary and UPI QR / online gateway payment initiation |
+| `POST` | `/api/v1/webhooks/payments/:provider` | Public (HMAC signature verified) | Idempotent webhook receiver (`razorpay`, `cashfree`, `dev_sandbox`) |
