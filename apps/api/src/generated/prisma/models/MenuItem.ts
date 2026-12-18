@@ -311,6 +311,7 @@ export type MenuItemWhereInput = {
   images?: Prisma.MenuItemImageListRelationFilter
   allergens?: Prisma.MenuItemAllergenListRelationFilter
   branchAvailability?: Prisma.MenuItemBranchAvailabilityListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
 }
 
 export type MenuItemOrderByWithRelationInput = {
@@ -336,6 +337,7 @@ export type MenuItemOrderByWithRelationInput = {
   images?: Prisma.MenuItemImageOrderByRelationAggregateInput
   allergens?: Prisma.MenuItemAllergenOrderByRelationAggregateInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityOrderByRelationAggregateInput
+  recipes?: Prisma.RecipeOrderByRelationAggregateInput
 }
 
 export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +367,7 @@ export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
   images?: Prisma.MenuItemImageListRelationFilter
   allergens?: Prisma.MenuItemAllergenListRelationFilter
   branchAvailability?: Prisma.MenuItemBranchAvailabilityListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
 }, "id" | "id_restaurantId">
 
 export type MenuItemOrderByWithAggregationInput = {
@@ -432,6 +435,7 @@ export type MenuItemCreateInput = {
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateInput = {
@@ -455,6 +459,7 @@ export type MenuItemUncheckedCreateInput = {
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUpdateInput = {
@@ -478,6 +483,7 @@ export type MenuItemUpdateInput = {
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateInput = {
@@ -501,6 +507,7 @@ export type MenuItemUncheckedUpdateInput = {
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateManyInput = {
@@ -819,6 +826,20 @@ export type MenuItemUpdateOneRequiredWithoutBranchAvailabilityNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemUpdateToOneWithWhereWithoutBranchAvailabilityInput, Prisma.MenuItemUpdateWithoutBranchAvailabilityInput>, Prisma.MenuItemUncheckedUpdateWithoutBranchAvailabilityInput>
 }
 
+export type MenuItemCreateNestedOneWithoutRecipesInput = {
+  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutRecipesInput, Prisma.MenuItemUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutRecipesInput
+  connect?: Prisma.MenuItemWhereUniqueInput
+}
+
+export type MenuItemUpdateOneRequiredWithoutRecipesNestedInput = {
+  create?: Prisma.XOR<Prisma.MenuItemCreateWithoutRecipesInput, Prisma.MenuItemUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.MenuItemCreateOrConnectWithoutRecipesInput
+  upsert?: Prisma.MenuItemUpsertWithoutRecipesInput
+  connect?: Prisma.MenuItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemUpdateToOneWithWhereWithoutRecipesInput, Prisma.MenuItemUpdateWithoutRecipesInput>, Prisma.MenuItemUncheckedUpdateWithoutRecipesInput>
+}
+
 export type MenuItemCreateWithoutRestaurantInput = {
   id?: string
   name: string
@@ -839,6 +860,7 @@ export type MenuItemCreateWithoutRestaurantInput = {
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutRestaurantInput = {
@@ -861,6 +883,7 @@ export type MenuItemUncheckedCreateWithoutRestaurantInput = {
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutRestaurantInput = {
@@ -930,6 +953,7 @@ export type MenuItemCreateWithoutCategoryInput = {
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutCategoryInput = {
@@ -951,6 +975,7 @@ export type MenuItemUncheckedCreateWithoutCategoryInput = {
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutCategoryInput = {
@@ -999,6 +1024,7 @@ export type MenuItemCreateWithoutVariantsInput = {
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutVariantsInput = {
@@ -1021,6 +1047,7 @@ export type MenuItemUncheckedCreateWithoutVariantsInput = {
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutVariantsInput = {
@@ -1059,6 +1086,7 @@ export type MenuItemUpdateWithoutVariantsInput = {
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutVariantsInput = {
@@ -1081,6 +1109,7 @@ export type MenuItemUncheckedUpdateWithoutVariantsInput = {
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutAddonsInput = {
@@ -1103,6 +1132,7 @@ export type MenuItemCreateWithoutAddonsInput = {
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutAddonsInput = {
@@ -1125,6 +1155,7 @@ export type MenuItemUncheckedCreateWithoutAddonsInput = {
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutAddonsInput = {
@@ -1163,6 +1194,7 @@ export type MenuItemUpdateWithoutAddonsInput = {
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutAddonsInput = {
@@ -1185,6 +1217,7 @@ export type MenuItemUncheckedUpdateWithoutAddonsInput = {
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutImagesInput = {
@@ -1207,6 +1240,7 @@ export type MenuItemCreateWithoutImagesInput = {
   addons?: Prisma.MenuItemAddonCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutImagesInput = {
@@ -1229,6 +1263,7 @@ export type MenuItemUncheckedCreateWithoutImagesInput = {
   addons?: Prisma.MenuItemAddonUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutImagesInput = {
@@ -1267,6 +1302,7 @@ export type MenuItemUpdateWithoutImagesInput = {
   addons?: Prisma.MenuItemAddonUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutImagesInput = {
@@ -1289,6 +1325,7 @@ export type MenuItemUncheckedUpdateWithoutImagesInput = {
   addons?: Prisma.MenuItemAddonUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutAllergensInput = {
@@ -1311,6 +1348,7 @@ export type MenuItemCreateWithoutAllergensInput = {
   addons?: Prisma.MenuItemAddonCreateNestedManyWithoutMenuItemInput
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutAllergensInput = {
@@ -1333,6 +1371,7 @@ export type MenuItemUncheckedCreateWithoutAllergensInput = {
   addons?: Prisma.MenuItemAddonUncheckedCreateNestedManyWithoutMenuItemInput
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutAllergensInput = {
@@ -1371,6 +1410,7 @@ export type MenuItemUpdateWithoutAllergensInput = {
   addons?: Prisma.MenuItemAddonUpdateManyWithoutMenuItemNestedInput
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutAllergensInput = {
@@ -1393,6 +1433,7 @@ export type MenuItemUncheckedUpdateWithoutAllergensInput = {
   addons?: Prisma.MenuItemAddonUncheckedUpdateManyWithoutMenuItemNestedInput
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateWithoutBranchAvailabilityInput = {
@@ -1415,6 +1456,7 @@ export type MenuItemCreateWithoutBranchAvailabilityInput = {
   addons?: Prisma.MenuItemAddonCreateNestedManyWithoutMenuItemInput
   images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemUncheckedCreateWithoutBranchAvailabilityInput = {
@@ -1437,6 +1479,7 @@ export type MenuItemUncheckedCreateWithoutBranchAvailabilityInput = {
   addons?: Prisma.MenuItemAddonUncheckedCreateNestedManyWithoutMenuItemInput
   images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
   allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutMenuItemInput
 }
 
 export type MenuItemCreateOrConnectWithoutBranchAvailabilityInput = {
@@ -1475,6 +1518,7 @@ export type MenuItemUpdateWithoutBranchAvailabilityInput = {
   addons?: Prisma.MenuItemAddonUpdateManyWithoutMenuItemNestedInput
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutBranchAvailabilityInput = {
@@ -1497,6 +1541,115 @@ export type MenuItemUncheckedUpdateWithoutBranchAvailabilityInput = {
   addons?: Prisma.MenuItemAddonUncheckedUpdateManyWithoutMenuItemNestedInput
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
+}
+
+export type MenuItemCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dietaryType?: $Enums.DietaryType
+  spiceLevel?: $Enums.SpiceLevel
+  prepTimeMinutes?: number | null
+  isPublished?: boolean
+  publishedAt?: Date | string | null
+  isActive?: boolean
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  restaurant: Prisma.RestaurantCreateNestedOneWithoutMenuItemsInput
+  category: Prisma.MenuCategoryCreateNestedOneWithoutItemsInput
+  variants?: Prisma.MenuItemVariantCreateNestedManyWithoutMenuItemInput
+  addons?: Prisma.MenuItemAddonCreateNestedManyWithoutMenuItemInput
+  images?: Prisma.MenuItemImageCreateNestedManyWithoutMenuItemInput
+  allergens?: Prisma.MenuItemAllergenCreateNestedManyWithoutMenuItemInput
+  branchAvailability?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutMenuItemInput
+}
+
+export type MenuItemUncheckedCreateWithoutRecipesInput = {
+  id?: string
+  restaurantId: string
+  categoryId: string
+  name: string
+  description?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dietaryType?: $Enums.DietaryType
+  spiceLevel?: $Enums.SpiceLevel
+  prepTimeMinutes?: number | null
+  isPublished?: boolean
+  publishedAt?: Date | string | null
+  isActive?: boolean
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  variants?: Prisma.MenuItemVariantUncheckedCreateNestedManyWithoutMenuItemInput
+  addons?: Prisma.MenuItemAddonUncheckedCreateNestedManyWithoutMenuItemInput
+  images?: Prisma.MenuItemImageUncheckedCreateNestedManyWithoutMenuItemInput
+  allergens?: Prisma.MenuItemAllergenUncheckedCreateNestedManyWithoutMenuItemInput
+  branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutMenuItemInput
+}
+
+export type MenuItemCreateOrConnectWithoutRecipesInput = {
+  where: Prisma.MenuItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.MenuItemCreateWithoutRecipesInput, Prisma.MenuItemUncheckedCreateWithoutRecipesInput>
+}
+
+export type MenuItemUpsertWithoutRecipesInput = {
+  update: Prisma.XOR<Prisma.MenuItemUpdateWithoutRecipesInput, Prisma.MenuItemUncheckedUpdateWithoutRecipesInput>
+  create: Prisma.XOR<Prisma.MenuItemCreateWithoutRecipesInput, Prisma.MenuItemUncheckedCreateWithoutRecipesInput>
+  where?: Prisma.MenuItemWhereInput
+}
+
+export type MenuItemUpdateToOneWithWhereWithoutRecipesInput = {
+  where?: Prisma.MenuItemWhereInput
+  data: Prisma.XOR<Prisma.MenuItemUpdateWithoutRecipesInput, Prisma.MenuItemUncheckedUpdateWithoutRecipesInput>
+}
+
+export type MenuItemUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dietaryType?: Prisma.EnumDietaryTypeFieldUpdateOperationsInput | $Enums.DietaryType
+  spiceLevel?: Prisma.EnumSpiceLevelFieldUpdateOperationsInput | $Enums.SpiceLevel
+  prepTimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutMenuItemsNestedInput
+  category?: Prisma.MenuCategoryUpdateOneRequiredWithoutItemsNestedInput
+  variants?: Prisma.MenuItemVariantUpdateManyWithoutMenuItemNestedInput
+  addons?: Prisma.MenuItemAddonUpdateManyWithoutMenuItemNestedInput
+  images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
+  allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
+  branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+}
+
+export type MenuItemUncheckedUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dietaryType?: Prisma.EnumDietaryTypeFieldUpdateOperationsInput | $Enums.DietaryType
+  spiceLevel?: Prisma.EnumSpiceLevelFieldUpdateOperationsInput | $Enums.SpiceLevel
+  prepTimeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  variants?: Prisma.MenuItemVariantUncheckedUpdateManyWithoutMenuItemNestedInput
+  addons?: Prisma.MenuItemAddonUncheckedUpdateManyWithoutMenuItemNestedInput
+  images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
+  allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
+  branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemCreateManyRestaurantInput = {
@@ -1536,6 +1689,7 @@ export type MenuItemUpdateWithoutRestaurantInput = {
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutRestaurantInput = {
@@ -1558,6 +1712,7 @@ export type MenuItemUncheckedUpdateWithoutRestaurantInput = {
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateManyWithoutRestaurantInput = {
@@ -1613,6 +1768,7 @@ export type MenuItemUpdateWithoutCategoryInput = {
   images?: Prisma.MenuItemImageUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateWithoutCategoryInput = {
@@ -1634,6 +1790,7 @@ export type MenuItemUncheckedUpdateWithoutCategoryInput = {
   images?: Prisma.MenuItemImageUncheckedUpdateManyWithoutMenuItemNestedInput
   allergens?: Prisma.MenuItemAllergenUncheckedUpdateManyWithoutMenuItemNestedInput
   branchAvailability?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutMenuItemNestedInput
 }
 
 export type MenuItemUncheckedUpdateManyWithoutCategoryInput = {
@@ -1663,6 +1820,7 @@ export type MenuItemCountOutputType = {
   images: number
   allergens: number
   branchAvailability: number
+  recipes: number
 }
 
 export type MenuItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1671,6 +1829,7 @@ export type MenuItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   images?: boolean | MenuItemCountOutputTypeCountImagesArgs
   allergens?: boolean | MenuItemCountOutputTypeCountAllergensArgs
   branchAvailability?: boolean | MenuItemCountOutputTypeCountBranchAvailabilityArgs
+  recipes?: boolean | MenuItemCountOutputTypeCountRecipesArgs
 }
 
 /**
@@ -1718,6 +1877,13 @@ export type MenuItemCountOutputTypeCountBranchAvailabilityArgs<ExtArgs extends r
   where?: Prisma.MenuItemBranchAvailabilityWhereInput
 }
 
+/**
+ * MenuItemCountOutputType without action
+ */
+export type MenuItemCountOutputTypeCountRecipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecipeWhereInput
+}
+
 
 export type MenuItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1742,6 +1908,7 @@ export type MenuItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   images?: boolean | Prisma.MenuItem$imagesArgs<ExtArgs>
   allergens?: boolean | Prisma.MenuItem$allergensArgs<ExtArgs>
   branchAvailability?: boolean | Prisma.MenuItem$branchAvailabilityArgs<ExtArgs>
+  recipes?: boolean | Prisma.MenuItem$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.MenuItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["menuItem"]>
 
@@ -1812,6 +1979,7 @@ export type MenuItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   images?: boolean | Prisma.MenuItem$imagesArgs<ExtArgs>
   allergens?: boolean | Prisma.MenuItem$allergensArgs<ExtArgs>
   branchAvailability?: boolean | Prisma.MenuItem$branchAvailabilityArgs<ExtArgs>
+  recipes?: boolean | Prisma.MenuItem$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.MenuItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MenuItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1833,6 +2001,7 @@ export type $MenuItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     images: Prisma.$MenuItemImagePayload<ExtArgs>[]
     allergens: Prisma.$MenuItemAllergenPayload<ExtArgs>[]
     branchAvailability: Prisma.$MenuItemBranchAvailabilityPayload<ExtArgs>[]
+    recipes: Prisma.$RecipePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2251,6 +2420,7 @@ export interface Prisma__MenuItemClient<T, Null = never, ExtArgs extends runtime
   images<T extends Prisma.MenuItem$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   allergens<T extends Prisma.MenuItem$allergensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$allergensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemAllergenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branchAvailability<T extends Prisma.MenuItem$branchAvailabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$branchAvailabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MenuItemBranchAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recipes<T extends Prisma.MenuItem$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItem$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2813,6 +2983,30 @@ export type MenuItem$branchAvailabilityArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.MenuItemBranchAvailabilityScalarFieldEnum | Prisma.MenuItemBranchAvailabilityScalarFieldEnum[]
+}
+
+/**
+ * MenuItem.recipes
+ */
+export type MenuItem$recipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Recipe
+   */
+  select?: Prisma.RecipeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Recipe
+   */
+  omit?: Prisma.RecipeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecipeInclude<ExtArgs> | null
+  where?: Prisma.RecipeWhereInput
+  orderBy?: Prisma.RecipeOrderByWithRelationInput | Prisma.RecipeOrderByWithRelationInput[]
+  cursor?: Prisma.RecipeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecipeScalarFieldEnum | Prisma.RecipeScalarFieldEnum[]
 }
 
 /**

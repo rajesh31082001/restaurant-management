@@ -243,6 +243,19 @@ export type RestaurantWhereInput = {
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   refunds?: Prisma.RefundListRelationFilter
+  notificationTemplates?: Prisma.NotificationTemplateListRelationFilter
+  notificationPreferences?: Prisma.NotificationPreferenceListRelationFilter
+  notificationLogs?: Prisma.NotificationLogListRelationFilter
+  inventoryCategories?: Prisma.InventoryCategoryListRelationFilter
+  inventoryItems?: Prisma.InventoryItemListRelationFilter
+  branchInventoryStocks?: Prisma.BranchInventoryStockListRelationFilter
+  suppliers?: Prisma.SupplierListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
+  recipeItems?: Prisma.RecipeItemListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  dailySalesSummaries?: Prisma.DailySalesSummaryListRelationFilter
+  reportExportLogs?: Prisma.ReportExportLogListRelationFilter
 }
 
 export type RestaurantOrderByWithRelationInput = {
@@ -270,6 +283,19 @@ export type RestaurantOrderByWithRelationInput = {
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   refunds?: Prisma.RefundOrderByRelationAggregateInput
+  notificationTemplates?: Prisma.NotificationTemplateOrderByRelationAggregateInput
+  notificationPreferences?: Prisma.NotificationPreferenceOrderByRelationAggregateInput
+  notificationLogs?: Prisma.NotificationLogOrderByRelationAggregateInput
+  inventoryCategories?: Prisma.InventoryCategoryOrderByRelationAggregateInput
+  inventoryItems?: Prisma.InventoryItemOrderByRelationAggregateInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockOrderByRelationAggregateInput
+  suppliers?: Prisma.SupplierOrderByRelationAggregateInput
+  purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  recipes?: Prisma.RecipeOrderByRelationAggregateInput
+  recipeItems?: Prisma.RecipeItemOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryOrderByRelationAggregateInput
+  reportExportLogs?: Prisma.ReportExportLogOrderByRelationAggregateInput
 }
 
 export type RestaurantWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +326,19 @@ export type RestaurantWhereUniqueInput = Prisma.AtLeast<{
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   refunds?: Prisma.RefundListRelationFilter
+  notificationTemplates?: Prisma.NotificationTemplateListRelationFilter
+  notificationPreferences?: Prisma.NotificationPreferenceListRelationFilter
+  notificationLogs?: Prisma.NotificationLogListRelationFilter
+  inventoryCategories?: Prisma.InventoryCategoryListRelationFilter
+  inventoryItems?: Prisma.InventoryItemListRelationFilter
+  branchInventoryStocks?: Prisma.BranchInventoryStockListRelationFilter
+  suppliers?: Prisma.SupplierListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
+  recipeItems?: Prisma.RecipeItemListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  dailySalesSummaries?: Prisma.DailySalesSummaryListRelationFilter
+  reportExportLogs?: Prisma.ReportExportLogListRelationFilter
 }, "id" | "slug">
 
 export type RestaurantOrderByWithAggregationInput = {
@@ -361,6 +400,19 @@ export type RestaurantCreateInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateInput = {
@@ -388,6 +440,19 @@ export type RestaurantUncheckedCreateInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUpdateInput = {
@@ -415,6 +480,19 @@ export type RestaurantUpdateInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateInput = {
@@ -442,6 +520,19 @@ export type RestaurantUncheckedUpdateInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateManyInput = {
@@ -731,6 +822,188 @@ export type RestaurantUpdateOneRequiredWithoutRefundsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutRefundsInput, Prisma.RestaurantUpdateWithoutRefundsInput>, Prisma.RestaurantUncheckedUpdateWithoutRefundsInput>
 }
 
+export type RestaurantCreateNestedOneWithoutNotificationTemplatesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationTemplatesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationTemplatesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutNotificationTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationTemplatesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationTemplatesInput
+  upsert?: Prisma.RestaurantUpsertWithoutNotificationTemplatesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutNotificationTemplatesInput, Prisma.RestaurantUpdateWithoutNotificationTemplatesInput>, Prisma.RestaurantUncheckedUpdateWithoutNotificationTemplatesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutNotificationPreferencesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationPreferencesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationPreferencesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutNotificationPreferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationPreferencesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationPreferencesInput
+  upsert?: Prisma.RestaurantUpsertWithoutNotificationPreferencesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutNotificationPreferencesInput, Prisma.RestaurantUpdateWithoutNotificationPreferencesInput>, Prisma.RestaurantUncheckedUpdateWithoutNotificationPreferencesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutNotificationLogsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedCreateWithoutNotificationLogsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationLogsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutNotificationLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedCreateWithoutNotificationLogsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutNotificationLogsInput
+  upsert?: Prisma.RestaurantUpsertWithoutNotificationLogsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutNotificationLogsInput, Prisma.RestaurantUpdateWithoutNotificationLogsInput>, Prisma.RestaurantUncheckedUpdateWithoutNotificationLogsInput>
+}
+
+export type RestaurantCreateNestedOneWithoutInventoryCategoriesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutInventoryCategoriesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutInventoryCategoriesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutInventoryCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutInventoryCategoriesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutInventoryCategoriesInput
+  upsert?: Prisma.RestaurantUpsertWithoutInventoryCategoriesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutInventoryCategoriesInput, Prisma.RestaurantUpdateWithoutInventoryCategoriesInput>, Prisma.RestaurantUncheckedUpdateWithoutInventoryCategoriesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutInventoryItemsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedCreateWithoutInventoryItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutInventoryItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutInventoryItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedCreateWithoutInventoryItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutInventoryItemsInput
+  upsert?: Prisma.RestaurantUpsertWithoutInventoryItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutInventoryItemsInput, Prisma.RestaurantUpdateWithoutInventoryItemsInput>, Prisma.RestaurantUncheckedUpdateWithoutInventoryItemsInput>
+}
+
+export type RestaurantCreateNestedOneWithoutBranchInventoryStocksInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedCreateWithoutBranchInventoryStocksInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutBranchInventoryStocksInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutBranchInventoryStocksNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedCreateWithoutBranchInventoryStocksInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutBranchInventoryStocksInput
+  upsert?: Prisma.RestaurantUpsertWithoutBranchInventoryStocksInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutBranchInventoryStocksInput, Prisma.RestaurantUpdateWithoutBranchInventoryStocksInput>, Prisma.RestaurantUncheckedUpdateWithoutBranchInventoryStocksInput>
+}
+
+export type RestaurantCreateNestedOneWithoutSuppliersInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutSuppliersInput, Prisma.RestaurantUncheckedCreateWithoutSuppliersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutSuppliersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutSuppliersNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutSuppliersInput, Prisma.RestaurantUncheckedCreateWithoutSuppliersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutSuppliersInput
+  upsert?: Prisma.RestaurantUpsertWithoutSuppliersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutSuppliersInput, Prisma.RestaurantUpdateWithoutSuppliersInput>, Prisma.RestaurantUncheckedUpdateWithoutSuppliersInput>
+}
+
+export type RestaurantCreateNestedOneWithoutPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutPurchaseOrdersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutPurchaseOrdersInput
+  upsert?: Prisma.RestaurantUpsertWithoutPurchaseOrdersInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.RestaurantUpdateWithoutPurchaseOrdersInput>, Prisma.RestaurantUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type RestaurantCreateNestedOneWithoutRecipesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipesInput, Prisma.RestaurantUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutRecipesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutRecipesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipesInput, Prisma.RestaurantUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutRecipesInput
+  upsert?: Prisma.RestaurantUpsertWithoutRecipesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutRecipesInput, Prisma.RestaurantUpdateWithoutRecipesInput>, Prisma.RestaurantUncheckedUpdateWithoutRecipesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutRecipeItemsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedCreateWithoutRecipeItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutRecipeItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutRecipeItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedCreateWithoutRecipeItemsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutRecipeItemsInput
+  upsert?: Prisma.RestaurantUpsertWithoutRecipeItemsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutRecipeItemsInput, Prisma.RestaurantUpdateWithoutRecipeItemsInput>, Prisma.RestaurantUncheckedUpdateWithoutRecipeItemsInput>
+}
+
+export type RestaurantCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutStockMovementsInput, Prisma.RestaurantUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutStockMovementsInput, Prisma.RestaurantUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.RestaurantUpsertWithoutStockMovementsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.RestaurantUpdateWithoutStockMovementsInput>, Prisma.RestaurantUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type RestaurantCreateNestedOneWithoutDailySalesSummariesInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedCreateWithoutDailySalesSummariesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutDailySalesSummariesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutDailySalesSummariesNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedCreateWithoutDailySalesSummariesInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutDailySalesSummariesInput
+  upsert?: Prisma.RestaurantUpsertWithoutDailySalesSummariesInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutDailySalesSummariesInput, Prisma.RestaurantUpdateWithoutDailySalesSummariesInput>, Prisma.RestaurantUncheckedUpdateWithoutDailySalesSummariesInput>
+}
+
+export type RestaurantCreateNestedOneWithoutReportExportLogsInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedCreateWithoutReportExportLogsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutReportExportLogsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+}
+
+export type RestaurantUpdateOneRequiredWithoutReportExportLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.RestaurantCreateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedCreateWithoutReportExportLogsInput>
+  connectOrCreate?: Prisma.RestaurantCreateOrConnectWithoutReportExportLogsInput
+  upsert?: Prisma.RestaurantUpsertWithoutReportExportLogsInput
+  connect?: Prisma.RestaurantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantUpdateToOneWithWhereWithoutReportExportLogsInput, Prisma.RestaurantUpdateWithoutReportExportLogsInput>, Prisma.RestaurantUncheckedUpdateWithoutReportExportLogsInput>
+}
+
 export type RestaurantCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -755,6 +1028,19 @@ export type RestaurantCreateWithoutBranchesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutBranchesInput = {
@@ -781,6 +1067,19 @@ export type RestaurantUncheckedCreateWithoutBranchesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutBranchesInput = {
@@ -823,6 +1122,19 @@ export type RestaurantUpdateWithoutBranchesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutBranchesInput = {
@@ -849,6 +1161,19 @@ export type RestaurantUncheckedUpdateWithoutBranchesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutMembershipsInput = {
@@ -875,6 +1200,19 @@ export type RestaurantCreateWithoutMembershipsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutMembershipsInput = {
@@ -901,6 +1239,19 @@ export type RestaurantUncheckedCreateWithoutMembershipsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutMembershipsInput = {
@@ -943,6 +1294,19 @@ export type RestaurantUpdateWithoutMembershipsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutMembershipsInput = {
@@ -969,6 +1333,19 @@ export type RestaurantUncheckedUpdateWithoutMembershipsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutStaffInvitationsInput = {
@@ -995,6 +1372,19 @@ export type RestaurantCreateWithoutStaffInvitationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutStaffInvitationsInput = {
@@ -1021,6 +1411,19 @@ export type RestaurantUncheckedCreateWithoutStaffInvitationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutStaffInvitationsInput = {
@@ -1063,6 +1466,19 @@ export type RestaurantUpdateWithoutStaffInvitationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutStaffInvitationsInput = {
@@ -1089,6 +1505,19 @@ export type RestaurantUncheckedUpdateWithoutStaffInvitationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutSettingsInput = {
@@ -1115,6 +1544,19 @@ export type RestaurantCreateWithoutSettingsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutSettingsInput = {
@@ -1141,6 +1583,19 @@ export type RestaurantUncheckedCreateWithoutSettingsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutSettingsInput = {
@@ -1183,6 +1638,19 @@ export type RestaurantUpdateWithoutSettingsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutSettingsInput = {
@@ -1209,6 +1677,19 @@ export type RestaurantUncheckedUpdateWithoutSettingsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutMenusInput = {
@@ -1235,6 +1716,19 @@ export type RestaurantCreateWithoutMenusInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutMenusInput = {
@@ -1261,6 +1755,19 @@ export type RestaurantUncheckedCreateWithoutMenusInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutMenusInput = {
@@ -1303,6 +1810,19 @@ export type RestaurantUpdateWithoutMenusInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutMenusInput = {
@@ -1329,6 +1849,19 @@ export type RestaurantUncheckedUpdateWithoutMenusInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutMenuCategoriesInput = {
@@ -1355,6 +1888,19 @@ export type RestaurantCreateWithoutMenuCategoriesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutMenuCategoriesInput = {
@@ -1381,6 +1927,19 @@ export type RestaurantUncheckedCreateWithoutMenuCategoriesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutMenuCategoriesInput = {
@@ -1423,6 +1982,19 @@ export type RestaurantUpdateWithoutMenuCategoriesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutMenuCategoriesInput = {
@@ -1449,6 +2021,19 @@ export type RestaurantUncheckedUpdateWithoutMenuCategoriesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutMenuItemsInput = {
@@ -1475,6 +2060,19 @@ export type RestaurantCreateWithoutMenuItemsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutMenuItemsInput = {
@@ -1501,6 +2099,19 @@ export type RestaurantUncheckedCreateWithoutMenuItemsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutMenuItemsInput = {
@@ -1543,6 +2154,19 @@ export type RestaurantUpdateWithoutMenuItemsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutMenuItemsInput = {
@@ -1569,6 +2193,19 @@ export type RestaurantUncheckedUpdateWithoutMenuItemsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutCustomersInput = {
@@ -1595,6 +2232,19 @@ export type RestaurantCreateWithoutCustomersInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutCustomersInput = {
@@ -1621,6 +2271,19 @@ export type RestaurantUncheckedCreateWithoutCustomersInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutCustomersInput = {
@@ -1663,6 +2326,19 @@ export type RestaurantUpdateWithoutCustomersInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutCustomersInput = {
@@ -1689,6 +2365,19 @@ export type RestaurantUncheckedUpdateWithoutCustomersInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutOrdersInput = {
@@ -1715,6 +2404,19 @@ export type RestaurantCreateWithoutOrdersInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutOrdersInput = {
@@ -1741,6 +2443,19 @@ export type RestaurantUncheckedCreateWithoutOrdersInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutOrdersInput = {
@@ -1783,6 +2498,19 @@ export type RestaurantUpdateWithoutOrdersInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutOrdersInput = {
@@ -1809,6 +2537,19 @@ export type RestaurantUncheckedUpdateWithoutOrdersInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutTaxRatesInput = {
@@ -1835,6 +2576,19 @@ export type RestaurantCreateWithoutTaxRatesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutTaxRatesInput = {
@@ -1861,6 +2615,19 @@ export type RestaurantUncheckedCreateWithoutTaxRatesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutTaxRatesInput = {
@@ -1903,6 +2670,19 @@ export type RestaurantUpdateWithoutTaxRatesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutTaxRatesInput = {
@@ -1929,6 +2709,19 @@ export type RestaurantUncheckedUpdateWithoutTaxRatesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutInvoicesInput = {
@@ -1955,6 +2748,19 @@ export type RestaurantCreateWithoutInvoicesInput = {
   taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutInvoicesInput = {
@@ -1981,6 +2787,19 @@ export type RestaurantUncheckedCreateWithoutInvoicesInput = {
   taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutInvoicesInput = {
@@ -2023,6 +2842,19 @@ export type RestaurantUpdateWithoutInvoicesInput = {
   taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutInvoicesInput = {
@@ -2049,6 +2881,19 @@ export type RestaurantUncheckedUpdateWithoutInvoicesInput = {
   taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutPaymentsInput = {
@@ -2075,6 +2920,19 @@ export type RestaurantCreateWithoutPaymentsInput = {
   taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutPaymentsInput = {
@@ -2101,6 +2959,19 @@ export type RestaurantUncheckedCreateWithoutPaymentsInput = {
   taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutPaymentsInput = {
@@ -2143,6 +3014,19 @@ export type RestaurantUpdateWithoutPaymentsInput = {
   taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutPaymentsInput = {
@@ -2169,6 +3053,19 @@ export type RestaurantUncheckedUpdateWithoutPaymentsInput = {
   taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantCreateWithoutRefundsInput = {
@@ -2195,6 +3092,19 @@ export type RestaurantCreateWithoutRefundsInput = {
   taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantUncheckedCreateWithoutRefundsInput = {
@@ -2221,6 +3131,19 @@ export type RestaurantUncheckedCreateWithoutRefundsInput = {
   taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
 }
 
 export type RestaurantCreateOrConnectWithoutRefundsInput = {
@@ -2263,6 +3186,19 @@ export type RestaurantUpdateWithoutRefundsInput = {
   taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
 }
 
 export type RestaurantUncheckedUpdateWithoutRefundsInput = {
@@ -2289,6 +3225,2255 @@ export type RestaurantUncheckedUpdateWithoutRefundsInput = {
   taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutNotificationTemplatesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutNotificationTemplatesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutNotificationTemplatesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationTemplatesInput>
+}
+
+export type RestaurantUpsertWithoutNotificationTemplatesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationTemplatesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationTemplatesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutNotificationTemplatesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationTemplatesInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationTemplatesInput>
+}
+
+export type RestaurantUpdateWithoutNotificationTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutNotificationTemplatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutNotificationPreferencesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutNotificationPreferencesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutNotificationPreferencesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationPreferencesInput>
+}
+
+export type RestaurantUpsertWithoutNotificationPreferencesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationPreferencesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedCreateWithoutNotificationPreferencesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutNotificationPreferencesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationPreferencesInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationPreferencesInput>
+}
+
+export type RestaurantUpdateWithoutNotificationPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutNotificationPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutNotificationLogsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutNotificationLogsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutNotificationLogsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedCreateWithoutNotificationLogsInput>
+}
+
+export type RestaurantUpsertWithoutNotificationLogsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationLogsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedCreateWithoutNotificationLogsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutNotificationLogsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutNotificationLogsInput, Prisma.RestaurantUncheckedUpdateWithoutNotificationLogsInput>
+}
+
+export type RestaurantUpdateWithoutNotificationLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutNotificationLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutInventoryCategoriesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutInventoryCategoriesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutInventoryCategoriesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutInventoryCategoriesInput>
+}
+
+export type RestaurantUpsertWithoutInventoryCategoriesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedUpdateWithoutInventoryCategoriesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedCreateWithoutInventoryCategoriesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutInventoryCategoriesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutInventoryCategoriesInput, Prisma.RestaurantUncheckedUpdateWithoutInventoryCategoriesInput>
+}
+
+export type RestaurantUpdateWithoutInventoryCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutInventoryCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutInventoryItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutInventoryItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutInventoryItemsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedCreateWithoutInventoryItemsInput>
+}
+
+export type RestaurantUpsertWithoutInventoryItemsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedUpdateWithoutInventoryItemsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedCreateWithoutInventoryItemsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutInventoryItemsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutInventoryItemsInput, Prisma.RestaurantUncheckedUpdateWithoutInventoryItemsInput>
+}
+
+export type RestaurantUpdateWithoutInventoryItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutInventoryItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutBranchInventoryStocksInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutBranchInventoryStocksInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutBranchInventoryStocksInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedCreateWithoutBranchInventoryStocksInput>
+}
+
+export type RestaurantUpsertWithoutBranchInventoryStocksInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedUpdateWithoutBranchInventoryStocksInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedCreateWithoutBranchInventoryStocksInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutBranchInventoryStocksInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutBranchInventoryStocksInput, Prisma.RestaurantUncheckedUpdateWithoutBranchInventoryStocksInput>
+}
+
+export type RestaurantUpdateWithoutBranchInventoryStocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutBranchInventoryStocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutSuppliersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutSuppliersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutSuppliersInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutSuppliersInput, Prisma.RestaurantUncheckedCreateWithoutSuppliersInput>
+}
+
+export type RestaurantUpsertWithoutSuppliersInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutSuppliersInput, Prisma.RestaurantUncheckedUpdateWithoutSuppliersInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutSuppliersInput, Prisma.RestaurantUncheckedCreateWithoutSuppliersInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutSuppliersInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutSuppliersInput, Prisma.RestaurantUncheckedUpdateWithoutSuppliersInput>
+}
+
+export type RestaurantUpdateWithoutSuppliersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutSuppliersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutPurchaseOrdersInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutPurchaseOrdersInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedCreateWithoutPurchaseOrdersInput>
+}
+
+export type RestaurantUpsertWithoutPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedUpdateWithoutPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedCreateWithoutPurchaseOrdersInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutPurchaseOrdersInput, Prisma.RestaurantUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type RestaurantUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutRecipesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipesInput, Prisma.RestaurantUncheckedCreateWithoutRecipesInput>
+}
+
+export type RestaurantUpsertWithoutRecipesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutRecipesInput, Prisma.RestaurantUncheckedUpdateWithoutRecipesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipesInput, Prisma.RestaurantUncheckedCreateWithoutRecipesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutRecipesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutRecipesInput, Prisma.RestaurantUncheckedUpdateWithoutRecipesInput>
+}
+
+export type RestaurantUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutRecipeItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutRecipeItemsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutRecipeItemsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedCreateWithoutRecipeItemsInput>
+}
+
+export type RestaurantUpsertWithoutRecipeItemsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedUpdateWithoutRecipeItemsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedCreateWithoutRecipeItemsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutRecipeItemsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutRecipeItemsInput, Prisma.RestaurantUncheckedUpdateWithoutRecipeItemsInput>
+}
+
+export type RestaurantUpdateWithoutRecipeItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutRecipeItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutStockMovementsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutStockMovementsInput, Prisma.RestaurantUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type RestaurantUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutStockMovementsInput, Prisma.RestaurantUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutStockMovementsInput, Prisma.RestaurantUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutStockMovementsInput, Prisma.RestaurantUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type RestaurantUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutDailySalesSummariesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutDailySalesSummariesInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutDailySalesSummariesInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedCreateWithoutDailySalesSummariesInput>
+}
+
+export type RestaurantUpsertWithoutDailySalesSummariesInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedUpdateWithoutDailySalesSummariesInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedCreateWithoutDailySalesSummariesInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutDailySalesSummariesInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutDailySalesSummariesInput, Prisma.RestaurantUncheckedUpdateWithoutDailySalesSummariesInput>
+}
+
+export type RestaurantUpdateWithoutDailySalesSummariesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutDailySalesSummariesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantCreateWithoutReportExportLogsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantUncheckedCreateWithoutReportExportLogsInput = {
+  id?: string
+  name: string
+  legalName?: string | null
+  slug: string
+  email?: string | null
+  phone?: string | null
+  gstin?: string | null
+  logoUrl?: string | null
+  status?: $Enums.RestaurantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutRestaurantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutRestaurantInput
+  settings?: Prisma.RestaurantSettingsUncheckedCreateNestedOneWithoutRestaurantInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedCreateNestedManyWithoutRestaurantInput
+  menus?: Prisma.MenuUncheckedCreateNestedManyWithoutRestaurantInput
+  menuCategories?: Prisma.MenuCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  menuItems?: Prisma.MenuItemUncheckedCreateNestedManyWithoutRestaurantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutRestaurantInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutRestaurantInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutRestaurantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRestaurantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRestaurantInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutRestaurantInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedCreateNestedManyWithoutRestaurantInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutRestaurantInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutRestaurantInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutRestaurantInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutRestaurantInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutRestaurantInput
+  recipeItems?: Prisma.RecipeItemUncheckedCreateNestedManyWithoutRestaurantInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRestaurantInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutRestaurantInput
+}
+
+export type RestaurantCreateOrConnectWithoutReportExportLogsInput = {
+  where: Prisma.RestaurantWhereUniqueInput
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedCreateWithoutReportExportLogsInput>
+}
+
+export type RestaurantUpsertWithoutReportExportLogsInput = {
+  update: Prisma.XOR<Prisma.RestaurantUpdateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedUpdateWithoutReportExportLogsInput>
+  create: Prisma.XOR<Prisma.RestaurantCreateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedCreateWithoutReportExportLogsInput>
+  where?: Prisma.RestaurantWhereInput
+}
+
+export type RestaurantUpdateToOneWithWhereWithoutReportExportLogsInput = {
+  where?: Prisma.RestaurantWhereInput
+  data: Prisma.XOR<Prisma.RestaurantUpdateWithoutReportExportLogsInput, Prisma.RestaurantUncheckedUpdateWithoutReportExportLogsInput>
+}
+
+export type RestaurantUpdateWithoutReportExportLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutRestaurantNestedInput
+}
+
+export type RestaurantUncheckedUpdateWithoutReportExportLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRestaurantStatusFieldUpdateOperationsInput | $Enums.RestaurantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutRestaurantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutRestaurantNestedInput
+  settings?: Prisma.RestaurantSettingsUncheckedUpdateOneWithoutRestaurantNestedInput
+  staffInvitations?: Prisma.StaffInvitationUncheckedUpdateManyWithoutRestaurantNestedInput
+  menus?: Prisma.MenuUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuCategories?: Prisma.MenuCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  menuItems?: Prisma.MenuItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutRestaurantNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutRestaurantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRestaurantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRestaurantNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutRestaurantNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryCategories?: Prisma.InventoryCategoryUncheckedUpdateManyWithoutRestaurantNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  branchInventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutRestaurantNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutRestaurantNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutRestaurantNestedInput
+  recipeItems?: Prisma.RecipeItemUncheckedUpdateManyWithoutRestaurantNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutRestaurantNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutRestaurantNestedInput
 }
 
 
@@ -2309,6 +5494,19 @@ export type RestaurantCountOutputType = {
   invoices: number
   payments: number
   refunds: number
+  notificationTemplates: number
+  notificationPreferences: number
+  notificationLogs: number
+  inventoryCategories: number
+  inventoryItems: number
+  branchInventoryStocks: number
+  suppliers: number
+  purchaseOrders: number
+  recipes: number
+  recipeItems: number
+  stockMovements: number
+  dailySalesSummaries: number
+  reportExportLogs: number
 }
 
 export type RestaurantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2324,6 +5522,19 @@ export type RestaurantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   invoices?: boolean | RestaurantCountOutputTypeCountInvoicesArgs
   payments?: boolean | RestaurantCountOutputTypeCountPaymentsArgs
   refunds?: boolean | RestaurantCountOutputTypeCountRefundsArgs
+  notificationTemplates?: boolean | RestaurantCountOutputTypeCountNotificationTemplatesArgs
+  notificationPreferences?: boolean | RestaurantCountOutputTypeCountNotificationPreferencesArgs
+  notificationLogs?: boolean | RestaurantCountOutputTypeCountNotificationLogsArgs
+  inventoryCategories?: boolean | RestaurantCountOutputTypeCountInventoryCategoriesArgs
+  inventoryItems?: boolean | RestaurantCountOutputTypeCountInventoryItemsArgs
+  branchInventoryStocks?: boolean | RestaurantCountOutputTypeCountBranchInventoryStocksArgs
+  suppliers?: boolean | RestaurantCountOutputTypeCountSuppliersArgs
+  purchaseOrders?: boolean | RestaurantCountOutputTypeCountPurchaseOrdersArgs
+  recipes?: boolean | RestaurantCountOutputTypeCountRecipesArgs
+  recipeItems?: boolean | RestaurantCountOutputTypeCountRecipeItemsArgs
+  stockMovements?: boolean | RestaurantCountOutputTypeCountStockMovementsArgs
+  dailySalesSummaries?: boolean | RestaurantCountOutputTypeCountDailySalesSummariesArgs
+  reportExportLogs?: boolean | RestaurantCountOutputTypeCountReportExportLogsArgs
 }
 
 /**
@@ -2420,6 +5631,97 @@ export type RestaurantCountOutputTypeCountRefundsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.RefundWhereInput
 }
 
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountNotificationTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationTemplateWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountNotificationPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationPreferenceWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountNotificationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationLogWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountInventoryCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryCategoryWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountInventoryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryItemWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountBranchInventoryStocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BranchInventoryStockWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountSuppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountRecipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecipeWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountRecipeItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecipeItemWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountDailySalesSummariesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailySalesSummaryWhereInput
+}
+
+/**
+ * RestaurantCountOutputType without action
+ */
+export type RestaurantCountOutputTypeCountReportExportLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportExportLogWhereInput
+}
+
 
 export type RestaurantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2446,6 +5748,19 @@ export type RestaurantSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   invoices?: boolean | Prisma.Restaurant$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Restaurant$paymentsArgs<ExtArgs>
   refunds?: boolean | Prisma.Restaurant$refundsArgs<ExtArgs>
+  notificationTemplates?: boolean | Prisma.Restaurant$notificationTemplatesArgs<ExtArgs>
+  notificationPreferences?: boolean | Prisma.Restaurant$notificationPreferencesArgs<ExtArgs>
+  notificationLogs?: boolean | Prisma.Restaurant$notificationLogsArgs<ExtArgs>
+  inventoryCategories?: boolean | Prisma.Restaurant$inventoryCategoriesArgs<ExtArgs>
+  inventoryItems?: boolean | Prisma.Restaurant$inventoryItemsArgs<ExtArgs>
+  branchInventoryStocks?: boolean | Prisma.Restaurant$branchInventoryStocksArgs<ExtArgs>
+  suppliers?: boolean | Prisma.Restaurant$suppliersArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Restaurant$purchaseOrdersArgs<ExtArgs>
+  recipes?: boolean | Prisma.Restaurant$recipesArgs<ExtArgs>
+  recipeItems?: boolean | Prisma.Restaurant$recipeItemsArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Restaurant$stockMovementsArgs<ExtArgs>
+  dailySalesSummaries?: boolean | Prisma.Restaurant$dailySalesSummariesArgs<ExtArgs>
+  reportExportLogs?: boolean | Prisma.Restaurant$reportExportLogsArgs<ExtArgs>
   _count?: boolean | Prisma.RestaurantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["restaurant"]>
 
@@ -2506,6 +5821,19 @@ export type RestaurantInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   invoices?: boolean | Prisma.Restaurant$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Restaurant$paymentsArgs<ExtArgs>
   refunds?: boolean | Prisma.Restaurant$refundsArgs<ExtArgs>
+  notificationTemplates?: boolean | Prisma.Restaurant$notificationTemplatesArgs<ExtArgs>
+  notificationPreferences?: boolean | Prisma.Restaurant$notificationPreferencesArgs<ExtArgs>
+  notificationLogs?: boolean | Prisma.Restaurant$notificationLogsArgs<ExtArgs>
+  inventoryCategories?: boolean | Prisma.Restaurant$inventoryCategoriesArgs<ExtArgs>
+  inventoryItems?: boolean | Prisma.Restaurant$inventoryItemsArgs<ExtArgs>
+  branchInventoryStocks?: boolean | Prisma.Restaurant$branchInventoryStocksArgs<ExtArgs>
+  suppliers?: boolean | Prisma.Restaurant$suppliersArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Restaurant$purchaseOrdersArgs<ExtArgs>
+  recipes?: boolean | Prisma.Restaurant$recipesArgs<ExtArgs>
+  recipeItems?: boolean | Prisma.Restaurant$recipeItemsArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Restaurant$stockMovementsArgs<ExtArgs>
+  dailySalesSummaries?: boolean | Prisma.Restaurant$dailySalesSummariesArgs<ExtArgs>
+  reportExportLogs?: boolean | Prisma.Restaurant$reportExportLogsArgs<ExtArgs>
   _count?: boolean | Prisma.RestaurantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RestaurantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2527,6 +5855,19 @@ export type $RestaurantPayload<ExtArgs extends runtime.Types.Extensions.Internal
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     refunds: Prisma.$RefundPayload<ExtArgs>[]
+    notificationTemplates: Prisma.$NotificationTemplatePayload<ExtArgs>[]
+    notificationPreferences: Prisma.$NotificationPreferencePayload<ExtArgs>[]
+    notificationLogs: Prisma.$NotificationLogPayload<ExtArgs>[]
+    inventoryCategories: Prisma.$InventoryCategoryPayload<ExtArgs>[]
+    inventoryItems: Prisma.$InventoryItemPayload<ExtArgs>[]
+    branchInventoryStocks: Prisma.$BranchInventoryStockPayload<ExtArgs>[]
+    suppliers: Prisma.$SupplierPayload<ExtArgs>[]
+    purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    recipes: Prisma.$RecipePayload<ExtArgs>[]
+    recipeItems: Prisma.$RecipeItemPayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    dailySalesSummaries: Prisma.$DailySalesSummaryPayload<ExtArgs>[]
+    reportExportLogs: Prisma.$ReportExportLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2947,6 +6288,19 @@ export interface Prisma__RestaurantClient<T, Null = never, ExtArgs extends runti
   invoices<T extends Prisma.Restaurant$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Restaurant$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refunds<T extends Prisma.Restaurant$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationTemplates<T extends Prisma.Restaurant$notificationTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$notificationTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationPreferences<T extends Prisma.Restaurant$notificationPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$notificationPreferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notificationLogs<T extends Prisma.Restaurant$notificationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$notificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryCategories<T extends Prisma.Restaurant$inventoryCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$inventoryCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inventoryItems<T extends Prisma.Restaurant$inventoryItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$inventoryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  branchInventoryStocks<T extends Prisma.Restaurant$branchInventoryStocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$branchInventoryStocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchInventoryStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  suppliers<T extends Prisma.Restaurant$suppliersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrders<T extends Prisma.Restaurant$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recipes<T extends Prisma.Restaurant$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recipeItems<T extends Prisma.Restaurant$recipeItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$recipeItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipeItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Restaurant$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailySalesSummaries<T extends Prisma.Restaurant$dailySalesSummariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$dailySalesSummariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailySalesSummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportExportLogs<T extends Prisma.Restaurant$reportExportLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Restaurant$reportExportLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportExportLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3684,6 +7038,318 @@ export type Restaurant$refundsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.RefundScalarFieldEnum | Prisma.RefundScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.notificationTemplates
+ */
+export type Restaurant$notificationTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationTemplate
+   */
+  select?: Prisma.NotificationTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationTemplate
+   */
+  omit?: Prisma.NotificationTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationTemplateInclude<ExtArgs> | null
+  where?: Prisma.NotificationTemplateWhereInput
+  orderBy?: Prisma.NotificationTemplateOrderByWithRelationInput | Prisma.NotificationTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationTemplateScalarFieldEnum | Prisma.NotificationTemplateScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.notificationPreferences
+ */
+export type Restaurant$notificationPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationPreference
+   */
+  select?: Prisma.NotificationPreferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationPreference
+   */
+  omit?: Prisma.NotificationPreferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationPreferenceInclude<ExtArgs> | null
+  where?: Prisma.NotificationPreferenceWhereInput
+  orderBy?: Prisma.NotificationPreferenceOrderByWithRelationInput | Prisma.NotificationPreferenceOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationPreferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationPreferenceScalarFieldEnum | Prisma.NotificationPreferenceScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.notificationLogs
+ */
+export type Restaurant$notificationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationLog
+   */
+  select?: Prisma.NotificationLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationLog
+   */
+  omit?: Prisma.NotificationLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationLogInclude<ExtArgs> | null
+  where?: Prisma.NotificationLogWhereInput
+  orderBy?: Prisma.NotificationLogOrderByWithRelationInput | Prisma.NotificationLogOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationLogScalarFieldEnum | Prisma.NotificationLogScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.inventoryCategories
+ */
+export type Restaurant$inventoryCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryCategory
+   */
+  select?: Prisma.InventoryCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryCategory
+   */
+  omit?: Prisma.InventoryCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryCategoryInclude<ExtArgs> | null
+  where?: Prisma.InventoryCategoryWhereInput
+  orderBy?: Prisma.InventoryCategoryOrderByWithRelationInput | Prisma.InventoryCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryCategoryScalarFieldEnum | Prisma.InventoryCategoryScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.inventoryItems
+ */
+export type Restaurant$inventoryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryItem
+   */
+  select?: Prisma.InventoryItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryItem
+   */
+  omit?: Prisma.InventoryItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryItemInclude<ExtArgs> | null
+  where?: Prisma.InventoryItemWhereInput
+  orderBy?: Prisma.InventoryItemOrderByWithRelationInput | Prisma.InventoryItemOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryItemScalarFieldEnum | Prisma.InventoryItemScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.branchInventoryStocks
+ */
+export type Restaurant$branchInventoryStocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BranchInventoryStock
+   */
+  select?: Prisma.BranchInventoryStockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BranchInventoryStock
+   */
+  omit?: Prisma.BranchInventoryStockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInventoryStockInclude<ExtArgs> | null
+  where?: Prisma.BranchInventoryStockWhereInput
+  orderBy?: Prisma.BranchInventoryStockOrderByWithRelationInput | Prisma.BranchInventoryStockOrderByWithRelationInput[]
+  cursor?: Prisma.BranchInventoryStockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BranchInventoryStockScalarFieldEnum | Prisma.BranchInventoryStockScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.suppliers
+ */
+export type Restaurant$suppliersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Supplier
+   */
+  select?: Prisma.SupplierSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Supplier
+   */
+  omit?: Prisma.SupplierOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInclude<ExtArgs> | null
+  where?: Prisma.SupplierWhereInput
+  orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierScalarFieldEnum | Prisma.SupplierScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.purchaseOrders
+ */
+export type Restaurant$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.recipes
+ */
+export type Restaurant$recipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Recipe
+   */
+  select?: Prisma.RecipeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Recipe
+   */
+  omit?: Prisma.RecipeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecipeInclude<ExtArgs> | null
+  where?: Prisma.RecipeWhereInput
+  orderBy?: Prisma.RecipeOrderByWithRelationInput | Prisma.RecipeOrderByWithRelationInput[]
+  cursor?: Prisma.RecipeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecipeScalarFieldEnum | Prisma.RecipeScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.recipeItems
+ */
+export type Restaurant$recipeItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecipeItem
+   */
+  select?: Prisma.RecipeItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecipeItem
+   */
+  omit?: Prisma.RecipeItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecipeItemInclude<ExtArgs> | null
+  where?: Prisma.RecipeItemWhereInput
+  orderBy?: Prisma.RecipeItemOrderByWithRelationInput | Prisma.RecipeItemOrderByWithRelationInput[]
+  cursor?: Prisma.RecipeItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecipeItemScalarFieldEnum | Prisma.RecipeItemScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.stockMovements
+ */
+export type Restaurant$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.dailySalesSummaries
+ */
+export type Restaurant$dailySalesSummariesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailySalesSummary
+   */
+  select?: Prisma.DailySalesSummarySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailySalesSummary
+   */
+  omit?: Prisma.DailySalesSummaryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailySalesSummaryInclude<ExtArgs> | null
+  where?: Prisma.DailySalesSummaryWhereInput
+  orderBy?: Prisma.DailySalesSummaryOrderByWithRelationInput | Prisma.DailySalesSummaryOrderByWithRelationInput[]
+  cursor?: Prisma.DailySalesSummaryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailySalesSummaryScalarFieldEnum | Prisma.DailySalesSummaryScalarFieldEnum[]
+}
+
+/**
+ * Restaurant.reportExportLogs
+ */
+export type Restaurant$reportExportLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportExportLog
+   */
+  select?: Prisma.ReportExportLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportExportLog
+   */
+  omit?: Prisma.ReportExportLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportExportLogInclude<ExtArgs> | null
+  where?: Prisma.ReportExportLogWhereInput
+  orderBy?: Prisma.ReportExportLogOrderByWithRelationInput | Prisma.ReportExportLogOrderByWithRelationInput[]
+  cursor?: Prisma.ReportExportLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportExportLogScalarFieldEnum | Prisma.ReportExportLogScalarFieldEnum[]
 }
 
 /**

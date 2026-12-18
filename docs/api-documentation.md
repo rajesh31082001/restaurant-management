@@ -204,3 +204,44 @@ All unhandled and HTTP exceptions are normalized by `HttpExceptionFilter`:
 | `POST` | `/api/v1/branches/:branchId/payments/:paymentId/refunds` | `billing:manage` | Create an idempotent, auditable full or partial refund |
 | `GET` / `POST` | `/api/v1/qr/resolve/:token/invoice` & `/payments` | Public (QR token) | Customer GST invoice summary and UPI QR / online gateway payment initiation |
 | `POST` | `/api/v1/webhooks/payments/:provider` | Public (HMAC signature verified) | Idempotent webhook receiver (`razorpay`, `cashfree`, `dev_sandbox`) |
+
+## Phase 10 Endpoints – WhatsApp Business Automation
+
+| Method | Path | Access / Permission | Description |
+|---|---|---|---|
+| `PATCH` | `/api/v1/qr/resolve/:token/consents` | Public (QR token) | Customer self-service opt-in / opt-out (`ORDER_UPDATES`, `RECEIPTS`, `MARKETING`) |
+| `GET` / `PUT` | `/api/v1/branches/:branchId/notifications/preferences` | `branch:read` / `branch:update` | Read or update branch WhatsApp triggers, marketing toggle, and staff/owner alert numbers |
+| `GET` / `POST` / `PATCH` | `/api/v1/restaurants/:restaurantId/notifications/templates` | `restaurant:read` / `restaurant:update` | List default + custom WhatsApp templates and upsert/update approved template definitions |
+| `GET` | `/api/v1/branches/:branchId/notifications/logs` | `branch:read` | Paginated WhatsApp delivery, retry, failure, and consent-skip audit logs |
+| `POST` | `/api/v1/branches/:branchId/notifications/campaigns` | `branch:update` | Dispatch idempotent promotional WhatsApp campaign strictly to opted-in customers |
+| `POST` | `/api/v1/branches/:branchId/notifications/service-recovery-alert` | `branch:read` | Queue a private owner/manager service recovery alert for negative dining feedback |
+| `GET` / `PATCH` | `/api/v1/restaurants/:restaurantId/customers/consents` | `restaurant:read` / `restaurant:update` | List customer opt-in/opt-out records or update consent manually |
+| `GET` / `POST` | `/api/v1/webhooks/whatsapp` | Public (`hub.verify_token` / `x-hub-signature-256`) | Meta Cloud API verification challenge, delivery status updates (`SENT`/`DELIVERED`/`READ`/`FAILED`), and `STOP` opt-out handler |
+
+## Phase 11 Endpoints – Inventory Management
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` / `POST` / `PATCH` | `/api/v1/restaurants/:restaurantId/inventory/categories` | `inventory:read` / `inventory:manage` | List, create, and update tenant inventory categories |
+| `GET` / `POST` / `PATCH` | `/api/v1/restaurants/:restaurantId/inventory/items` | `inventory:read` / `inventory:manage` | List, create, and update ingredients with base units and default reorder thresholds |
+| `GET` / `POST` / `PATCH` | `/api/v1/restaurants/:restaurantId/inventory/suppliers` | `inventory:read` / `inventory:manage` | List, create, and update suppliers |
+| `GET` / `PUT` / `DELETE` | `/api/v1/restaurants/:restaurantId/inventory/recipes` | `inventory:read` / `inventory:manage` | Map dish/variant ingredients and required recipe quantities |
+| `GET` / `PUT` | `/api/v1/restaurants/:restaurantId/inventory/policy` | `inventory:read` / `restaurant:update` | Configure shortage, cancellation stock reversal, and auto sold-out policies |
+| `GET` | `/api/v1/branches/:branchId/inventory/catalog` | `inventory:read` | Branch-scoped read view of categories, ingredients, suppliers, recipes, and policy |
+| `GET` / `GET` | `/api/v1/branches/:branchId/inventory/stock` & `/low-stock` | `inventory:read` | Branch-specific stock balances and low-stock alert items |
+| `PATCH` | `/api/v1/branches/:branchId/inventory/stock/:inventoryItemId/reorder-level` | `inventory:manage` | Set branch-specific ingredient reorder threshold |
+| `POST` | `/api/v1/branches/:branchId/inventory/adjustments` | `inventory:manage` | Record opening stock, wastage, or authorized manual adjustment (blocks silent negative) |
+| `GET` | `/api/v1/branches/:branchId/inventory/movements` | `inventory:read` | Paginated branch stock movement audit ledger |
+| `GET` / `POST` | `/api/v1/branches/:branchId/inventory/purchases` & `/:purchaseOrderId/receive` | `inventory:read` / `inventory:manage` | Create/receive branch purchase orders and increment stock atomically |
+| `POST` | `/api/v1/branches/:branchId/inventory/orders/:orderId/reverse-stock` | `inventory:manage` | Authorized manual stock reversal for cancelled/rejected orders |
+
+## Phase 12 Endpoints – Owner Dashboard & Reporting
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` | `/api/v1/restaurants/:restaurantId/reports/dashboard` & `/branches/:branchId/reports/dashboard` | `report:read` | Centralized or branch-scoped live KPIs, revenue trend, branch/payment/item/category/inventory/staff/customer stats |
+| `GET` | `/api/v1/restaurants/:restaurantId/reports/sales` & `/branches/:branchId/reports/sales` | `report:read` | Detailed filtered reports (Daily/Weekly/Monthly, category, payment method, order status, GST slabs, refunds, inventory) |
+| `GET` | `/api/v1/restaurants/:restaurantId/reports/export/xlsx` & `/branches/:branchId/reports/export/xlsx` | `report:read` | Download multi-sheet Excel (`.xlsx`) workbook |
+| `GET` | `/api/v1/restaurants/:restaurantId/reports/exports` | `report:read` | List Excel export audit history |
+| `GET` | `/api/v1/restaurants/:restaurantId/reports/daily-summaries` & `/branches/:branchId/reports/daily-summaries` | `report:read` | List persisted 11 PM daily closing summaries |
+| `POST` | `/api/v1/branches/:branchId/reports/daily-summary/run` | `report:read` | Generate/persist daily summary in branch timezone and send owner WhatsApp alert if enabled |

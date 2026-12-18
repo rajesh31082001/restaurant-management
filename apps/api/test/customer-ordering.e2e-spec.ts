@@ -53,6 +53,9 @@ describe('Phase 6 Customer QR Ordering (e2e)', () => {
 
   afterAll(async () => {
     if (createdRestaurantIds.length > 0) {
+      await prisma.notificationLog.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
       await prisma.waiterCall.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });

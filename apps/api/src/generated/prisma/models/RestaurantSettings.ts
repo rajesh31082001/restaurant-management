@@ -37,6 +37,9 @@ export type RestaurantSettingsMinAggregateOutputType = {
   upiPayeeName: string | null
   invoicePrefix: string | null
   defaultGstType: $Enums.GstType | null
+  stockShortagePolicy: $Enums.StockShortagePolicy | null
+  cancelStockReversalPolicy: $Enums.StockReversalPolicy | null
+  autoMarkSoldOutOnLowStock: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +57,9 @@ export type RestaurantSettingsMaxAggregateOutputType = {
   upiPayeeName: string | null
   invoicePrefix: string | null
   defaultGstType: $Enums.GstType | null
+  stockShortagePolicy: $Enums.StockShortagePolicy | null
+  cancelStockReversalPolicy: $Enums.StockReversalPolicy | null
+  autoMarkSoldOutOnLowStock: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,6 +77,9 @@ export type RestaurantSettingsCountAggregateOutputType = {
   upiPayeeName: number
   invoicePrefix: number
   defaultGstType: number
+  stockShortagePolicy: number
+  cancelStockReversalPolicy: number
+  autoMarkSoldOutOnLowStock: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -90,6 +99,9 @@ export type RestaurantSettingsMinAggregateInputType = {
   upiPayeeName?: true
   invoicePrefix?: true
   defaultGstType?: true
+  stockShortagePolicy?: true
+  cancelStockReversalPolicy?: true
+  autoMarkSoldOutOnLowStock?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -107,6 +119,9 @@ export type RestaurantSettingsMaxAggregateInputType = {
   upiPayeeName?: true
   invoicePrefix?: true
   defaultGstType?: true
+  stockShortagePolicy?: true
+  cancelStockReversalPolicy?: true
+  autoMarkSoldOutOnLowStock?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +139,9 @@ export type RestaurantSettingsCountAggregateInputType = {
   upiPayeeName?: true
   invoicePrefix?: true
   defaultGstType?: true
+  stockShortagePolicy?: true
+  cancelStockReversalPolicy?: true
+  autoMarkSoldOutOnLowStock?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -214,6 +232,9 @@ export type RestaurantSettingsGroupByOutputType = {
   upiPayeeName: string | null
   invoicePrefix: string
   defaultGstType: $Enums.GstType
+  stockShortagePolicy: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock: boolean
   createdAt: Date
   updatedAt: Date
   _count: RestaurantSettingsCountAggregateOutputType | null
@@ -252,6 +273,9 @@ export type RestaurantSettingsWhereInput = {
   upiPayeeName?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
   invoicePrefix?: Prisma.StringFilter<"RestaurantSettings"> | string
   defaultGstType?: Prisma.EnumGstTypeFilter<"RestaurantSettings"> | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFilter<"RestaurantSettings"> | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFilter<"RestaurantSettings"> | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
@@ -270,6 +294,9 @@ export type RestaurantSettingsOrderByWithRelationInput = {
   upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   defaultGstType?: Prisma.SortOrder
+  stockShortagePolicy?: Prisma.SortOrder
+  cancelStockReversalPolicy?: Prisma.SortOrder
+  autoMarkSoldOutOnLowStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   restaurant?: Prisma.RestaurantOrderByWithRelationInput
@@ -291,6 +318,9 @@ export type RestaurantSettingsWhereUniqueInput = Prisma.AtLeast<{
   upiPayeeName?: Prisma.StringNullableFilter<"RestaurantSettings"> | string | null
   invoicePrefix?: Prisma.StringFilter<"RestaurantSettings"> | string
   defaultGstType?: Prisma.EnumGstTypeFilter<"RestaurantSettings"> | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFilter<"RestaurantSettings"> | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFilter<"RestaurantSettings"> | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFilter<"RestaurantSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RestaurantSettings"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
@@ -309,6 +339,9 @@ export type RestaurantSettingsOrderByWithAggregationInput = {
   upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   defaultGstType?: Prisma.SortOrder
+  stockShortagePolicy?: Prisma.SortOrder
+  cancelStockReversalPolicy?: Prisma.SortOrder
+  autoMarkSoldOutOnLowStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RestaurantSettingsCountOrderByAggregateInput
@@ -332,6 +365,9 @@ export type RestaurantSettingsScalarWhereWithAggregatesInput = {
   upiPayeeName?: Prisma.StringNullableWithAggregatesFilter<"RestaurantSettings"> | string | null
   invoicePrefix?: Prisma.StringWithAggregatesFilter<"RestaurantSettings"> | string
   defaultGstType?: Prisma.EnumGstTypeWithAggregatesFilter<"RestaurantSettings"> | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyWithAggregatesFilter<"RestaurantSettings"> | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyWithAggregatesFilter<"RestaurantSettings"> | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolWithAggregatesFilter<"RestaurantSettings"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RestaurantSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RestaurantSettings"> | Date | string
 }
@@ -348,6 +384,9 @@ export type RestaurantSettingsCreateInput = {
   upiPayeeName?: string | null
   invoicePrefix?: string
   defaultGstType?: $Enums.GstType
+  stockShortagePolicy?: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutSettingsInput
@@ -366,6 +405,9 @@ export type RestaurantSettingsUncheckedCreateInput = {
   upiPayeeName?: string | null
   invoicePrefix?: string
   defaultGstType?: $Enums.GstType
+  stockShortagePolicy?: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -382,6 +424,9 @@ export type RestaurantSettingsUpdateInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutSettingsNestedInput
@@ -400,6 +445,9 @@ export type RestaurantSettingsUncheckedUpdateInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +465,9 @@ export type RestaurantSettingsCreateManyInput = {
   upiPayeeName?: string | null
   invoicePrefix?: string
   defaultGstType?: $Enums.GstType
+  stockShortagePolicy?: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -433,6 +484,9 @@ export type RestaurantSettingsUpdateManyMutationInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -450,6 +504,9 @@ export type RestaurantSettingsUncheckedUpdateManyInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -472,6 +529,9 @@ export type RestaurantSettingsCountOrderByAggregateInput = {
   upiPayeeName?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   defaultGstType?: Prisma.SortOrder
+  stockShortagePolicy?: Prisma.SortOrder
+  cancelStockReversalPolicy?: Prisma.SortOrder
+  autoMarkSoldOutOnLowStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -489,6 +549,9 @@ export type RestaurantSettingsMaxOrderByAggregateInput = {
   upiPayeeName?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   defaultGstType?: Prisma.SortOrder
+  stockShortagePolicy?: Prisma.SortOrder
+  cancelStockReversalPolicy?: Prisma.SortOrder
+  autoMarkSoldOutOnLowStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -506,6 +569,9 @@ export type RestaurantSettingsMinOrderByAggregateInput = {
   upiPayeeName?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   defaultGstType?: Prisma.SortOrder
+  stockShortagePolicy?: Prisma.SortOrder
+  cancelStockReversalPolicy?: Prisma.SortOrder
+  autoMarkSoldOutOnLowStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -546,6 +612,14 @@ export type EnumGstTypeFieldUpdateOperationsInput = {
   set?: $Enums.GstType
 }
 
+export type EnumStockShortagePolicyFieldUpdateOperationsInput = {
+  set?: $Enums.StockShortagePolicy
+}
+
+export type EnumStockReversalPolicyFieldUpdateOperationsInput = {
+  set?: $Enums.StockReversalPolicy
+}
+
 export type RestaurantSettingsCreateWithoutRestaurantInput = {
   id?: string
   currency?: string
@@ -558,6 +632,9 @@ export type RestaurantSettingsCreateWithoutRestaurantInput = {
   upiPayeeName?: string | null
   invoicePrefix?: string
   defaultGstType?: $Enums.GstType
+  stockShortagePolicy?: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -574,6 +651,9 @@ export type RestaurantSettingsUncheckedCreateWithoutRestaurantInput = {
   upiPayeeName?: string | null
   invoicePrefix?: string
   defaultGstType?: $Enums.GstType
+  stockShortagePolicy?: $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -606,6 +686,9 @@ export type RestaurantSettingsUpdateWithoutRestaurantInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -622,6 +705,9 @@ export type RestaurantSettingsUncheckedUpdateWithoutRestaurantInput = {
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   defaultGstType?: Prisma.EnumGstTypeFieldUpdateOperationsInput | $Enums.GstType
+  stockShortagePolicy?: Prisma.EnumStockShortagePolicyFieldUpdateOperationsInput | $Enums.StockShortagePolicy
+  cancelStockReversalPolicy?: Prisma.EnumStockReversalPolicyFieldUpdateOperationsInput | $Enums.StockReversalPolicy
+  autoMarkSoldOutOnLowStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -641,6 +727,9 @@ export type RestaurantSettingsSelect<ExtArgs extends runtime.Types.Extensions.In
   upiPayeeName?: boolean
   invoicePrefix?: boolean
   defaultGstType?: boolean
+  stockShortagePolicy?: boolean
+  cancelStockReversalPolicy?: boolean
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -659,6 +748,9 @@ export type RestaurantSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.
   upiPayeeName?: boolean
   invoicePrefix?: boolean
   defaultGstType?: boolean
+  stockShortagePolicy?: boolean
+  cancelStockReversalPolicy?: boolean
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -677,6 +769,9 @@ export type RestaurantSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.
   upiPayeeName?: boolean
   invoicePrefix?: boolean
   defaultGstType?: boolean
+  stockShortagePolicy?: boolean
+  cancelStockReversalPolicy?: boolean
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
@@ -695,11 +790,14 @@ export type RestaurantSettingsSelectScalar = {
   upiPayeeName?: boolean
   invoicePrefix?: boolean
   defaultGstType?: boolean
+  stockShortagePolicy?: boolean
+  cancelStockReversalPolicy?: boolean
+  autoMarkSoldOutOnLowStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RestaurantSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "currency" | "timezone" | "locale" | "taxInclusivePrices" | "allowOnlineOrders" | "allowCashPayments" | "upiVpa" | "upiPayeeName" | "invoicePrefix" | "defaultGstType" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurantSettings"]>
+export type RestaurantSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "currency" | "timezone" | "locale" | "taxInclusivePrices" | "allowOnlineOrders" | "allowCashPayments" | "upiVpa" | "upiPayeeName" | "invoicePrefix" | "defaultGstType" | "stockShortagePolicy" | "cancelStockReversalPolicy" | "autoMarkSoldOutOnLowStock" | "createdAt" | "updatedAt", ExtArgs["result"]["restaurantSettings"]>
 export type RestaurantSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
 }
@@ -728,6 +826,9 @@ export type $RestaurantSettingsPayload<ExtArgs extends runtime.Types.Extensions.
     upiPayeeName: string | null
     invoicePrefix: string
     defaultGstType: $Enums.GstType
+    stockShortagePolicy: $Enums.StockShortagePolicy
+    cancelStockReversalPolicy: $Enums.StockReversalPolicy
+    autoMarkSoldOutOnLowStock: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["restaurantSettings"]>
@@ -1166,6 +1267,9 @@ export interface RestaurantSettingsFieldRefs {
   readonly upiPayeeName: Prisma.FieldRef<"RestaurantSettings", 'String'>
   readonly invoicePrefix: Prisma.FieldRef<"RestaurantSettings", 'String'>
   readonly defaultGstType: Prisma.FieldRef<"RestaurantSettings", 'GstType'>
+  readonly stockShortagePolicy: Prisma.FieldRef<"RestaurantSettings", 'StockShortagePolicy'>
+  readonly cancelStockReversalPolicy: Prisma.FieldRef<"RestaurantSettings", 'StockReversalPolicy'>
+  readonly autoMarkSoldOutOnLowStock: Prisma.FieldRef<"RestaurantSettings", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"RestaurantSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RestaurantSettings", 'DateTime'>
 }

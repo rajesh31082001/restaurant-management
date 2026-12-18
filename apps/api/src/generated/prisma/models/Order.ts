@@ -414,6 +414,7 @@ export type OrderWhereInput = {
   statusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   kitchenTickets?: Prisma.KitchenTicketListRelationFilter
   cancellation?: Prisma.XOR<Prisma.OrderCancellationNullableScalarRelationFilter, Prisma.OrderCancellationWhereInput> | null
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -454,6 +455,7 @@ export type OrderOrderByWithRelationInput = {
   statusHistory?: Prisma.OrderStatusHistoryOrderByRelationAggregateInput
   kitchenTickets?: Prisma.KitchenTicketOrderByRelationAggregateInput
   cancellation?: Prisma.OrderCancellationOrderByWithRelationInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -501,6 +503,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   statusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   kitchenTickets?: Prisma.KitchenTicketListRelationFilter
   cancellation?: Prisma.XOR<Prisma.OrderCancellationNullableScalarRelationFilter, Prisma.OrderCancellationWhereInput> | null
+  stockMovements?: Prisma.StockMovementListRelationFilter
 }, "id" | "branchId_idempotencyKey" | "branchId_orderNumber" | "id_restaurantId" | "id_branchId_restaurantId">
 
 export type OrderOrderByWithAggregationInput = {
@@ -603,6 +606,7 @@ export type OrderCreateInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -637,6 +641,7 @@ export type OrderUncheckedCreateInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -671,6 +676,7 @@ export type OrderUpdateInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -705,6 +711,7 @@ export type OrderUncheckedUpdateInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -929,6 +936,11 @@ export type OrderSumOrderByAggregateInput = {
 export type OrderScalarRelationFilter = {
   is?: Prisma.OrderWhereInput
   isNot?: Prisma.OrderWhereInput
+}
+
+export type OrderNullableScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput | null
+  isNot?: Prisma.OrderWhereInput | null
 }
 
 export type OrderCreateNestedManyWithoutRestaurantInput = {
@@ -1243,6 +1255,22 @@ export type OrderUncheckedUpdateManyWithoutInvoiceNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
+export type OrderCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.OrderUpsertWithoutStockMovementsInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.OrderUpdateWithoutStockMovementsInput>, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
+}
+
 export type OrderCreateWithoutRestaurantInput = {
   id?: string
   orderNumber: string
@@ -1274,6 +1302,7 @@ export type OrderCreateWithoutRestaurantInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRestaurantInput = {
@@ -1307,6 +1336,7 @@ export type OrderUncheckedCreateWithoutRestaurantInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRestaurantInput = {
@@ -1399,6 +1429,7 @@ export type OrderCreateWithoutBranchInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutBranchInput = {
@@ -1431,6 +1462,7 @@ export type OrderUncheckedCreateWithoutBranchInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutBranchInput = {
@@ -1490,6 +1522,7 @@ export type OrderCreateWithoutTableInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutTableInput = {
@@ -1521,6 +1554,7 @@ export type OrderUncheckedCreateWithoutTableInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutTableInput = {
@@ -1580,6 +1614,7 @@ export type OrderCreateWithoutTableSessionInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutTableSessionInput = {
@@ -1611,6 +1646,7 @@ export type OrderUncheckedCreateWithoutTableSessionInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutTableSessionInput = {
@@ -1670,6 +1706,7 @@ export type OrderCreateWithoutCustomerInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -1702,6 +1739,7 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -1761,6 +1799,7 @@ export type OrderCreateWithoutItemsInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -1794,6 +1833,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -1843,6 +1883,7 @@ export type OrderUpdateWithoutItemsInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -1876,6 +1917,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutStatusHistoryInput = {
@@ -1909,6 +1951,7 @@ export type OrderCreateWithoutStatusHistoryInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutStatusHistoryInput = {
@@ -1942,6 +1985,7 @@ export type OrderUncheckedCreateWithoutStatusHistoryInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutStatusHistoryInput = {
@@ -1991,6 +2035,7 @@ export type OrderUpdateWithoutStatusHistoryInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
@@ -2024,6 +2069,7 @@ export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutCancellationInput = {
@@ -2057,6 +2103,7 @@ export type OrderCreateWithoutCancellationInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCancellationInput = {
@@ -2090,6 +2137,7 @@ export type OrderUncheckedCreateWithoutCancellationInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCancellationInput = {
@@ -2139,6 +2187,7 @@ export type OrderUpdateWithoutCancellationInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCancellationInput = {
@@ -2172,6 +2221,7 @@ export type OrderUncheckedUpdateWithoutCancellationInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutKitchenTicketsInput = {
@@ -2205,6 +2255,7 @@ export type OrderCreateWithoutKitchenTicketsInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutKitchenTicketsInput = {
@@ -2238,6 +2289,7 @@ export type OrderUncheckedCreateWithoutKitchenTicketsInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutKitchenTicketsInput = {
@@ -2287,6 +2339,7 @@ export type OrderUpdateWithoutKitchenTicketsInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutKitchenTicketsInput = {
@@ -2320,6 +2373,7 @@ export type OrderUncheckedUpdateWithoutKitchenTicketsInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutInvoiceInput = {
@@ -2353,6 +2407,7 @@ export type OrderCreateWithoutInvoiceInput = {
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutInvoiceInput = {
@@ -2384,6 +2439,7 @@ export type OrderUncheckedCreateWithoutInvoiceInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
   cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutInvoiceInput = {
@@ -2410,6 +2466,158 @@ export type OrderUpdateWithWhereUniqueWithoutInvoiceInput = {
 export type OrderUpdateManyWithWhereWithoutInvoiceInput = {
   where: Prisma.OrderScalarWhereInput
   data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutInvoiceInput>
+}
+
+export type OrderCreateWithoutStockMovementsInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  status?: $Enums.OrderStatus
+  subtotalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  specialInstructions?: string | null
+  customerWhatsapp?: string | null
+  placedAt?: Date | string
+  acceptedAt?: Date | string | null
+  preparingAt?: Date | string | null
+  readyAt?: Date | string | null
+  servedAt?: Date | string | null
+  completedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
+  branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
+  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+  kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutOrderInput
+  cancellation?: Prisma.OrderCancellationCreateNestedOneWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  restaurantId: string
+  branchId: string
+  tableId: string
+  tableSessionId: string
+  customerId?: string | null
+  invoiceId?: string | null
+  orderNumber: string
+  idempotencyKey: string
+  status?: $Enums.OrderStatus
+  subtotalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  specialInstructions?: string | null
+  customerWhatsapp?: string | null
+  placedAt?: Date | string
+  acceptedAt?: Date | string | null
+  preparingAt?: Date | string | null
+  readyAt?: Date | string | null
+  servedAt?: Date | string | null
+  completedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+  kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutOrderInput
+  cancellation?: Prisma.OrderCancellationUncheckedCreateNestedOneWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type OrderUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutStockMovementsInput, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockMovementsInput, Prisma.OrderUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutStockMovementsInput, Prisma.OrderUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type OrderUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preparingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  servedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+  kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
+  cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  specialInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preparingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  servedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+  kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
+  cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateManyRestaurantInput = {
@@ -2472,6 +2680,7 @@ export type OrderUpdateWithoutRestaurantInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRestaurantInput = {
@@ -2505,6 +2714,7 @@ export type OrderUncheckedUpdateWithoutRestaurantInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutRestaurantInput = {
@@ -2595,6 +2805,7 @@ export type OrderUpdateWithoutBranchInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutBranchInput = {
@@ -2627,6 +2838,7 @@ export type OrderUncheckedUpdateWithoutBranchInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutBranchInput = {
@@ -2715,6 +2927,7 @@ export type OrderUpdateWithoutTableInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutTableInput = {
@@ -2746,6 +2959,7 @@ export type OrderUncheckedUpdateWithoutTableInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutTableInput = {
@@ -2833,6 +3047,7 @@ export type OrderUpdateWithoutTableSessionInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutTableSessionInput = {
@@ -2864,6 +3079,7 @@ export type OrderUncheckedUpdateWithoutTableSessionInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutTableSessionInput = {
@@ -2952,6 +3168,7 @@ export type OrderUpdateWithoutCustomerInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -2984,6 +3201,7 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -3072,6 +3290,7 @@ export type OrderUpdateWithoutInvoiceInput = {
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutInvoiceInput = {
@@ -3103,6 +3322,7 @@ export type OrderUncheckedUpdateWithoutInvoiceInput = {
   statusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
   kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutOrderNestedInput
   cancellation?: Prisma.OrderCancellationUncheckedUpdateOneWithoutOrderNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutInvoiceInput = {
@@ -3141,12 +3361,14 @@ export type OrderCountOutputType = {
   items: number
   statusHistory: number
   kitchenTickets: number
+  stockMovements: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | OrderCountOutputTypeCountItemsArgs
   statusHistory?: boolean | OrderCountOutputTypeCountStatusHistoryArgs
   kitchenTickets?: boolean | OrderCountOutputTypeCountKitchenTicketsArgs
+  stockMovements?: boolean | OrderCountOutputTypeCountStockMovementsArgs
 }
 
 /**
@@ -3178,6 +3400,13 @@ export type OrderCountOutputTypeCountStatusHistoryArgs<ExtArgs extends runtime.T
  */
 export type OrderCountOutputTypeCountKitchenTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.KitchenTicketWhereInput
+}
+
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
 }
 
 
@@ -3219,6 +3448,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   statusHistory?: boolean | Prisma.Order$statusHistoryArgs<ExtArgs>
   kitchenTickets?: boolean | Prisma.Order$kitchenTicketsArgs<ExtArgs>
   cancellation?: boolean | Prisma.Order$cancellationArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Order$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -3336,6 +3566,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   statusHistory?: boolean | Prisma.Order$statusHistoryArgs<ExtArgs>
   kitchenTickets?: boolean | Prisma.Order$kitchenTicketsArgs<ExtArgs>
   cancellation?: boolean | Prisma.Order$cancellationArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Order$stockMovementsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3368,6 +3599,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     statusHistory: Prisma.$OrderStatusHistoryPayload<ExtArgs>[]
     kitchenTickets: Prisma.$KitchenTicketPayload<ExtArgs>[]
     cancellation: Prisma.$OrderCancellationPayload<ExtArgs> | null
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3801,6 +4033,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   statusHistory<T extends Prisma.Order$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kitchenTickets<T extends Prisma.Order$kitchenTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$kitchenTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KitchenTicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cancellation<T extends Prisma.Order$cancellationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$cancellationArgs<ExtArgs>>): Prisma.Prisma__OrderCancellationClient<runtime.Types.Result.GetResult<Prisma.$OrderCancellationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  stockMovements<T extends Prisma.Order$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4384,6 +4617,30 @@ export type Order$cancellationArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.OrderCancellationInclude<ExtArgs> | null
   where?: Prisma.OrderCancellationWhereInput
+}
+
+/**
+ * Order.stockMovements
+ */
+export type Order$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

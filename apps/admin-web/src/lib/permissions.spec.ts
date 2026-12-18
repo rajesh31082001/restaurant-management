@@ -56,4 +56,40 @@ describe('admin role-based navigation and landing resolution', () => {
     ]);
     expect(getDefaultLandingPath(cashierPerms, 'CASHIER')).toBe('/app/cashier');
   });
+
+  it('shows WhatsApp notifications and management views to branch managers/owners', () => {
+    const managerPerms = [
+      'restaurant:read',
+      'branch:read',
+      'branch:update',
+      'table:read',
+      'order:read',
+    ];
+
+    const keys = getVisibleNavItems(managerPerms).map((i) => i.key);
+    expect(keys).toContain('notifications');
+    expect(keys).toContain('management');
+  });
+
+  it('routes inventory managers directly to /app/inventory', () => {
+    const invPerms = [
+      'restaurant:read',
+      'branch:read',
+      'inventory:read',
+      'inventory:manage',
+    ];
+
+    const keys = getVisibleNavItems(invPerms).map((i) => i.key);
+    expect(keys).toEqual(['overview', 'inventory']);
+    expect(getDefaultLandingPath(invPerms, 'INVENTORY_MANAGER')).toBe(
+      '/app/inventory',
+    );
+  });
+
+  it('shows reports navigation only to roles with report:read permission', () => {
+    const ownerPerms = ['restaurant:read', 'branch:read', 'report:read'];
+    expect(getVisibleNavItems(ownerPerms).map((i) => i.key)).toContain(
+      'reports',
+    );
+  });
 });

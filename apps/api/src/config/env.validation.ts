@@ -41,6 +41,15 @@ export const envValidationSchema = Joi.object({
   CASHFREE_CLIENT_SECRET: Joi.string().optional().allow(''),
   CASHFREE_WEBHOOK_SECRET: Joi.string().optional().allow(''),
   CASHFREE_ENV: Joi.string().valid('SANDBOX', 'PRODUCTION').default('SANDBOX'),
+
+  WHATSAPP_PROVIDER: Joi.string()
+    .valid('META_CLOUD_API', 'DEV_SANDBOX')
+    .default('DEV_SANDBOX'),
+  WHATSAPP_ACCESS_TOKEN: Joi.string().optional().allow(''),
+  WHATSAPP_PHONE_NUMBER_ID: Joi.string().optional().allow(''),
+  WHATSAPP_APP_SECRET: Joi.string().optional().allow(''),
+  WHATSAPP_VERIFY_TOKEN: Joi.string().optional().allow(''),
+  WHATSAPP_GRAPH_API_VERSION: Joi.string().default('v21.0'),
 });
 
 export function validateEnv(

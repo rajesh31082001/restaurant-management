@@ -3,11 +3,13 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import {
   ConsentChannel,
   ConsentPurpose,
   KitchenTicketStatus,
+  NotificationEventType,
   OrderItemStatus,
   OrderStatus,
   Prisma,
@@ -18,11 +20,13 @@ import type { TenantContext } from '../../common/security/auth-types.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { KitchenGateway } from '../../gateways/kitchen.gateway.js';
 import { AuditService } from '../audit/audit.service.js';
+import { InventoryService } from '../inventory/inventory.service.js';
 import {
   KITCHEN_TICKET_SELECT,
   type SelectedKitchenTicket,
 } from '../kitchen/kitchen.mapper.js';
 import { MenuService } from '../menu/menu.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { TablesService } from '../tables/tables.service.js';
 import type {
   CreateWaiterCallDto,
@@ -52,6 +56,8 @@ export class OrdersService {
     private readonly menuService: MenuService,
     private readonly auditService: AuditService,
     private readonly kitchenGateway: KitchenGateway,
+    @Optional() private readonly notificationsService?: NotificationsService,
+    @Optional() private readonly inventoryService?: InventoryService,
   ) {}
 
   // --------------------------------
@@ -225,6 +231,16 @@ export class OrdersService {
 
       const serialized = serializeOrder(created);
       this.kitchenGateway.emitOrderCreated(serialized);
+      void this.notificationsService?.triggerOrderEvent({
+        restaurantId: serialized.restaurantId,
+        branchId: serialized.branchId,
+        orderId: serialized.id,
+        orderNumber: serialized.orderNumber,
+        tableNumber: serialized.table.tableNumber,
+        customerId: serialized.customerId,
+        customerWhatsapp: serialized.customerWhatsapp,
+        eventType: NotificationEventType.ORDER_CONFIRMATION,
+      });
 
       return {
         isDuplicate: false,
@@ -335,6 +351,13 @@ export class OrdersService {
     });
 
     this.kitchenGateway.emitWaiterCallEvent('waiter_call.created', waiterCall);
+    void this.notificationsService?.triggerWaiterAlert({
+      restaurantId: sessionCtx.restaurant.id,
+      branchId: sessionCtx.branch.id,
+      waiterCallId: waiterCall.id,
+      tableNumber: waiterCall.table.tableNumber,
+      reason: waiterCall.reason ?? 'Assistance requested',
+    });
     return waiterCall;
   }
 
@@ -713,6 +736,7 @@ export class OrdersService {
         where: { id: orderId, branchId, restaurantId },
         select: {
           id: true,
+          orderNumber: true,
           status: true,
           subtotalAmount: true,
           discountAmount: true,
@@ -743,6 +767,23 @@ export class OrdersService {
         existing.id,
         computedItems,
       );
+
+      const inventoryMutation =
+        this.inventoryService && existing.status !== OrderStatus.PLACED
+          ? await this.inventoryService.deductForOrderTx(tx, {
+              restaurantId,
+              branchId,
+              orderId: existing.id,
+              orderNumber: existing.orderNumber,
+              actorUserId,
+              lines: computedItems.map((c) => ({
+                menuItemId: c.menuItemId,
+                variantId: c.variantId,
+                quantity: c.quantity,
+              })),
+              reason: `Stock deducted for items added to order ${existing.orderNumber}`,
+            })
+          : null;
 
       const nextSubtotal = existing.subtotalAmount.add(addedSubtotal);
       const nextTotal = nextSubtotal
@@ -872,7 +913,7 @@ export class OrdersService {
         select: ORDER_FULL_SELECT,
       });
 
-      return { updatedOrder, ticketEventName, affectedTicket };
+      return { updatedOrder, ticketEventName, affectedTicket, inventoryMutation };
     });
 
     const serialized = serializeOrder(result.updatedOrder);
@@ -881,6 +922,11 @@ export class OrdersService {
       this.kitchenGateway.emitTicketEvent(
         result.ticketEventName,
         result.affectedTicket,
+      );
+    }
+    if (result.inventoryMutation?.alerts.length) {
+      void this.inventoryService?.dispatchLowStockNotifications(
+        result.inventoryMutation.alerts,
       );
     }
 
@@ -906,8 +952,16 @@ export class OrdersService {
         },
         select: {
           id: true,
+          orderNumber: true,
           status: true,
-          items: { select: { id: true } },
+          items: {
+            select: {
+              id: true,
+              menuItemId: true,
+              variantId: true,
+              quantity: true,
+            },
+          },
         },
       });
       if (!existing) {
@@ -915,6 +969,21 @@ export class OrdersService {
       }
 
       assertValidOrderTransition(existing.status, OrderStatus.ACCEPTED);
+
+      const inventoryMutation = this.inventoryService
+        ? await this.inventoryService.deductForOrderTx(tx, {
+            restaurantId: tenant.restaurantId,
+            branchId,
+            orderId: existing.id,
+            orderNumber: existing.orderNumber,
+            actorUserId,
+            lines: existing.items.map((item) => ({
+              menuItemId: item.menuItemId,
+              variantId: item.variantId,
+              quantity: item.quantity,
+            })),
+          })
+        : null;
 
       let stationId = dto.stationId ?? null;
       if (stationId) {
@@ -1018,12 +1087,28 @@ export class OrdersService {
         select: ORDER_FULL_SELECT,
       });
 
-      return { updatedOrder, ticket };
+      return { updatedOrder, ticket, inventoryMutation };
     });
 
     const serializedOrder = serializeOrder(result.updatedOrder);
     this.kitchenGateway.emitOrderUpdated(serializedOrder);
     this.kitchenGateway.emitTicketEvent('kitchen.ticket.created', result.ticket);
+    if (result.inventoryMutation?.alerts.length) {
+      void this.inventoryService?.dispatchLowStockNotifications(
+        result.inventoryMutation.alerts,
+      );
+    }
+    void this.notificationsService?.triggerOrderEvent({
+      restaurantId: serializedOrder.restaurantId,
+      branchId: serializedOrder.branchId,
+      orderId: serializedOrder.id,
+      orderNumber: serializedOrder.orderNumber,
+      tableNumber: serializedOrder.table.tableNumber,
+      customerId: serializedOrder.customerId,
+      customerWhatsapp: serializedOrder.customerWhatsapp,
+      eventType: NotificationEventType.ORDER_ACCEPTED,
+      readyInMinutes: dto.estimatedPrepMinutes ?? 20,
+    });
 
     return {
       order: serializedOrder,
@@ -1101,13 +1186,38 @@ export class OrdersService {
           branchId,
           restaurantId: tenant.restaurantId,
         },
-        select: { id: true, status: true },
+        select: {
+          id: true,
+          orderNumber: true,
+          status: true,
+          items: {
+            select: {
+              menuItemId: true,
+              variantId: true,
+              quantity: true,
+            },
+          },
+        },
       });
       if (!existing) {
         throw new NotFoundException('Order not found in this branch');
       }
 
       assertValidOrderTransition(existing.status, dto.status);
+
+      const inventoryMutation =
+        this.inventoryService &&
+        existing.status === OrderStatus.PLACED &&
+        dto.status === OrderStatus.ACCEPTED
+          ? await this.inventoryService.deductForOrderTx(tx, {
+              restaurantId: tenant.restaurantId,
+              branchId,
+              orderId: existing.id,
+              orderNumber: existing.orderNumber,
+              actorUserId,
+              lines: existing.items,
+            })
+          : null;
 
       const now = new Date();
       const timestampPatch: Prisma.OrderUpdateInput = {
@@ -1162,13 +1272,36 @@ export class OrdersService {
         select: ORDER_FULL_SELECT,
       });
 
-      return { updatedOrder, syncedTickets };
+      return { updatedOrder, syncedTickets, inventoryMutation };
     });
 
     const serialized = serializeOrder(result.updatedOrder);
     this.kitchenGateway.emitOrderUpdated(serialized);
     for (const ticket of result.syncedTickets) {
       this.kitchenGateway.emitTicketEvent('kitchen.ticket.updated', ticket);
+    }
+    if (result.inventoryMutation?.alerts.length) {
+      void this.inventoryService?.dispatchLowStockNotifications(
+        result.inventoryMutation.alerts,
+      );
+    }
+    if (
+      serialized.status === OrderStatus.PREPARING ||
+      serialized.status === OrderStatus.READY
+    ) {
+      void this.notificationsService?.triggerOrderEvent({
+        restaurantId: serialized.restaurantId,
+        branchId: serialized.branchId,
+        orderId: serialized.id,
+        orderNumber: serialized.orderNumber,
+        tableNumber: serialized.table.tableNumber,
+        customerId: serialized.customerId,
+        customerWhatsapp: serialized.customerWhatsapp,
+        eventType:
+          serialized.status === OrderStatus.PREPARING
+            ? NotificationEventType.ORDER_PREPARING
+            : NotificationEventType.ORDER_READY,
+      });
     }
 
     return serialized;
@@ -1192,7 +1325,7 @@ export class OrdersService {
           branchId,
           restaurantId: tenant.restaurantId,
         },
-        select: { id: true, status: true },
+        select: { id: true, orderNumber: true, status: true },
       });
       if (!existing) {
         throw new NotFoundException('Order not found in this branch');
@@ -1210,6 +1343,18 @@ export class OrdersService {
             : { cancelledAt: now }),
         },
       });
+
+      if (this.inventoryService) {
+        await this.inventoryService.reverseForOrderTx(tx, {
+          restaurantId: tenant.restaurantId,
+          branchId,
+          orderId: existing.id,
+          orderNumber: existing.orderNumber,
+          previousOrderStatus: existing.status,
+          actorUserId,
+          reason: `Reversal on ${targetStatus}: ${reason.trim()}`,
+        });
+      }
 
       await tx.orderItem.updateMany({
         where: {

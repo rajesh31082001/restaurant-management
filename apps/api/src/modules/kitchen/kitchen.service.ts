@@ -4,9 +4,11 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import {
   KitchenTicketStatus,
+  NotificationEventType,
   OrderItemStatus,
   OrderStatus,
   Prisma,
@@ -16,6 +18,7 @@ import { Permission } from '../../common/security/permissions.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { KitchenGateway } from '../../gateways/kitchen.gateway.js';
 import { AuditService } from '../audit/audit.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { ORDER_FULL_SELECT, serializeOrder } from '../orders/orders.mapper.js';
 import type {
   CreateKitchenStationDto,
@@ -48,6 +51,7 @@ export class KitchenService {
     private readonly prisma: PrismaService,
     private readonly auditService: AuditService,
     private readonly kitchenGateway: KitchenGateway,
+    @Optional() private readonly notificationsService?: NotificationsService,
   ) {}
 
   // --------------------------------
@@ -412,7 +416,9 @@ export class KitchenService {
 
     this.kitchenGateway.emitTicketEvent('kitchen.ticket.updated', result.ticket);
     if (result.updatedOrder) {
-      this.kitchenGateway.emitOrderUpdated(serializeOrder(result.updatedOrder));
+      const serialized = serializeOrder(result.updatedOrder);
+      this.kitchenGateway.emitOrderUpdated(serialized);
+      this.emitOrderPrepNotification(serialized);
     }
 
     return result.ticket;
@@ -570,10 +576,35 @@ export class KitchenService {
 
     this.kitchenGateway.emitTicketEvent('kitchen.ticket.updated', result.ticket);
     if (result.updatedOrder) {
-      this.kitchenGateway.emitOrderUpdated(serializeOrder(result.updatedOrder));
+      const serialized = serializeOrder(result.updatedOrder);
+      this.kitchenGateway.emitOrderUpdated(serialized);
+      this.emitOrderPrepNotification(serialized);
     }
 
     return result.ticket;
+  }
+
+  private emitOrderPrepNotification(
+    serialized: ReturnType<typeof serializeOrder>,
+  ): void {
+    if (
+      serialized.status === OrderStatus.PREPARING ||
+      serialized.status === OrderStatus.READY
+    ) {
+      void this.notificationsService?.triggerOrderEvent({
+        restaurantId: serialized.restaurantId,
+        branchId: serialized.branchId,
+        orderId: serialized.id,
+        orderNumber: serialized.orderNumber,
+        tableNumber: serialized.table.tableNumber,
+        customerId: serialized.customerId,
+        customerWhatsapp: serialized.customerWhatsapp,
+        eventType:
+          serialized.status === OrderStatus.PREPARING
+            ? NotificationEventType.ORDER_PREPARING
+            : NotificationEventType.ORDER_READY,
+      });
+    }
   }
 
   private requireBranchId(tenant: TenantContext): string {

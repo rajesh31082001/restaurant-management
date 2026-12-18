@@ -51,3 +51,26 @@ Global guards execute in order via `SecurityModule`:
 
 - Unified role-based React + TypeScript + Vite + Tailwind CSS + TanStack Query + Zustand + Socket.IO application (`port 5174`).
 - Navigation, route guards, and interactive controls dynamically adapt to the backend-verified `permissions` array returned by `GET /api/v1/branches/:branchId/context` (supporting Owner, Restaurant Admin, Branch Manager, Waiter, Kitchen, Cashier, and Inventory Manager roles without splitting into separate apps).
+
+## WhatsApp Business Automation Architecture (`src/modules/integrations/whatsapp/`, `src/modules/notifications/`)
+
+- **Provider Transport Abstraction**:
+  - `MetaWhatsAppProvider` integrates with Meta WhatsApp Business Cloud API (`Graph API v21.0` approved `template` messages) and validates webhook authenticity via `X-Hub-Signature-256` HMAC-SHA256 verification.
+  - `DevWhatsAppProvider` provides a non-production sandbox outbox (strictly rejected if `NODE_ENV === 'production'`).
+- **Asynchronous Dispatch & Retries (`NotificationsQueueService`)**:
+  - Uses BullMQ (`whatsapp-notifications` queue backed by Redis) with exponential backoff retries (`3` attempts, `250ms` initial exponential backoff) and sanitized tenant-scoped `jobId` deduplication so duplicate domain/webhook triggers cannot spam recipients.
+- **Policy, Opt-In & Category Separation**:
+  - Separates `UTILITY` (order updates, bill, receipt, feedback request), `MARKETING` (promotional campaigns), `STAFF_ALERT`, and `SERVICE_RECOVERY`.
+  - Evaluates `CustomerConsent` opt-in/opt-out (`ORDER_UPDATES`, `RECEIPTS`, `MARKETING`) before enqueuing; logs skipped sends (`SKIPPED_OPTED_OUT`, `SKIPPED_NO_CONSENT`, `SKIPPED_DISABLED`), requires approved templates, and revokes consent automatically when inbound Meta webhooks contain opt-out keywords (`STOP`, `UNSUBSCRIBE`, `OPT OUT`).
+
+## Inventory & Recipe Architecture (`src/modules/inventory/`)
+
+- **Branch-Isolated Stock & Concurrency Safety**: Ingredient catalog, suppliers, and recipes (`Recipe` / `RecipeItem` supporting optional `MenuItemVariant` overrides and compatible metric unit conversions) are shared per tenant while `BranchInventoryStock` tracks exact branch quantities (`Decimal(12,3)`). All stock mutations lock target branch stock rows in ascending `inventoryItemId` order via `SELECT ... FOR UPDATE` inside PostgreSQL `$transaction` blocks to eliminate race conditions and deadlocks under concurrent orders.
+- **Configured Policies & Reversals**: `RestaurantSettings` stores `StockShortagePolicy` (`BLOCK_ORDER_ACCEPTANCE`, `ALLOW_NEGATIVE_WITH_ALERT`, `DISABLED`), `StockReversalPolicy` (`ALWAYS_REVERSE`, `REVERSE_BEFORE_PREPARING_ONLY`, `NEVER_AUTO_REVERSE`), and `autoMarkSoldOutOnLowStock`. Reversal tracks net `ORDER_DEDUCTION` + `ORDER_REVERSAL` movements per `orderId` to guarantee idempotency.
+- **Auto Sold-Out & Low-Stock Alerts**: Crossing `reorderLevel` triggers `LOW_STOCK_ALERT_TRIGGERED` audit logs and optional staff WhatsApp `LOW_STOCK_ALERT` dispatch; insufficient ingredients automatically flag `MenuItemBranchAvailability.isSoldOut = true` (`autoSoldOutByInventory: true`) and restore availability upon restocking without disturbing manual chef overrides.
+
+## Owner Analytics, Excel Export & Scheduled Reporting Architecture (`src/modules/reports/`)
+
+- **Real PostgreSQL Analytics & Branch-Timezone Boundaries**: Reports convert local calendar filter dates (`startDate`, `endDate`) to exact UTC windows using IANA timezone resolution (`reports-timezone.ts`), enforce `report:read` RBAC + restaurant/branch tenancy checks, and compute all monetary figures via `Prisma.Decimal` directly from PostgreSQL orders, invoices, payments, refunds, and inventory stocks.
+- **Downloadable Excel Workbook (`.xlsx`)**: Per product decision, analytics exports generate multi-sheet `.xlsx` files via `exceljs` (replacing Google Sheets sync) with audit records in `report_export_logs`.
+- **11 PM Daily Summary Scheduler**: A 15-minute scheduler tick inspects active branches whose local clock is `23:xx`, stores idempotent `DailySalesSummary` rows keyed by `(branchId, summaryDate)`, and dispatches `DAILY_SALES_REPORT` WhatsApp summaries to owners once per branch per day.

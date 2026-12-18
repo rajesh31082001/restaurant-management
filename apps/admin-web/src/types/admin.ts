@@ -365,3 +365,307 @@ export interface InvoiceRecord {
   payments: InvoicePaymentRecord[];
   refunds: InvoiceRefundRecord[];
 }
+
+export type NotificationCategory =
+  | 'UTILITY'
+  | 'MARKETING'
+  | 'STAFF_ALERT'
+  | 'SERVICE_RECOVERY';
+
+export type NotificationStatus =
+  | 'QUEUED'
+  | 'PROCESSING'
+  | 'SENT'
+  | 'DELIVERED'
+  | 'READ'
+  | 'FAILED'
+  | 'SKIPPED_OPTED_OUT'
+  | 'SKIPPED_NO_CONSENT'
+  | 'SKIPPED_DISABLED';
+
+export interface NotificationPreferenceRecord {
+  id: string;
+  restaurantId: string;
+  branchId: string | null;
+  whatsappEnabled: boolean;
+  notifyOrderConfirmation: boolean;
+  notifyOrderAccepted: boolean;
+  notifyOrderPreparing: boolean;
+  notifyOrderReady: boolean;
+  notifyWaiterAlert: boolean;
+  notifyBill: boolean;
+  notifyPaymentReceipt: boolean;
+  notifyFeedbackRequest: boolean;
+  notifyServiceRecovery: boolean;
+  marketingEnabled: boolean;
+  staffAlertWhatsappNumber: string | null;
+  ownerAlertWhatsappNumber: string | null;
+  metaPhoneNumberId: string | null;
+}
+
+export interface NotificationLogRecord {
+  id: string;
+  eventType: string;
+  category: NotificationCategory;
+  recipientPhone: string;
+  templateName: string;
+  renderedBody: string;
+  status: NotificationStatus;
+  attemptCount: number;
+  providerMessageId: string | null;
+  lastError: string | null;
+  skipReason: string | null;
+  sentAt: string | null;
+  deliveredAt: string | null;
+  createdAt: string;
+}
+
+export interface CampaignDispatchResult {
+  queuedCount: number;
+  skippedOptOutCount: number;
+  skippedNoConsentCount: number;
+  totalCustomersEvaluated: number;
+}
+
+export type InventoryUnit =
+  | 'GRAM'
+  | 'KILOGRAM'
+  | 'MILLILITER'
+  | 'LITER'
+  | 'PIECE'
+  | 'PACKET';
+
+export type StockMovementType =
+  | 'OPENING_STOCK'
+  | 'PURCHASE_RECEIPT'
+  | 'ORDER_DEDUCTION'
+  | 'ORDER_REVERSAL'
+  | 'MANUAL_ADJUSTMENT'
+  | 'WASTAGE';
+
+export type StockShortagePolicy =
+  | 'BLOCK_ORDER_ACCEPTANCE'
+  | 'ALLOW_NEGATIVE_WITH_ALERT'
+  | 'DISABLED';
+
+export type StockReversalPolicy =
+  | 'ALWAYS_REVERSE'
+  | 'REVERSE_BEFORE_PREPARING_ONLY'
+  | 'NEVER_AUTO_REVERSE';
+
+export interface InventoryCategoryRecord {
+  id: string;
+  name: string;
+  description: string | null;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface InventoryItemRecord {
+  id: string;
+  name: string;
+  sku: string | null;
+  unit: InventoryUnit;
+  defaultReorderLevel: string;
+  isActive: boolean;
+  category: { id: string; name: string } | null;
+}
+
+export interface BranchInventoryStockRecord {
+  inventoryItemId: string;
+  name: string;
+  sku: string | null;
+  unit: InventoryUnit;
+  category: { id: string; name: string } | null;
+  currentQuantity: string;
+  reorderLevel: string;
+  lastUnitCost: string | null;
+  isLowStock: boolean;
+  lowStockAlertActive: boolean;
+  lastLowStockAlertAt: string | null;
+}
+
+export interface SupplierRecord {
+  id: string;
+  name: string;
+  contactName: string | null;
+  phone: string | null;
+  email: string | null;
+  gstin: string | null;
+  isActive: boolean;
+}
+
+export interface RecipeRecord {
+  id: string;
+  menuItemId: string;
+  variantId: string | null;
+  yieldQuantity: string;
+  notes: string | null;
+  isActive: boolean;
+  menuItem: { id: string; name: string };
+  variant: { id: string; name: string } | null;
+  items: Array<{
+    id: string;
+    inventoryItemId: string;
+    quantityRequired: string;
+    unit: InventoryUnit;
+    inventoryItem: { id: string; name: string; unit: InventoryUnit };
+  }>;
+}
+
+export interface StockMovementRecord {
+  id: string;
+  inventoryItemId: string;
+  movementType: StockMovementType;
+  quantityDelta: string;
+  unit: InventoryUnit;
+  balanceBefore: string;
+  balanceAfter: string;
+  isNegativeOverride: boolean;
+  referenceNumber: string | null;
+  reason: string | null;
+  createdAt: string;
+  inventoryItem: { id: string; name: string; unit: InventoryUnit };
+}
+
+export interface PurchaseOrderRecord {
+  id: string;
+  invoiceNumber: string | null;
+  status: 'DRAFT' | 'RECEIVED' | 'CANCELLED';
+  totalCost: string;
+  orderedAt: string;
+  receivedAt: string | null;
+  supplier: { id: string; name: string } | null;
+  items: Array<{
+    id: string;
+    inventoryItemId: string;
+    quantity: string;
+    unit: InventoryUnit;
+    unitCost: string;
+    lineTotal: string;
+    inventoryItem: { id: string; name: string; unit: InventoryUnit };
+  }>;
+}
+
+export interface InventoryPolicyRecord {
+  stockShortagePolicy: StockShortagePolicy;
+  cancelStockReversalPolicy: StockReversalPolicy;
+  autoMarkSoldOutOnLowStock: boolean;
+}
+
+export type ReportGranularity = 'DAILY' | 'WEEKLY' | 'MONTHLY';
+
+export interface DashboardReportResponse {
+  currency: string;
+  timezone: string;
+  todayDate: string;
+  today: {
+    salesAmount: string;
+    netCollectedAmount: string;
+    totalOrders: number;
+    completedOrders: number;
+    pendingOrders: number;
+    activeTables: number;
+    totalTables: number;
+  };
+  summary: {
+    currency: string;
+    totalOrders: number;
+    completedOrders: number;
+    cancelledOrders: number;
+    grossSales: string;
+    averageOrderValue: string;
+    discountTotal: string;
+    taxableTotal: string;
+    cgstTotal: string;
+    sgstTotal: string;
+    igstTotal: string;
+    taxTotal: string;
+    capturedPaymentsTotal: string;
+    tipTotal: string;
+    refundTotal: string;
+    netCollected: string;
+  };
+  revenueTrend: Array<{
+    period: string;
+    ordersCount: number;
+    completedCount: number;
+    cancelledCount: number;
+    grossSales: string;
+    discountTotal: string;
+    taxTotal: string;
+    refundTotal: string;
+    netCollected: string;
+  }>;
+  branchPerformance: Array<{
+    branchId: string;
+    branchName: string;
+    branchCode: string;
+    ordersCount: number;
+    completedCount: number;
+    cancelledCount: number;
+    grossSales: string;
+    taxTotal: string;
+    netCollected: string;
+  }>;
+  paymentBreakdown: Array<{
+    method: PaymentMethod;
+    count: number;
+    capturedAmount: string;
+    tipAmount: string;
+  }>;
+  bestSellingItems: Array<{
+    menuItemId: string;
+    itemName: string;
+    categoryId: string;
+    categoryName: string;
+    quantitySold: number;
+    revenue: string;
+  }>;
+  categoryBreakdown: Array<{
+    categoryId: string;
+    categoryName: string;
+    quantitySold: number;
+    revenue: string;
+  }>;
+  inventoryOverview: {
+    trackedBranchStocksCount: number;
+    lowStockCount: number;
+    lowStockItems: Array<{
+      branchName: string;
+      itemName: string;
+      unit: InventoryUnit;
+      currentQuantity: string;
+      reorderLevel: string;
+    }>;
+  };
+  staffPerformance: Array<{
+    userId: string;
+    name: string;
+    ordersHandled: number;
+    salesHandled: string;
+    waiterCallsResolved: number;
+  }>;
+  customerStats: {
+    totalRestaurantCustomers: number;
+    activeCustomersInPeriod: number;
+    repeatCustomersInPeriod: number;
+    marketingOptedInCount: number;
+  };
+}
+
+export interface DailySalesSummaryRecord {
+  id: string;
+  branchId: string;
+  summaryDate: string;
+  timezone: string;
+  totalOrders: number;
+  completedOrders: number;
+  cancelledOrders: number;
+  grossSales: string;
+  taxTotal: string;
+  refundTotal: string;
+  netCollected: string;
+  summarySentAt: string | null;
+  branch?: { id: string; name: string; code: string };
+}

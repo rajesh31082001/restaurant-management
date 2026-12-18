@@ -3,10 +3,13 @@ import { AdminBranchProvider, useAdminBranch } from '@/hooks/useAdminBranch';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { getDefaultLandingPath, hasPermission } from '@/lib/permissions';
 import { CashierDeskPage } from '@/pages/CashierDeskPage';
+import { InventoryPage } from '@/pages/InventoryPage';
 import { KitchenDisplayPage } from '@/pages/KitchenDisplayPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { ManagementPage } from '@/pages/ManagementPage';
+import { NotificationsPage } from '@/pages/NotificationsPage';
 import { OrdersPage } from '@/pages/OrdersPage';
+import { ReportsPage } from '@/pages/ReportsPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { TablesFloorPage } from '@/pages/TablesFloorPage';
 import { WaiterCallsPage } from '@/pages/WaiterCallsPage';
@@ -107,6 +110,34 @@ export function AppRouter() {
                 anyPermissions={['billing:read', 'billing:manage']}
               >
                 <CashierDeskPage />
+              </RequirePermissionRoute>
+            }
+          />
+          <Route
+            path="inventory"
+            element={
+              <RequirePermissionRoute
+                anyPermissions={['inventory:read', 'inventory:manage']}
+              >
+                <InventoryPage />
+              </RequirePermissionRoute>
+            }
+          />
+          <Route
+            path="notifications"
+            element={
+              <RequirePermissionRoute
+                anyPermissions={['branch:update', 'restaurant:update']}
+              >
+                <NotificationsPage />
+              </RequirePermissionRoute>
+            }
+          />
+          <Route
+            path="reports"
+            element={
+              <RequirePermissionRoute anyPermissions={['report:read']}>
+                <ReportsPage />
               </RequirePermissionRoute>
             }
           />

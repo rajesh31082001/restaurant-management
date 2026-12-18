@@ -1,5 +1,32 @@
 # Changelog
 
+## Phase 12 – Owner Dashboard and Reporting
+
+- Added `20261217191929_add_phase12_reporting_daily_summaries` migration (`daily_sales_summaries`, `report_export_logs`, and `DAILY_SALES_REPORT` notification event).
+- Replaced Google Sheets synchronization with **downloadable multi-sheet Excel `.xlsx` workbooks** powered by `exceljs` (`excel-exporter.ts`), exporting `Sales Summary`, `Orders`, `Order Items`, `Payments & GST`, `Inventory Summary`, and `Customers` sheets with export audit logging.
+- Implemented `ReportsModule` (`ReportsService`, `ReportsController`, `reports-timezone.ts`, `reports.dto.ts`) computing live PostgreSQL aggregations for today's sales, daily/weekly/monthly trends, branch comparisons, item & category sales, payment & refund breakdowns, CGST/SGST/IGST GST slab reports, inventory low-stock overview, staff performance, and customer repeat/consent stats with date-range/branch/category/payment/status filters.
+- Implemented 11 PM local-timezone daily sales summary generation & owner WhatsApp notification (`runElevenPmSchedulerTick` + `POST /branches/:branchId/reports/daily-summary/run`) with unique `(branchId, summaryDate)` deduplication.
+- Added `/app/reports` (`ReportsPage.tsx`) in `apps/admin-web` gated by `report:read` with scope/date/granularity/method/status filters and one-click `.xlsx` download.
+- Added unit tests (`reports-timezone.spec.ts`, `excel-exporter.spec.ts`) and full Phase 12 integration/RBAC/XLSX/11-PM tests (`reports.e2e-spec.ts`).
+
+## Phase 11 – Inventory Management
+
+- Added `20261217190220_add_phase11_inventory_management` migration (`inventory_categories`, `inventory_items`, `branch_inventory_stocks`, `suppliers`, `purchase_orders`, `purchase_order_items`, `recipes`, `recipe_items`, `stock_movements`, policy settings on `restaurant_settings`, `autoSoldOutByInventory` on `menu_item_availability`, and `LOW_STOCK_ALERT` notification event).
+- Implemented `InventoryModule` (`inventory-units.ts`, `InventoryService`, `InventoryController`, `inventory.dto.ts`) with ingredient/supplier/recipe management, metric-family unit conversion (`g <-> kg`, `ml <-> l`), purchase order receiving, manual adjustments & wastage tracking, and auditable movement ledger.
+- Integrated deterministic `SELECT ... FOR UPDATE` row-locked ingredient deduction into `OrdersService.acceptOrder`, `addItemsToOrder`, and `transitionOrderStatus`, plus policy-governed cancellation reversal (`ALWAYS_REVERSE`, `REVERSE_BEFORE_PREPARING_ONLY`, `NEVER_AUTO_REVERSE`, plus manual authorized reversal) into `OrdersService.terminateOrder`.
+- Added automatic low-stock threshold alerts (connected to WhatsApp `LOW_STOCK_ALERT` staff/owner notifications) and automatic branch `MenuItemBranchAvailability.isSoldOut` toggling & restock recovery without overwriting manual chef sold-out flags.
+- Added `/app/inventory` (`InventoryPage.tsx`) in `apps/admin-web` with role-aware `INVENTORY_MANAGER` landing routing, branch stock levels, purchase entries, stock/wastage adjustments, ingredient & recipe forms, and movement ledger.
+- Added unit tests (`inventory-units.spec.ts`) and concurrency/RBAC/tenant-isolation/reversal end-to-end tests (`inventory.e2e-spec.ts`).
+
+## Phase 10 – WhatsApp Business Automation
+
+- Added `20261217183055_add_phase10_whatsapp_notifications` migration (`notification_templates`, `notification_preferences`, `notification_logs` and supporting enums).
+- Implemented `WhatsappIntegrationModule` (`MetaWhatsAppProvider` using official Graph API v21.0 + `X-Hub-Signature-256` HMAC verification, plus non-production `DevWhatsAppProvider` sandbox strictly disabled in `NODE_ENV=production`).
+- Implemented `NotificationsModule` with BullMQ `whatsapp-notifications` queue & retry worker (`NotificationsQueueService`), pure policy/template renderer (`notification-policy.ts`, `default-templates.ts`), `NotificationsService`, `NotificationsController`, and `WhatsAppWebhooksController` (Meta Cloud API verification challenge, status updates `SENT`/`DELIVERED`/`READ`/`FAILED`, and inbound `STOP`/`UNSUBSCRIBE`/`OPT OUT` revocation).
+- Wired non-blocking WhatsApp notification triggers into `OrdersService`, `KitchenService`, `BillingService`, and `PaymentsService` for order confirmation/accepted/preparing/ready, staff waiter alerts, bill notification, payment receipt delivery, and post-payment feedback requests, plus owner service recovery alert & opted-in campaign dispatch endpoints.
+- Added `/app/notifications` (`NotificationsPage.tsx`) in `apps/admin-web` for branch WhatsApp preferences, opted-in promotional campaigns, and delivery audit logs.
+- Added unit tests (`notification-policy.spec.ts`) and real Redis/BullMQ/PostgreSQL end-to-end tests (`whatsapp-notifications.e2e-spec.ts`).
+
 ## Phase 9 – Billing, GST, and Payments
 
 - Added `20261217180523_add_phase9_billing_gst_payments` migration (`tax_rates`, `invoices`, `invoice_items`, `payments`, `payment_transactions`, `refunds`, `payment_webhook_events`, `Order.invoiceId`, `Branch.gstin/upiVpa/upiPayeeName`, `RestaurantSettings.upiVpa/upiPayeeName/invoicePrefix/defaultGstType`).

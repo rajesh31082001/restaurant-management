@@ -22,6 +22,7 @@ import { AuditService } from '../audit/audit.service.js';
 import { INVOICE_FULL_SELECT, serializeInvoice } from '../billing/billing.mapper.js';
 import { BillingService } from '../billing/billing.service.js';
 import { formatMoney } from '../menu/menu.mapper.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { ORDER_FULL_SELECT, serializeOrder } from '../orders/orders.mapper.js';
 import { TablesService } from '../tables/tables.service.js';
 import type {
@@ -78,6 +79,7 @@ export class PaymentsService {
     private readonly razorpayProvider: RazorpayPaymentProvider,
     private readonly cashfreeProvider: CashfreePaymentProvider,
     @Optional() private readonly kitchenGateway?: KitchenGateway,
+    @Optional() private readonly notificationsService?: NotificationsService,
   ) {}
 
   // --------------------------------
@@ -1079,6 +1081,22 @@ export class PaymentsService {
     });
     for (const order of settled.completedOrders) {
       this.kitchenGateway?.emitOrderUpdated(order);
+    }
+    if (settled.invoice.status === InvoiceStatus.PAID) {
+      void this.notificationsService?.triggerPaymentReceiptAndFeedback({
+        restaurantId: settled.invoice.restaurantId,
+        branchId: settled.invoice.branchId,
+        restaurantName: settled.invoice.sellerTradeName,
+        paymentId: settled.payment.id,
+        invoiceId: settled.invoice.id,
+        invoiceNumber: settled.invoice.invoiceNumber,
+        tableNumber: settled.invoice.tableNumber ?? '-',
+        amount: formatMoney(
+          settled.payment.amount.add(settled.payment.tipAmount),
+        ),
+        customerId: settled.invoice.customerId,
+        customerPhone: settled.invoice.customerPhone,
+      });
     }
   }
 

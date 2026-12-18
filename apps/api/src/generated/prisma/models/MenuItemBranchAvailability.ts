@@ -41,6 +41,7 @@ export type MenuItemBranchAvailabilityMinAggregateOutputType = {
   menuItemId: string | null
   isAvailable: boolean | null
   isSoldOut: boolean | null
+  autoSoldOutByInventory: boolean | null
   priceOverride: runtime.Decimal | null
   updatedAt: Date | null
 }
@@ -52,6 +53,7 @@ export type MenuItemBranchAvailabilityMaxAggregateOutputType = {
   menuItemId: string | null
   isAvailable: boolean | null
   isSoldOut: boolean | null
+  autoSoldOutByInventory: boolean | null
   priceOverride: runtime.Decimal | null
   updatedAt: Date | null
 }
@@ -63,6 +65,7 @@ export type MenuItemBranchAvailabilityCountAggregateOutputType = {
   menuItemId: number
   isAvailable: number
   isSoldOut: number
+  autoSoldOutByInventory: number
   priceOverride: number
   updatedAt: number
   _all: number
@@ -84,6 +87,7 @@ export type MenuItemBranchAvailabilityMinAggregateInputType = {
   menuItemId?: true
   isAvailable?: true
   isSoldOut?: true
+  autoSoldOutByInventory?: true
   priceOverride?: true
   updatedAt?: true
 }
@@ -95,6 +99,7 @@ export type MenuItemBranchAvailabilityMaxAggregateInputType = {
   menuItemId?: true
   isAvailable?: true
   isSoldOut?: true
+  autoSoldOutByInventory?: true
   priceOverride?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type MenuItemBranchAvailabilityCountAggregateInputType = {
   menuItemId?: true
   isAvailable?: true
   isSoldOut?: true
+  autoSoldOutByInventory?: true
   priceOverride?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +210,7 @@ export type MenuItemBranchAvailabilityGroupByOutputType = {
   menuItemId: string
   isAvailable: boolean
   isSoldOut: boolean
+  autoSoldOutByInventory: boolean
   priceOverride: runtime.Decimal | null
   updatedAt: Date
   _count: MenuItemBranchAvailabilityCountAggregateOutputType | null
@@ -238,6 +245,7 @@ export type MenuItemBranchAvailabilityWhereInput = {
   menuItemId?: Prisma.UuidFilter<"MenuItemBranchAvailability"> | string
   isAvailable?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   isSoldOut?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
+  autoSoldOutByInventory?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   priceOverride?: Prisma.DecimalNullableFilter<"MenuItemBranchAvailability"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFilter<"MenuItemBranchAvailability"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -251,6 +259,7 @@ export type MenuItemBranchAvailabilityOrderByWithRelationInput = {
   menuItemId?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   isSoldOut?: Prisma.SortOrder
+  autoSoldOutByInventory?: Prisma.SortOrder
   priceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   branch?: Prisma.BranchOrderByWithRelationInput
@@ -268,6 +277,7 @@ export type MenuItemBranchAvailabilityWhereUniqueInput = Prisma.AtLeast<{
   menuItemId?: Prisma.UuidFilter<"MenuItemBranchAvailability"> | string
   isAvailable?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   isSoldOut?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
+  autoSoldOutByInventory?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   priceOverride?: Prisma.DecimalNullableFilter<"MenuItemBranchAvailability"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFilter<"MenuItemBranchAvailability"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -281,6 +291,7 @@ export type MenuItemBranchAvailabilityOrderByWithAggregationInput = {
   menuItemId?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   isSoldOut?: Prisma.SortOrder
+  autoSoldOutByInventory?: Prisma.SortOrder
   priceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.MenuItemBranchAvailabilityCountOrderByAggregateInput
@@ -300,6 +311,7 @@ export type MenuItemBranchAvailabilityScalarWhereWithAggregatesInput = {
   menuItemId?: Prisma.UuidWithAggregatesFilter<"MenuItemBranchAvailability"> | string
   isAvailable?: Prisma.BoolWithAggregatesFilter<"MenuItemBranchAvailability"> | boolean
   isSoldOut?: Prisma.BoolWithAggregatesFilter<"MenuItemBranchAvailability"> | boolean
+  autoSoldOutByInventory?: Prisma.BoolWithAggregatesFilter<"MenuItemBranchAvailability"> | boolean
   priceOverride?: Prisma.DecimalNullableWithAggregatesFilter<"MenuItemBranchAvailability"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"MenuItemBranchAvailability"> | Date | string
 }
@@ -308,6 +320,7 @@ export type MenuItemBranchAvailabilityCreateInput = {
   id?: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutMenuAvailabilitiesInput
@@ -321,6 +334,7 @@ export type MenuItemBranchAvailabilityUncheckedCreateInput = {
   menuItemId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -329,6 +343,7 @@ export type MenuItemBranchAvailabilityUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutMenuAvailabilitiesNestedInput
@@ -342,6 +357,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateInput = {
   menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -353,6 +369,7 @@ export type MenuItemBranchAvailabilityCreateManyInput = {
   menuItemId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -361,6 +378,7 @@ export type MenuItemBranchAvailabilityUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -372,6 +390,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateManyInput = {
   menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -398,6 +417,7 @@ export type MenuItemBranchAvailabilityCountOrderByAggregateInput = {
   menuItemId?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   isSoldOut?: Prisma.SortOrder
+  autoSoldOutByInventory?: Prisma.SortOrder
   priceOverride?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -413,6 +433,7 @@ export type MenuItemBranchAvailabilityMaxOrderByAggregateInput = {
   menuItemId?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   isSoldOut?: Prisma.SortOrder
+  autoSoldOutByInventory?: Prisma.SortOrder
   priceOverride?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -424,6 +445,7 @@ export type MenuItemBranchAvailabilityMinOrderByAggregateInput = {
   menuItemId?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   isSoldOut?: Prisma.SortOrder
+  autoSoldOutByInventory?: Prisma.SortOrder
   priceOverride?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -528,6 +550,7 @@ export type MenuItemBranchAvailabilityCreateWithoutBranchInput = {
   id?: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
   menuItem: Prisma.MenuItemCreateNestedOneWithoutBranchAvailabilityInput
@@ -538,6 +561,7 @@ export type MenuItemBranchAvailabilityUncheckedCreateWithoutBranchInput = {
   menuItemId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -578,6 +602,7 @@ export type MenuItemBranchAvailabilityScalarWhereInput = {
   menuItemId?: Prisma.UuidFilter<"MenuItemBranchAvailability"> | string
   isAvailable?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   isSoldOut?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
+  autoSoldOutByInventory?: Prisma.BoolFilter<"MenuItemBranchAvailability"> | boolean
   priceOverride?: Prisma.DecimalNullableFilter<"MenuItemBranchAvailability"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFilter<"MenuItemBranchAvailability"> | Date | string
 }
@@ -586,6 +611,7 @@ export type MenuItemBranchAvailabilityCreateWithoutMenuItemInput = {
   id?: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutMenuAvailabilitiesInput
@@ -596,6 +622,7 @@ export type MenuItemBranchAvailabilityUncheckedCreateWithoutMenuItemInput = {
   branchId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -631,6 +658,7 @@ export type MenuItemBranchAvailabilityCreateManyBranchInput = {
   menuItemId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -639,6 +667,7 @@ export type MenuItemBranchAvailabilityUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   menuItem?: Prisma.MenuItemUpdateOneRequiredWithoutBranchAvailabilityNestedInput
@@ -649,6 +678,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateWithoutBranchInput = {
   menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -658,6 +688,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateManyWithoutBranchInput = {
   menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -667,6 +698,7 @@ export type MenuItemBranchAvailabilityCreateManyMenuItemInput = {
   branchId: string
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Date | string
 }
@@ -675,6 +707,7 @@ export type MenuItemBranchAvailabilityUpdateWithoutMenuItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutMenuAvailabilitiesNestedInput
@@ -685,6 +718,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateWithoutMenuItemInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -694,6 +728,7 @@ export type MenuItemBranchAvailabilityUncheckedUpdateManyWithoutMenuItemInput = 
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isSoldOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoSoldOutByInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -707,6 +742,7 @@ export type MenuItemBranchAvailabilitySelect<ExtArgs extends runtime.Types.Exten
   menuItemId?: boolean
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -720,6 +756,7 @@ export type MenuItemBranchAvailabilitySelectCreateManyAndReturn<ExtArgs extends 
   menuItemId?: boolean
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -733,6 +770,7 @@ export type MenuItemBranchAvailabilitySelectUpdateManyAndReturn<ExtArgs extends 
   menuItemId?: boolean
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -746,11 +784,12 @@ export type MenuItemBranchAvailabilitySelectScalar = {
   menuItemId?: boolean
   isAvailable?: boolean
   isSoldOut?: boolean
+  autoSoldOutByInventory?: boolean
   priceOverride?: boolean
   updatedAt?: boolean
 }
 
-export type MenuItemBranchAvailabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "menuItemId" | "isAvailable" | "isSoldOut" | "priceOverride" | "updatedAt", ExtArgs["result"]["menuItemBranchAvailability"]>
+export type MenuItemBranchAvailabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "menuItemId" | "isAvailable" | "isSoldOut" | "autoSoldOutByInventory" | "priceOverride" | "updatedAt", ExtArgs["result"]["menuItemBranchAvailability"]>
 export type MenuItemBranchAvailabilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   menuItem?: boolean | Prisma.MenuItemDefaultArgs<ExtArgs>
@@ -777,6 +816,7 @@ export type $MenuItemBranchAvailabilityPayload<ExtArgs extends runtime.Types.Ext
     menuItemId: string
     isAvailable: boolean
     isSoldOut: boolean
+    autoSoldOutByInventory: boolean
     priceOverride: runtime.Decimal | null
     updatedAt: Date
   }, ExtArgs["result"]["menuItemBranchAvailability"]>
@@ -1210,6 +1250,7 @@ export interface MenuItemBranchAvailabilityFieldRefs {
   readonly menuItemId: Prisma.FieldRef<"MenuItemBranchAvailability", 'String'>
   readonly isAvailable: Prisma.FieldRef<"MenuItemBranchAvailability", 'Boolean'>
   readonly isSoldOut: Prisma.FieldRef<"MenuItemBranchAvailability", 'Boolean'>
+  readonly autoSoldOutByInventory: Prisma.FieldRef<"MenuItemBranchAvailability", 'Boolean'>
   readonly priceOverride: Prisma.FieldRef<"MenuItemBranchAvailability", 'Decimal'>
   readonly updatedAt: Prisma.FieldRef<"MenuItemBranchAvailability", 'DateTime'>
 }

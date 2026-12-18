@@ -39,3 +39,13 @@
 | `invoices` / `invoice_items` | CGST Rule 46 GST invoices & snapshots | Composite FKs, unique `(branchId, invoiceNumber)`, legal/GSTIN/tax snapshots, `Decimal(10,2)` amounts |
 | `payments` / `payment_transactions` | Split/partial payments & transaction ledger | Unique `(branchId, idempotencyKey)`, provider refs, NPCI `upiUri`, never marked paid client-side |
 | `refunds` / `payment_webhook_events` | Auditable refunds & webhook deduplication | Unique `(branchId, idempotencyKey)` on refunds; unique `(provider, externalEventId)` on webhook events |
+| `notification_templates` | Tenant WhatsApp template catalog & approval status | Unique `(restaurantId, eventType, language)`, `NotificationTemplateStatus` (`DRAFT`/`PENDING_APPROVAL`/`APPROVED`/`REJECTED`) |
+| `notification_preferences` | Restaurant/branch WhatsApp toggles & alert numbers | Unique `(restaurantId, scopeKey)`, separate `UTILITY`, `STAFF_ALERT`, `SERVICE_RECOVERY`, and `MARKETING` flags |
+| `notification_logs` | Delivery, retry, failure & consent-skip ledger | Unique `(restaurantId, idempotencyKey)`, `providerMessageId` index for Meta status webhooks, explicit skip/failure reason |
+| `inventory_categories` / `inventory_items` | Tenant ingredient catalog & base units (`GRAM`, `KILOGRAM`, `MILLILITER`, `LITER`, `PIECE`, `PACKET`) | Unique `(restaurantId, name)`, `Decimal(12,3)` `defaultReorderLevel`, composite FKs |
+| `branch_inventory_stocks` | Branch-specific stock balances & alert state | Unique `(branchId, inventoryItemId)`, `Decimal(12,3)` quantities, row-locked via `FOR UPDATE`, `lowStockAlertActive` |
+| `suppliers` / `purchase_orders` / `purchase_order_items` | Suppliers & branch purchase receipts | Unique `(branchId, idempotencyKey)` on `purchase_orders`, `Decimal(10,2)` costs, atomically increments stock on receipt |
+| `recipes` / `recipe_items` | Dish & variant ingredient ratios | Unique `(menuItemId, scopeKey)`, supports optional `variantId` override & compatible metric conversions |
+| `stock_movements` | Immutable branch stock audit ledger | `Decimal(12,3)` `quantityDelta`/`balanceBefore`/`balanceAfter`, `isNegativeOverride`, `orderId` & `purchaseOrderId` traceability |
+| `daily_sales_summaries` | Persisted 11 PM branch closing rollups | Unique `(branchId, summaryDate)`, `Decimal(12,2)` sales/tax/refund/net totals, `summarySentAt` deduplication |
+| `report_export_logs` | Multi-sheet `.xlsx` export audit history | Restaurant/branch scope, date range, row count, file name (`XLSX`) |

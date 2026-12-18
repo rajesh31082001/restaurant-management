@@ -269,3 +269,116 @@ export const RefundStatus = {
 } as const
 
 export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const NotificationChannel = {
+  WHATSAPP: 'WHATSAPP',
+  EMAIL: 'EMAIL',
+  SMS: 'SMS'
+} as const
+
+export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel]
+
+
+export const NotificationCategory = {
+  UTILITY: 'UTILITY',
+  MARKETING: 'MARKETING',
+  SERVICE_RECOVERY: 'SERVICE_RECOVERY',
+  STAFF_ALERT: 'STAFF_ALERT'
+} as const
+
+export type NotificationCategory = (typeof NotificationCategory)[keyof typeof NotificationCategory]
+
+
+export const NotificationEventType = {
+  ORDER_CONFIRMATION: 'ORDER_CONFIRMATION',
+  ORDER_ACCEPTED: 'ORDER_ACCEPTED',
+  ORDER_PREPARING: 'ORDER_PREPARING',
+  ORDER_READY: 'ORDER_READY',
+  WAITER_ALERT: 'WAITER_ALERT',
+  BILL_NOTIFICATION: 'BILL_NOTIFICATION',
+  PAYMENT_CONFIRMATION: 'PAYMENT_CONFIRMATION',
+  RECEIPT_DELIVERY: 'RECEIPT_DELIVERY',
+  FEEDBACK_REQUEST: 'FEEDBACK_REQUEST',
+  SERVICE_RECOVERY_ALERT: 'SERVICE_RECOVERY_ALERT',
+  PROMOTIONAL_CAMPAIGN: 'PROMOTIONAL_CAMPAIGN',
+  LOW_STOCK_ALERT: 'LOW_STOCK_ALERT',
+  DAILY_SALES_REPORT: 'DAILY_SALES_REPORT'
+} as const
+
+export type NotificationEventType = (typeof NotificationEventType)[keyof typeof NotificationEventType]
+
+
+export const InventoryUnit = {
+  GRAM: 'GRAM',
+  KILOGRAM: 'KILOGRAM',
+  MILLILITER: 'MILLILITER',
+  LITER: 'LITER',
+  PIECE: 'PIECE',
+  PACKET: 'PACKET'
+} as const
+
+export type InventoryUnit = (typeof InventoryUnit)[keyof typeof InventoryUnit]
+
+
+export const StockMovementType = {
+  OPENING_STOCK: 'OPENING_STOCK',
+  PURCHASE_RECEIPT: 'PURCHASE_RECEIPT',
+  ORDER_DEDUCTION: 'ORDER_DEDUCTION',
+  ORDER_REVERSAL: 'ORDER_REVERSAL',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT',
+  WASTAGE: 'WASTAGE'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const PurchaseOrderStatus = {
+  DRAFT: 'DRAFT',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
+export const StockShortagePolicy = {
+  BLOCK_ORDER_ACCEPTANCE: 'BLOCK_ORDER_ACCEPTANCE',
+  ALLOW_NEGATIVE_WITH_ALERT: 'ALLOW_NEGATIVE_WITH_ALERT',
+  DISABLED: 'DISABLED'
+} as const
+
+export type StockShortagePolicy = (typeof StockShortagePolicy)[keyof typeof StockShortagePolicy]
+
+
+export const StockReversalPolicy = {
+  ALWAYS_REVERSE: 'ALWAYS_REVERSE',
+  REVERSE_BEFORE_PREPARING_ONLY: 'REVERSE_BEFORE_PREPARING_ONLY',
+  NEVER_AUTO_REVERSE: 'NEVER_AUTO_REVERSE'
+} as const
+
+export type StockReversalPolicy = (typeof StockReversalPolicy)[keyof typeof StockReversalPolicy]
+
+
+export const NotificationTemplateStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type NotificationTemplateStatus = (typeof NotificationTemplateStatus)[keyof typeof NotificationTemplateStatus]
+
+
+export const NotificationStatus = {
+  QUEUED: 'QUEUED',
+  SENDING: 'SENDING',
+  SENT: 'SENT',
+  DELIVERED: 'DELIVERED',
+  READ: 'READ',
+  FAILED: 'FAILED',
+  SKIPPED_NO_CONSENT: 'SKIPPED_NO_CONSENT',
+  SKIPPED_OPTED_OUT: 'SKIPPED_OPTED_OUT'
+} as const
+
+export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]

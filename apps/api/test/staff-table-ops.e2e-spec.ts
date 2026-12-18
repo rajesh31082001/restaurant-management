@@ -231,6 +231,9 @@ describe('Phase 8 Staff and Table Operations (e2e)', () => {
       if (sock.connected) sock.disconnect();
     }
     if (createdRestaurantIds.length > 0) {
+      await prisma.notificationLog.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
       await prisma.kitchenTicket.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });

@@ -14,12 +14,15 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { BranchesModule } from './modules/branches/branches.module.js';
 import { BillingModule } from './modules/billing/billing.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { InventoryModule } from './modules/inventory/inventory.module.js';
 import { KitchenModule } from './modules/kitchen/kitchen.module.js';
 import { MembershipsModule } from './modules/memberships/memberships.module.js';
 import { MenuModule } from './modules/menu/menu.module.js';
+import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
 import { PaymentsModule } from './modules/payments/payments.module.js';
 import { PlatformModule } from './modules/platform/platform.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 import { RestaurantsModule } from './modules/restaurants/restaurants.module.js';
 import { TablesModule } from './modules/tables/tables.module.js';
 import { UsersModule } from './modules/users/users.module.js';
@@ -90,6 +93,9 @@ import { UsersModule } from './modules/users/users.module.js';
     KitchenModule,
     BillingModule,
     PaymentsModule,
+    NotificationsModule,
+    InventoryModule,
+    ReportsModule,
     PlatformModule,
   ],
   controllers: [AppController],

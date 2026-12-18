@@ -1,6 +1,6 @@
 # Development Status
 
-- **Current Phase**: Phase 9 – Billing, GST, and Payments (Complete)
+- **Current Phase**: Phase 12 – Owner Dashboard and Reporting (Complete)
 - **Completed Phases**:
   - Phase 1 – Project Foundation
   - Phase 2 – Authentication and Multi-Tenancy
@@ -11,13 +11,15 @@
   - Phase 7 – Order Management and Kitchen Display System (KDS)
   - Phase 8 – Staff and Table Operations
   - Phase 9 – Billing, GST, and Payments
+  - Phase 10 – WhatsApp Business Automation
+  - Phase 11 – Inventory Management
+  - Phase 12 – Owner Dashboard and Reporting (with downloadable Excel `.xlsx` reports)
 - **Completed Features**:
-  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches (including branch GSTIN & UPI VPA config), Invitations, Menu, Tables/QR, Customer QR Ordering & Bill/Payment initiation, Branch Order State Machine, Kitchen Stations & Tickets, authenticated branch-scoped Socket.IO `KitchenGateway`, Waiter Calls, Staff orders & Add Items, Safe Table Closing (order + invoice obligation checks), CGST Rule 46 GST Invoices + `pdfkit` PDF generation, Configurable Tax Rates, Free NPCI `upi://pay` QR with staff UTR verification, Razorpay/Cashfree/Dev-Sandbox payment providers with HMAC webhook verification & deduplication, Split/Tip payments, and Auditable Refunds
+  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches, Invitations, Menu, Tables/QR, Customer QR Ordering, KDS, Waiter Calls & Staff Orders, Safe Table Closing, CGST Rule 46 GST Invoices + `pdfkit` PDF, Free NPCI `upi://pay` QR + UTR verification, Razorpay/Cashfree/Dev-Sandbox payments + webhooks, WhatsApp Business Automation, Inventory & Recipe Management, and Owner Dashboard & Analytics (real PostgreSQL aggregations across today/daily/weekly/monthly sales, branch performance, payment & GST slabs, best-sellers, inventory & staff/customer stats, downloadable multi-sheet `.xlsx` workbooks via `exceljs`, and 11 PM branch-timezone daily summary cron + WhatsApp alert)
   - Customer Web PWA (`@restro/customer-web`): Mobile-first QR ordering, menu browsing, cart, checkout, order tracking, waiter call, bill request, GST bill view, and free `upi://pay` QR display
-  - Staff & Admin Console (`@restro/admin-web`): Role-based single-app frontend with restaurant/branch switchers, Floor & Tables, Waiter Calls, Orders, KDS, Cashier & GST Billing/Payment/Refund Desk, and Branch/Staff/Tax Slab views
+  - Staff & Admin Console (`@restro/admin-web`): Role-based console with Floor & Tables, Waiter Calls, Orders, KDS, Cashier Desk, Inventory & Recipe Console, WhatsApp Automation, Owner Analytics & Excel Download (`ReportsPage`), and Branch/Staff/Tax views
 - **Pending Features**:
-  - Phase 10: WhatsApp Business Cloud API Automation (BullMQ async templates, opt-in/out logs, utility vs marketing separation)
-  - Phases 11–14: Inventory Management, Owner Reporting & Google Sheets Sync, Customer Feedback & Google Reviews, Production Testing & Security Hardening
+  - Phases 13–14: Customer Feedback & Google Reviews, Production Testing & Security Hardening
 - **Database Migrations**:
   - `20261214170458_init_core_schema` (applied)
   - `20261214175059_add_phase2_auth_tokens_and_session_families` (applied)
@@ -27,5 +29,8 @@
   - `20261214182738_add_phase6_customer_orders_and_waiter_calls` (applied)
   - `20261214184806_add_phase7_kitchen_kds` (applied)
   - `20261217180523_add_phase9_billing_gst_payments` (applied)
+  - `20261217183055_add_phase10_whatsapp_notifications` (applied)
+  - `20261217190220_add_phase11_inventory_management` (applied)
+  - `20261217191929_add_phase12_reporting_daily_summaries` (applied)
 - **Next Development Task**:
-  - Begin Phase 10 – WhatsApp Business Automation (BullMQ asynchronous worker & template engine, official Meta WhatsApp Business Cloud API integration module, opt-in/opt-out enforcement, and delivery/retry logging).
+  - Begin Phase 13 – Customer Feedback and Google Reviews (post-meal ratings & comments, equal Google Review invitation policy, and private owner service-recovery alerts).

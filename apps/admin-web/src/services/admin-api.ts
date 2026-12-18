@@ -5,22 +5,39 @@ import type {
   AuthTokens,
   AuthUser,
   BranchContextSummary,
+  BranchInventoryStockRecord,
   BranchMenuResponse,
   BranchSessionSummary,
   BranchSummary,
   BranchTable,
+  CampaignDispatchResult,
+  DailySalesSummaryRecord,
+  DashboardReportResponse,
   DetailedTableSession,
   GstType,
+  InventoryCategoryRecord,
+  InventoryItemRecord,
+  InventoryPolicyRecord,
+  InventoryUnit,
   InvoicePaymentRecord,
   InvoiceRecord,
   KitchenStation,
   KitchenTicket,
+  NotificationLogRecord,
+  NotificationPreferenceRecord,
+  NotificationStatus,
   OrderItemStatus,
   OrderStatus,
   PaymentMethod,
   PaymentProviderType,
+  PurchaseOrderRecord,
+  RecipeRecord,
+  ReportGranularity,
   RestaurantSummary,
   StaffOrder,
+  StockMovementRecord,
+  StockMovementType,
+  SupplierRecord,
   TaxRate,
   WaiterCallRecord,
   WaiterCallStatus,
@@ -380,4 +397,293 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+
+  getNotificationPreferences: (branchId: string) =>
+    apiRequest<NotificationPreferenceRecord>(
+      `/branches/${branchId}/notifications/preferences`,
+    ),
+
+  updateNotificationPreferences: (
+    branchId: string,
+    payload: Partial<
+      Pick<
+        NotificationPreferenceRecord,
+        | 'whatsappEnabled'
+        | 'notifyOrderConfirmation'
+        | 'notifyOrderAccepted'
+        | 'notifyOrderPreparing'
+        | 'notifyOrderReady'
+        | 'notifyWaiterAlert'
+        | 'notifyBill'
+        | 'notifyPaymentReceipt'
+        | 'notifyFeedbackRequest'
+        | 'notifyServiceRecovery'
+        | 'marketingEnabled'
+        | 'staffAlertWhatsappNumber'
+        | 'ownerAlertWhatsappNumber'
+      >
+    >,
+  ) =>
+    apiRequest<NotificationPreferenceRecord>(
+      `/branches/${branchId}/notifications/preferences`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  listNotificationLogs: (
+    branchId: string,
+    params: { status?: NotificationStatus; limit?: number } = {},
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.status) qs.set('status', params.status);
+    if (params.limit) qs.set('limit', String(params.limit));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest<{
+      items: NotificationLogRecord[];
+      meta: { total: number; page: number; limit: number; totalPages: number };
+    }>(`/branches/${branchId}/notifications/logs${suffix}`);
+  },
+
+  sendPromotionalCampaign: (
+    branchId: string,
+    payload: { idempotencyKey: string; offerMessage: string },
+  ) =>
+    apiRequest<CampaignDispatchResult>(
+      `/branches/${branchId}/notifications/campaigns`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  // Inventory & Recipes
+  getBranchInventoryCatalog: (branchId: string) =>
+    apiRequest<{
+      categories: InventoryCategoryRecord[];
+      items: InventoryItemRecord[];
+      suppliers: SupplierRecord[];
+      recipes: RecipeRecord[];
+      policy: InventoryPolicyRecord;
+    }>(`/branches/${branchId}/inventory/catalog`),
+
+  getBranchStock: (branchId: string) =>
+    apiRequest<BranchInventoryStockRecord[]>(
+      `/branches/${branchId}/inventory/stock`,
+    ),
+
+  listStockMovements: (
+    branchId: string,
+    params: { movementType?: StockMovementType; limit?: number } = {},
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.movementType) qs.set('movementType', params.movementType);
+    if (params.limit) qs.set('limit', String(params.limit));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest<{
+      items: StockMovementRecord[];
+      meta: { total: number };
+    }>(`/branches/${branchId}/inventory/movements${suffix}`);
+  },
+
+  listPurchaseOrders: (branchId: string) =>
+    apiRequest<PurchaseOrderRecord[]>(
+      `/branches/${branchId}/inventory/purchases`,
+    ),
+
+  createPurchaseOrder: (
+    branchId: string,
+    payload: {
+      idempotencyKey?: string;
+      supplierId?: string;
+      invoiceNumber?: string;
+      receiveImmediately?: boolean;
+      items: Array<{
+        inventoryItemId: string;
+        quantity: number;
+        unit?: InventoryUnit;
+        unitCost: number;
+      }>;
+    },
+  ) =>
+    apiRequest<PurchaseOrderRecord>(
+      `/branches/${branchId}/inventory/purchases`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  adjustBranchStock: (
+    branchId: string,
+    payload: {
+      inventoryItemId: string;
+      movementType: 'OPENING_STOCK' | 'MANUAL_ADJUSTMENT' | 'WASTAGE';
+      quantity: number;
+      unit?: InventoryUnit;
+      reason: string;
+      allowNegativeOverride?: boolean;
+    },
+  ) =>
+    apiRequest(`/branches/${branchId}/inventory/adjustments`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  createInventoryCategory: (
+    restaurantId: string,
+    payload: { name: string; description?: string },
+  ) =>
+    apiRequest<InventoryCategoryRecord>(
+      `/restaurants/${restaurantId}/inventory/categories`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  createInventoryItem: (
+    restaurantId: string,
+    payload: {
+      name: string;
+      categoryId?: string;
+      sku?: string;
+      unit: InventoryUnit;
+      defaultReorderLevel?: number;
+    },
+  ) =>
+    apiRequest<InventoryItemRecord>(
+      `/restaurants/${restaurantId}/inventory/items`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  createSupplier: (
+    restaurantId: string,
+    payload: { name: string; contactName?: string; phone?: string },
+  ) =>
+    apiRequest<SupplierRecord>(
+      `/restaurants/${restaurantId}/inventory/suppliers`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  upsertRecipe: (
+    restaurantId: string,
+    payload: {
+      menuItemId: string;
+      ingredients: Array<{
+        inventoryItemId: string;
+        quantityRequired: number;
+        unit: InventoryUnit;
+      }>;
+    },
+  ) =>
+    apiRequest<RecipeRecord>(
+      `/restaurants/${restaurantId}/inventory/recipes`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  updateInventoryPolicy: (
+    restaurantId: string,
+    payload: Partial<InventoryPolicyRecord>,
+  ) =>
+    apiRequest<InventoryPolicyRecord>(
+      `/restaurants/${restaurantId}/inventory/policy`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  // Reports & Excel Exports
+  getDashboardReport: (
+    baseScopePath: string,
+    params: {
+      branchId?: string;
+      startDate?: string;
+      endDate?: string;
+      granularity?: ReportGranularity;
+      paymentMethod?: PaymentMethod;
+      orderStatus?: OrderStatus;
+    } = {},
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.branchId) qs.set('branchId', params.branchId);
+    if (params.startDate) qs.set('startDate', params.startDate);
+    if (params.endDate) qs.set('endDate', params.endDate);
+    if (params.granularity) qs.set('granularity', params.granularity);
+    if (params.paymentMethod) qs.set('paymentMethod', params.paymentMethod);
+    if (params.orderStatus) qs.set('orderStatus', params.orderStatus);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest<DashboardReportResponse>(
+      `${baseScopePath}/reports/dashboard${suffix}`,
+    );
+  },
+
+  downloadExcelReport: async (
+    baseScopePath: string,
+    params: {
+      branchId?: string;
+      startDate?: string;
+      endDate?: string;
+      granularity?: ReportGranularity;
+      paymentMethod?: PaymentMethod;
+      orderStatus?: OrderStatus;
+    } = {},
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.branchId) qs.set('branchId', params.branchId);
+    if (params.startDate) qs.set('startDate', params.startDate);
+    if (params.endDate) qs.set('endDate', params.endDate);
+    if (params.granularity) qs.set('granularity', params.granularity);
+    if (params.paymentMethod) qs.set('paymentMethod', params.paymentMethod);
+    if (params.orderStatus) qs.set('orderStatus', params.orderStatus);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    const token = useAuthStore.getState().tokens?.accessToken;
+    const response = await fetch(
+      `${API_BASE}${baseScopePath}/reports/export/xlsx${suffix}`,
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      },
+    );
+    if (!response.ok) {
+      throw new Error('Failed to download Excel report');
+    }
+    const disposition = response.headers.get('content-disposition') ?? '';
+    const match = /filename="([^"]+)"/.exec(disposition);
+    const fileName = match?.[1] ?? 'restaurant-report.xlsx';
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  },
+
+  listDailySalesSummaries: (baseScopePath: string) =>
+    apiRequest<DailySalesSummaryRecord[]>(
+      `${baseScopePath}/reports/daily-summaries`,
+    ),
+
+  runBranchDailySummary: (branchId: string, date?: string) =>
+    apiRequest<DailySalesSummaryRecord>(
+      `/branches/${branchId}/reports/daily-summary/run`,
+      {
+        method: 'POST',
+        body: JSON.stringify(date ? { date } : {}),
+      },
+    ),
 };

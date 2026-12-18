@@ -188,6 +188,9 @@ describe('Phase 9 Billing, GST & Payments (e2e)', () => {
 
   afterAll(async () => {
     if (createdRestaurantIds.length > 0) {
+      await prisma.notificationLog.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
       await prisma.refund.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });

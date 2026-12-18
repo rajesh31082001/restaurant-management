@@ -261,6 +261,7 @@ export type MenuItemVariantWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"MenuItemVariant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MenuItemVariant"> | Date | string
   menuItem?: Prisma.XOR<Prisma.MenuItemScalarRelationFilter, Prisma.MenuItemWhereInput>
+  recipes?: Prisma.RecipeListRelationFilter
 }
 
 export type MenuItemVariantOrderByWithRelationInput = {
@@ -275,6 +276,7 @@ export type MenuItemVariantOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   menuItem?: Prisma.MenuItemOrderByWithRelationInput
+  recipes?: Prisma.RecipeOrderByRelationAggregateInput
 }
 
 export type MenuItemVariantWhereUniqueInput = Prisma.AtLeast<{
@@ -293,6 +295,7 @@ export type MenuItemVariantWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"MenuItemVariant"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MenuItemVariant"> | Date | string
   menuItem?: Prisma.XOR<Prisma.MenuItemScalarRelationFilter, Prisma.MenuItemWhereInput>
+  recipes?: Prisma.RecipeListRelationFilter
 }, "id" | "menuItemId_name">
 
 export type MenuItemVariantOrderByWithAggregationInput = {
@@ -339,6 +342,7 @@ export type MenuItemVariantCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   menuItem: Prisma.MenuItemCreateNestedOneWithoutVariantsInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutVariantInput
 }
 
 export type MenuItemVariantUncheckedCreateInput = {
@@ -352,6 +356,7 @@ export type MenuItemVariantUncheckedCreateInput = {
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type MenuItemVariantUpdateInput = {
@@ -364,6 +369,7 @@ export type MenuItemVariantUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   menuItem?: Prisma.MenuItemUpdateOneRequiredWithoutVariantsNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutVariantNestedInput
 }
 
 export type MenuItemVariantUncheckedUpdateInput = {
@@ -377,6 +383,7 @@ export type MenuItemVariantUncheckedUpdateInput = {
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type MenuItemVariantCreateManyInput = {
@@ -480,6 +487,11 @@ export type MenuItemVariantSumOrderByAggregateInput = {
   displayOrder?: Prisma.SortOrder
 }
 
+export type MenuItemVariantNullableScalarRelationFilter = {
+  is?: Prisma.MenuItemVariantWhereInput | null
+  isNot?: Prisma.MenuItemVariantWhereInput | null
+}
+
 export type MenuItemVariantCreateNestedManyWithoutMenuItemInput = {
   create?: Prisma.XOR<Prisma.MenuItemVariantCreateWithoutMenuItemInput, Prisma.MenuItemVariantUncheckedCreateWithoutMenuItemInput> | Prisma.MenuItemVariantCreateWithoutMenuItemInput[] | Prisma.MenuItemVariantUncheckedCreateWithoutMenuItemInput[]
   connectOrCreate?: Prisma.MenuItemVariantCreateOrConnectWithoutMenuItemInput | Prisma.MenuItemVariantCreateOrConnectWithoutMenuItemInput[]
@@ -522,6 +534,22 @@ export type MenuItemVariantUncheckedUpdateManyWithoutMenuItemNestedInput = {
   deleteMany?: Prisma.MenuItemVariantScalarWhereInput | Prisma.MenuItemVariantScalarWhereInput[]
 }
 
+export type MenuItemVariantCreateNestedOneWithoutRecipesInput = {
+  create?: Prisma.XOR<Prisma.MenuItemVariantCreateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.MenuItemVariantCreateOrConnectWithoutRecipesInput
+  connect?: Prisma.MenuItemVariantWhereUniqueInput
+}
+
+export type MenuItemVariantUpdateOneWithoutRecipesNestedInput = {
+  create?: Prisma.XOR<Prisma.MenuItemVariantCreateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.MenuItemVariantCreateOrConnectWithoutRecipesInput
+  upsert?: Prisma.MenuItemVariantUpsertWithoutRecipesInput
+  disconnect?: Prisma.MenuItemVariantWhereInput | boolean
+  delete?: Prisma.MenuItemVariantWhereInput | boolean
+  connect?: Prisma.MenuItemVariantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MenuItemVariantUpdateToOneWithWhereWithoutRecipesInput, Prisma.MenuItemVariantUpdateWithoutRecipesInput>, Prisma.MenuItemVariantUncheckedUpdateWithoutRecipesInput>
+}
+
 export type MenuItemVariantCreateWithoutMenuItemInput = {
   id?: string
   name: string
@@ -531,6 +559,7 @@ export type MenuItemVariantCreateWithoutMenuItemInput = {
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  recipes?: Prisma.RecipeCreateNestedManyWithoutVariantInput
 }
 
 export type MenuItemVariantUncheckedCreateWithoutMenuItemInput = {
@@ -542,6 +571,7 @@ export type MenuItemVariantUncheckedCreateWithoutMenuItemInput = {
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type MenuItemVariantCreateOrConnectWithoutMenuItemInput = {
@@ -586,6 +616,72 @@ export type MenuItemVariantScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"MenuItemVariant"> | Date | string
 }
 
+export type MenuItemVariantCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isAvailable?: boolean
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  menuItem: Prisma.MenuItemCreateNestedOneWithoutVariantsInput
+}
+
+export type MenuItemVariantUncheckedCreateWithoutRecipesInput = {
+  id?: string
+  restaurantId: string
+  menuItemId: string
+  name: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isAvailable?: boolean
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type MenuItemVariantCreateOrConnectWithoutRecipesInput = {
+  where: Prisma.MenuItemVariantWhereUniqueInput
+  create: Prisma.XOR<Prisma.MenuItemVariantCreateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedCreateWithoutRecipesInput>
+}
+
+export type MenuItemVariantUpsertWithoutRecipesInput = {
+  update: Prisma.XOR<Prisma.MenuItemVariantUpdateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedUpdateWithoutRecipesInput>
+  create: Prisma.XOR<Prisma.MenuItemVariantCreateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedCreateWithoutRecipesInput>
+  where?: Prisma.MenuItemVariantWhereInput
+}
+
+export type MenuItemVariantUpdateToOneWithWhereWithoutRecipesInput = {
+  where?: Prisma.MenuItemVariantWhereInput
+  data: Prisma.XOR<Prisma.MenuItemVariantUpdateWithoutRecipesInput, Prisma.MenuItemVariantUncheckedUpdateWithoutRecipesInput>
+}
+
+export type MenuItemVariantUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  menuItem?: Prisma.MenuItemUpdateOneRequiredWithoutVariantsNestedInput
+}
+
+export type MenuItemVariantUncheckedUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  menuItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type MenuItemVariantCreateManyMenuItemInput = {
   id?: string
   name: string
@@ -606,6 +702,7 @@ export type MenuItemVariantUpdateWithoutMenuItemInput = {
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recipes?: Prisma.RecipeUpdateManyWithoutVariantNestedInput
 }
 
 export type MenuItemVariantUncheckedUpdateWithoutMenuItemInput = {
@@ -617,6 +714,7 @@ export type MenuItemVariantUncheckedUpdateWithoutMenuItemInput = {
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type MenuItemVariantUncheckedUpdateManyWithoutMenuItemInput = {
@@ -631,6 +729,35 @@ export type MenuItemVariantUncheckedUpdateManyWithoutMenuItemInput = {
 }
 
 
+/**
+ * Count Type MenuItemVariantCountOutputType
+ */
+
+export type MenuItemVariantCountOutputType = {
+  recipes: number
+}
+
+export type MenuItemVariantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  recipes?: boolean | MenuItemVariantCountOutputTypeCountRecipesArgs
+}
+
+/**
+ * MenuItemVariantCountOutputType without action
+ */
+export type MenuItemVariantCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MenuItemVariantCountOutputType
+   */
+  select?: Prisma.MenuItemVariantCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MenuItemVariantCountOutputType without action
+ */
+export type MenuItemVariantCountOutputTypeCountRecipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecipeWhereInput
+}
+
 
 export type MenuItemVariantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -644,6 +771,8 @@ export type MenuItemVariantSelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdAt?: boolean
   updatedAt?: boolean
   menuItem?: boolean | Prisma.MenuItemDefaultArgs<ExtArgs>
+  recipes?: boolean | Prisma.MenuItemVariant$recipesArgs<ExtArgs>
+  _count?: boolean | Prisma.MenuItemVariantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["menuItemVariant"]>
 
 export type MenuItemVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -690,6 +819,8 @@ export type MenuItemVariantSelectScalar = {
 export type MenuItemVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "menuItemId" | "name" | "price" | "isDefault" | "isAvailable" | "displayOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["menuItemVariant"]>
 export type MenuItemVariantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   menuItem?: boolean | Prisma.MenuItemDefaultArgs<ExtArgs>
+  recipes?: boolean | Prisma.MenuItemVariant$recipesArgs<ExtArgs>
+  _count?: boolean | Prisma.MenuItemVariantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MenuItemVariantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   menuItem?: boolean | Prisma.MenuItemDefaultArgs<ExtArgs>
@@ -702,6 +833,7 @@ export type $MenuItemVariantPayload<ExtArgs extends runtime.Types.Extensions.Int
   name: "MenuItemVariant"
   objects: {
     menuItem: Prisma.$MenuItemPayload<ExtArgs>
+    recipes: Prisma.$RecipePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1109,6 +1241,7 @@ readonly fields: MenuItemVariantFieldRefs;
 export interface Prisma__MenuItemVariantClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   menuItem<T extends Prisma.MenuItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItemDefaultArgs<ExtArgs>>): Prisma.Prisma__MenuItemClient<runtime.Types.Result.GetResult<Prisma.$MenuItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  recipes<T extends Prisma.MenuItemVariant$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MenuItemVariant$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1546,6 +1679,30 @@ export type MenuItemVariantDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many MenuItemVariants to delete.
    */
   limit?: number
+}
+
+/**
+ * MenuItemVariant.recipes
+ */
+export type MenuItemVariant$recipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Recipe
+   */
+  select?: Prisma.RecipeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Recipe
+   */
+  omit?: Prisma.RecipeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecipeInclude<ExtArgs> | null
+  where?: Prisma.RecipeWhereInput
+  orderBy?: Prisma.RecipeOrderByWithRelationInput | Prisma.RecipeOrderByWithRelationInput[]
+  cursor?: Prisma.RecipeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecipeScalarFieldEnum | Prisma.RecipeScalarFieldEnum[]
 }
 
 /**

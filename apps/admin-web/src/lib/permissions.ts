@@ -5,6 +5,9 @@ export type AdminNavKey =
   | 'orders'
   | 'kitchen'
   | 'cashier'
+  | 'inventory'
+  | 'notifications'
+  | 'reports'
   | 'management';
 
 export interface AdminNavItem {
@@ -56,6 +59,24 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     requiredAnyPermissions: ['billing:read', 'billing:manage'],
   },
   {
+    key: 'inventory',
+    label: 'Inventory',
+    path: '/app/inventory',
+    requiredAnyPermissions: ['inventory:read', 'inventory:manage'],
+  },
+  {
+    key: 'notifications',
+    label: 'WhatsApp',
+    path: '/app/notifications',
+    requiredAnyPermissions: ['branch:update', 'restaurant:update'],
+  },
+  {
+    key: 'reports',
+    label: 'Reports & Excel',
+    path: '/app/reports',
+    requiredAnyPermissions: ['report:read'],
+  },
+  {
     key: 'management',
     label: 'Branch & Staff',
     path: '/app/management',
@@ -63,7 +84,6 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
       'membership:read',
       'branch:update',
       'restaurant:update',
-      'inventory:read',
     ],
   },
 ];
@@ -96,6 +116,12 @@ export function getDefaultLandingPath(
   }
   if (branchRole === 'WAITER' && permissions.includes('table:read')) {
     return '/app/tables';
+  }
+  if (
+    branchRole === 'INVENTORY_MANAGER' &&
+    permissions.includes('inventory:read')
+  ) {
+    return '/app/inventory';
   }
   const visible = getVisibleNavItems(permissions);
   return visible[0]?.path ?? '/app/overview';

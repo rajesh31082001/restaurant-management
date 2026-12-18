@@ -222,3 +222,73 @@ export type Refund = Prisma.RefundModel
  * 
  */
 export type PaymentWebhookEvent = Prisma.PaymentWebhookEventModel
+/**
+ * Model NotificationTemplate
+ * 
+ */
+export type NotificationTemplate = Prisma.NotificationTemplateModel
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = Prisma.NotificationPreferenceModel
+/**
+ * Model NotificationLog
+ * 
+ */
+export type NotificationLog = Prisma.NotificationLogModel
+/**
+ * Model InventoryCategory
+ * 
+ */
+export type InventoryCategory = Prisma.InventoryCategoryModel
+/**
+ * Model InventoryItem
+ * 
+ */
+export type InventoryItem = Prisma.InventoryItemModel
+/**
+ * Model BranchInventoryStock
+ * 
+ */
+export type BranchInventoryStock = Prisma.BranchInventoryStockModel
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = Prisma.SupplierModel
+/**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderItem
+ * 
+ */
+export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
+/**
+ * Model Recipe
+ * 
+ */
+export type Recipe = Prisma.RecipeModel
+/**
+ * Model RecipeItem
+ * 
+ */
+export type RecipeItem = Prisma.RecipeItemModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model DailySalesSummary
+ * 
+ */
+export type DailySalesSummary = Prisma.DailySalesSummaryModel
+/**
+ * Model ReportExportLog
+ * 
+ */
+export type ReportExportLog = Prisma.ReportExportLogModel

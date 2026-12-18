@@ -91,7 +91,21 @@ export const ModelName = {
   Payment: 'Payment',
   PaymentTransaction: 'PaymentTransaction',
   Refund: 'Refund',
-  PaymentWebhookEvent: 'PaymentWebhookEvent'
+  PaymentWebhookEvent: 'PaymentWebhookEvent',
+  NotificationTemplate: 'NotificationTemplate',
+  NotificationPreference: 'NotificationPreference',
+  NotificationLog: 'NotificationLog',
+  InventoryCategory: 'InventoryCategory',
+  InventoryItem: 'InventoryItem',
+  BranchInventoryStock: 'BranchInventoryStock',
+  Supplier: 'Supplier',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderItem: 'PurchaseOrderItem',
+  Recipe: 'Recipe',
+  RecipeItem: 'RecipeItem',
+  StockMovement: 'StockMovement',
+  DailySalesSummary: 'DailySalesSummary',
+  ReportExportLog: 'ReportExportLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -286,6 +300,9 @@ export const RestaurantSettingsScalarFieldEnum = {
   upiPayeeName: 'upiPayeeName',
   invoicePrefix: 'invoicePrefix',
   defaultGstType: 'defaultGstType',
+  stockShortagePolicy: 'stockShortagePolicy',
+  cancelStockReversalPolicy: 'cancelStockReversalPolicy',
+  autoMarkSoldOutOnLowStock: 'autoMarkSoldOutOnLowStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -425,6 +442,7 @@ export const MenuItemBranchAvailabilityScalarFieldEnum = {
   menuItemId: 'menuItemId',
   isAvailable: 'isAvailable',
   isSoldOut: 'isSoldOut',
+  autoSoldOutByInventory: 'autoSoldOutByInventory',
   priceOverride: 'priceOverride',
   updatedAt: 'updatedAt'
 } as const
@@ -844,6 +862,277 @@ export const PaymentWebhookEventScalarFieldEnum = {
 } as const
 
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
+
+
+export const NotificationTemplateScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  eventType: 'eventType',
+  category: 'category',
+  channel: 'channel',
+  metaTemplateName: 'metaTemplateName',
+  languageCode: 'languageCode',
+  bodyText: 'bodyText',
+  variableOrder: 'variableOrder',
+  approvalStatus: 'approvalStatus',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationTemplateScalarFieldEnum = (typeof NotificationTemplateScalarFieldEnum)[keyof typeof NotificationTemplateScalarFieldEnum]
+
+
+export const NotificationPreferenceScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  scopeKey: 'scopeKey',
+  whatsappEnabled: 'whatsappEnabled',
+  notifyOrderConfirmation: 'notifyOrderConfirmation',
+  notifyOrderAccepted: 'notifyOrderAccepted',
+  notifyOrderPreparing: 'notifyOrderPreparing',
+  notifyOrderReady: 'notifyOrderReady',
+  notifyWaiterAlert: 'notifyWaiterAlert',
+  notifyBill: 'notifyBill',
+  notifyPaymentReceipt: 'notifyPaymentReceipt',
+  notifyFeedbackRequest: 'notifyFeedbackRequest',
+  notifyServiceRecovery: 'notifyServiceRecovery',
+  marketingEnabled: 'marketingEnabled',
+  staffAlertWhatsappNumber: 'staffAlertWhatsappNumber',
+  ownerAlertWhatsappNumber: 'ownerAlertWhatsappNumber',
+  metaPhoneNumberId: 'metaPhoneNumberId',
+  metaWabaId: 'metaWabaId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
+
+
+export const NotificationLogScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  customerId: 'customerId',
+  idempotencyKey: 'idempotencyKey',
+  eventType: 'eventType',
+  category: 'category',
+  channel: 'channel',
+  recipientPhone: 'recipientPhone',
+  templateName: 'templateName',
+  renderedBody: 'renderedBody',
+  variables: 'variables',
+  status: 'status',
+  providerMessageId: 'providerMessageId',
+  attemptCount: 'attemptCount',
+  lastError: 'lastError',
+  skipReason: 'skipReason',
+  queuedAt: 'queuedAt',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  failedAt: 'failedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationLogScalarFieldEnum = (typeof NotificationLogScalarFieldEnum)[keyof typeof NotificationLogScalarFieldEnum]
+
+
+export const InventoryCategoryScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  name: 'name',
+  description: 'description',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryCategoryScalarFieldEnum = (typeof InventoryCategoryScalarFieldEnum)[keyof typeof InventoryCategoryScalarFieldEnum]
+
+
+export const InventoryItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  categoryId: 'categoryId',
+  name: 'name',
+  sku: 'sku',
+  unit: 'unit',
+  defaultReorderLevel: 'defaultReorderLevel',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
+
+
+export const BranchInventoryStockScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  inventoryItemId: 'inventoryItemId',
+  currentQuantity: 'currentQuantity',
+  reorderLevel: 'reorderLevel',
+  lastUnitCost: 'lastUnitCost',
+  lowStockAlertActive: 'lowStockAlertActive',
+  lastLowStockAlertAt: 'lastLowStockAlertAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchInventoryStockScalarFieldEnum = (typeof BranchInventoryStockScalarFieldEnum)[keyof typeof BranchInventoryStockScalarFieldEnum]
+
+
+export const SupplierScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  name: 'name',
+  contactName: 'contactName',
+  phone: 'phone',
+  email: 'email',
+  gstin: 'gstin',
+  address: 'address',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
+
+
+export const PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  supplierId: 'supplierId',
+  createdByUserId: 'createdByUserId',
+  receivedByUserId: 'receivedByUserId',
+  idempotencyKey: 'idempotencyKey',
+  invoiceNumber: 'invoiceNumber',
+  status: 'status',
+  notes: 'notes',
+  totalCost: 'totalCost',
+  orderedAt: 'orderedAt',
+  receivedAt: 'receivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
+
+
+export const PurchaseOrderItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  purchaseOrderId: 'purchaseOrderId',
+  inventoryItemId: 'inventoryItemId',
+  quantity: 'quantity',
+  unit: 'unit',
+  unitCost: 'unitCost',
+  lineTotal: 'lineTotal'
+} as const
+
+export type PurchaseOrderItemScalarFieldEnum = (typeof PurchaseOrderItemScalarFieldEnum)[keyof typeof PurchaseOrderItemScalarFieldEnum]
+
+
+export const RecipeScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  menuItemId: 'menuItemId',
+  variantId: 'variantId',
+  scopeKey: 'scopeKey',
+  yieldQuantity: 'yieldQuantity',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
+
+
+export const RecipeItemScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  recipeId: 'recipeId',
+  inventoryItemId: 'inventoryItemId',
+  quantityRequired: 'quantityRequired',
+  unit: 'unit'
+} as const
+
+export type RecipeItemScalarFieldEnum = (typeof RecipeItemScalarFieldEnum)[keyof typeof RecipeItemScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  inventoryItemId: 'inventoryItemId',
+  orderId: 'orderId',
+  purchaseOrderId: 'purchaseOrderId',
+  actorUserId: 'actorUserId',
+  movementType: 'movementType',
+  quantityDelta: 'quantityDelta',
+  unit: 'unit',
+  balanceBefore: 'balanceBefore',
+  balanceAfter: 'balanceAfter',
+  isNegativeOverride: 'isNegativeOverride',
+  referenceNumber: 'referenceNumber',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const DailySalesSummaryScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  summaryDate: 'summaryDate',
+  timezone: 'timezone',
+  totalOrders: 'totalOrders',
+  completedOrders: 'completedOrders',
+  cancelledOrders: 'cancelledOrders',
+  grossSales: 'grossSales',
+  discountTotal: 'discountTotal',
+  taxableTotal: 'taxableTotal',
+  cgstTotal: 'cgstTotal',
+  sgstTotal: 'sgstTotal',
+  igstTotal: 'igstTotal',
+  taxTotal: 'taxTotal',
+  refundTotal: 'refundTotal',
+  netCollected: 'netCollected',
+  paymentBreakdown: 'paymentBreakdown',
+  topItems: 'topItems',
+  summarySentAt: 'summarySentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailySalesSummaryScalarFieldEnum = (typeof DailySalesSummaryScalarFieldEnum)[keyof typeof DailySalesSummaryScalarFieldEnum]
+
+
+export const ReportExportLogScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  actorUserId: 'actorUserId',
+  format: 'format',
+  scope: 'scope',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  rowCount: 'rowCount',
+  fileName: 'fileName',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportExportLogScalarFieldEnum = (typeof ReportExportLogScalarFieldEnum)[keyof typeof ReportExportLogScalarFieldEnum]
 
 
 export const SortOrder = {

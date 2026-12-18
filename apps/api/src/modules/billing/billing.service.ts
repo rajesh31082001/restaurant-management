@@ -17,6 +17,7 @@ import type { TenantContext } from '../../common/security/auth-types.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { KitchenGateway } from '../../gateways/kitchen.gateway.js';
 import { AuditService } from '../audit/audit.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { INVOICE_FULL_SELECT, serializeInvoice } from './billing.mapper.js';
 import type {
   CreateSessionInvoiceDto,
@@ -34,6 +35,7 @@ export class BillingService {
     private readonly prisma: PrismaService,
     private readonly auditService: AuditService,
     @Optional() private readonly kitchenGateway?: KitchenGateway,
+    @Optional() private readonly notificationsService?: NotificationsService,
   ) {}
 
   // --------------------------------
@@ -513,6 +515,16 @@ export class BillingService {
         id: serialized.id,
         branchId: serialized.branchId,
         tableSessionId: serialized.tableSessionId,
+      });
+      void this.notificationsService?.triggerBillReady({
+        restaurantId: serialized.restaurantId,
+        branchId: serialized.branchId,
+        invoiceId: serialized.id,
+        invoiceNumber: serialized.invoiceNumber,
+        tableNumber: serialized.tableNumber ?? '-',
+        amount: serialized.totalAmount,
+        customerId: serialized.customerId,
+        customerPhone: serialized.customerPhone,
       });
     }
     if (result.sessionUpdated) {

@@ -1,11 +1,14 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
+  BarChart3,
   BellRing,
+  Boxes,
   Building2,
   ChefHat,
   ClipboardList,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
   Receipt,
   ShieldCheck,
   UtensilsCrossed,
@@ -26,6 +29,9 @@ const NAV_ICONS: Record<AdminNavKey, typeof LayoutDashboard> = {
   orders: ClipboardList,
   kitchen: ChefHat,
   cashier: Receipt,
+  inventory: Boxes,
+  notifications: MessageSquare,
+  reports: BarChart3,
   management: ShieldCheck,
 };
 

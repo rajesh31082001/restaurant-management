@@ -79,6 +79,9 @@ describe('Phase 7 Order Management & Kitchen Display System (e2e)', () => {
       s.disconnect();
     }
     if (createdRestaurantIds.length > 0) {
+      await prisma.notificationLog.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
       await prisma.kitchenTicket.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });
