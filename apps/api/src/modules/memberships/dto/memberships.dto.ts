@@ -114,3 +114,40 @@ export class AcceptInvitationWithSignupDto extends AcceptInvitationDto {
   @MaxLength(20)
   phone?: string;
 }
+
+export class CreateStaffAccountDto {
+  @ApiProperty({ example: 'Rohan Sharma', maxLength: 150 })
+  @IsString()
+  @MinLength(2)
+  @MaxLength(150)
+  name: string;
+
+  @ApiProperty({ example: 'branch.admin@restaurant.com' })
+  @IsEmail()
+  @MaxLength(320)
+  email: string;
+
+  @ApiProperty({ example: 'StaffPass@123', minLength: 8, maxLength: 128 })
+  @IsString()
+  @MinLength(8)
+  @MaxLength(128)
+  password: string;
+
+  @ApiPropertyOptional({ example: '+919876543210', maxLength: 20 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  phone?: string;
+
+  @ApiPropertyOptional({ enum: TenantRole })
+  @IsOptional()
+  @IsEnum(TenantRole)
+  tenantRole?: TenantRole;
+
+  @ApiPropertyOptional({ type: [BranchAssignmentInput] })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => BranchAssignmentInput)
+  branchAssignments?: BranchAssignmentInput[];
+}

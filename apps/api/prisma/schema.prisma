@@ -117,6 +117,11 @@ enum ConsentPurpose {
   MARKETING
 }
 
+enum OrderType {
+  DINE_IN
+  DELIVERY
+}
+
 enum OrderStatus {
   PLACED
   ACCEPTED
@@ -263,6 +268,13 @@ enum StockReversalPolicy {
   NEVER_AUTO_REVERSE
 }
 
+enum ServiceRecoveryStatus {
+  NONE
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+}
+
 enum NotificationTemplateStatus {
   DRAFT
   PENDING_APPROVAL
@@ -327,6 +339,7 @@ model Restaurant {
   stockMovements          StockMovement[]
   dailySalesSummaries     DailySalesSummary[]
   reportExportLogs        ReportExportLog[]
+  customerFeedbacks       CustomerFeedback[]
 
   @@index([status])
   @@map("restaurants")
@@ -358,6 +371,13 @@ model Branch {
   gstin    String? @db.VarChar(15)
   upiVpa   String? @db.VarChar(120)
   upiPayeeName String? @db.VarChar(120)
+  googleReviewUrl String? @db.VarChar(500)
+
+  latitude                Decimal? @db.Decimal(9, 6)
+  longitude               Decimal? @db.Decimal(9, 6)
+  dineInMaxDistanceMeters Int      @default(150)
+  deliveryMaxDistanceKm   Decimal  @default(5.00) @db.Decimal(6, 2)
+  allowDeliveryOrders     Boolean  @default(true)
 
   status BranchStatus @default(ACTIVE)
 
@@ -387,6 +407,7 @@ model Branch {
   stockMovements          StockMovement[]
   dailySalesSummaries     DailySalesSummary[]
   reportExportLogs        ReportExportLog[]
+  customerFeedbacks       CustomerFeedback[]
 
   @@unique([restaurantId, code])
   @@unique([id, restaurantId])
@@ -639,8 +660,9 @@ model RestaurantSettings {
   invoicePrefix             String              @default("INV") @db.VarChar(20)
   defaultGstType            GstType             @default(CGST_SGST)
   stockShortagePolicy       StockShortagePolicy @default(BLOCK_ORDER_ACCEPTANCE)
-  cancelStockReversalPolicy StockReversalPolicy @default(ALWAYS_REVERSE)
-  autoMarkSoldOutOnLowStock Boolean             @default(true)
+  cancelStockReversalPolicy  StockReversalPolicy @default(ALWAYS_REVERSE)
+  autoMarkSoldOutOnLowStock  Boolean             @default(true)
+  feedbackLowRatingThreshold Int                 @default(3) @db.SmallInt
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -940,6 +962,7 @@ model TableSession {
   orders      Order[]
   waiterCalls WaiterCall[]
   invoices    Invoice[]
+  feedbacks   CustomerFeedback[]
 
   @@unique([id, branchId, restaurantId])
   @@index([restaurantId, branchId, status])
@@ -967,6 +990,7 @@ model Customer {
   orders           Order[]
   invoices         Invoice[]
   notificationLogs NotificationLog[]
+  feedbacks        CustomerFeedback[]
 
   @@unique([restaurantId, phone])
   @@unique([id, restaurantId])
@@ -1010,7 +1034,13 @@ model Order {
 
   orderNumber    String      @db.VarChar(40)
   idempotencyKey String      @db.VarChar(120)
+  orderType      OrderType   @default(DINE_IN)
   status         OrderStatus @default(PLACED)
+
+  deliveryAddress   String?  @db.VarChar(500)
+  customerLatitude  Decimal? @db.Decimal(9, 6)
+  customerLongitude Decimal? @db.Decimal(9, 6)
+  distanceMeters    Int?
 
   subtotalAmount Decimal @db.Decimal(10, 2)
   discountAmount Decimal @default(0) @db.Decimal(10, 2)
@@ -1853,4 +1883,50 @@ model ReportExportLog {
 
   @@index([restaurantId, createdAt])
   @@map("report_export_logs")
+}
+
+// --------------------------------
+// CUSTOMER FEEDBACK & GOOGLE REVIEWS (PHASE 13)
+// --------------------------------
+
+model CustomerFeedback {
+  id             String  @id @default(uuid()) @db.Uuid
+  restaurantId   String  @db.Uuid
+  branchId       String  @db.Uuid
+  tableSessionId String? @db.Uuid
+  customerId     String? @db.Uuid
+
+  idempotencyKey      String? @db.VarChar(120)
+  rating              Int     @db.SmallInt
+  foodRating          Int?    @db.SmallInt
+  serviceRating       Int?    @db.SmallInt
+  comment             String? @db.VarChar(1000)
+  customerName        String? @db.VarChar(150)
+  customerPhone       String? @db.VarChar(20)
+  tableNumberSnapshot String? @db.VarChar(30)
+
+  googleReviewUrlShown  String?   @db.VarChar(500)
+  googleReviewInvitedAt DateTime?
+  googleReviewClickedAt DateTime?
+
+  recoveryStatus        ServiceRecoveryStatus @default(NONE)
+  ownerAlertTriggeredAt DateTime?
+  assignedToUserId      String?               @db.Uuid
+  recoveryNotes         String?               @db.VarChar(1000)
+  resolvedByUserId      String?               @db.Uuid
+  resolvedAt            DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  branch       Branch        @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  tableSession TableSession? @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  customer     Customer?     @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  @@unique([branchId, idempotencyKey])
+  @@index([restaurantId, branchId, createdAt])
+  @@index([restaurantId, branchId, recoveryStatus])
+  @@index([restaurantId, rating])
+  @@map("customer_feedback")
 }

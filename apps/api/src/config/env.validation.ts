@@ -10,6 +10,10 @@ export const envValidationSchema = Joi.object({
     .valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent')
     .optional(),
 
+  THROTTLE_TTL_MS: Joi.number().integer().min(1000).default(60_000),
+  THROTTLE_LIMIT: Joi.number().integer().min(1).default(300),
+  ENABLE_SWAGGER: Joi.boolean().optional(),
+
   DATABASE_URL: Joi.string()
     .uri({ scheme: ['postgres', 'postgresql'] })
     .required(),
@@ -65,5 +69,44 @@ export function validateEnv(
     throw new Error(`Environment validation failed: ${error.message}`);
   }
 
-  return value as Record<string, unknown>;
+  const validated = value as Record<string, unknown>;
+
+  if (validated.NODE_ENV === 'production') {
+    const accessSecret =
+      typeof validated.JWT_ACCESS_SECRET === 'string'
+        ? validated.JWT_ACCESS_SECRET
+        : '';
+    const refreshSecret =
+      typeof validated.JWT_REFRESH_SECRET === 'string'
+        ? validated.JWT_REFRESH_SECRET
+        : '';
+    const dbUrl =
+      typeof validated.DATABASE_URL === 'string' ? validated.DATABASE_URL : '';
+    const frontendUrl =
+      typeof validated.FRONTEND_URL === 'string'
+        ? validated.FRONTEND_URL.trim()
+        : '';
+
+    if (accessSecret === refreshSecret) {
+      throw new Error(
+        'Environment validation failed: JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must differ in production',
+      );
+    }
+    if (
+      accessSecret.includes('replace_with') ||
+      refreshSecret.includes('replace_with') ||
+      dbUrl.includes('YOUR_PASSWORD')
+    ) {
+      throw new Error(
+        'Environment validation failed: placeholder credentials are not allowed in production',
+      );
+    }
+    if (!frontendUrl) {
+      throw new Error(
+        'Environment validation failed: FRONTEND_URL must list explicit allowed origins in production',
+      );
+    }
+  }
+
+  return validated;
 }

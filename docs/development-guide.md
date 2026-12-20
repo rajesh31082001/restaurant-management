@@ -18,6 +18,13 @@
 
 2. Configure `apps/api/.env` based on `apps/api/.env.example`.
 
+   For testing customer GPS geolocation on a phone over your local Wi-Fi LAN (`https://<YOUR_PC_IP>:5173`), start the frontends in HTTPS mode (because mobile browsers block `navigator.geolocation` on plain `http://` LAN IPs):
+   ```powershell
+   npm run dev:customer:https
+   npm run dev:admin:https
+   ```
+   Also set `CUSTOMER_WEB_URL="https://<YOUR_PC_IP>:5173"` in `apps/api/.env` if scanning newly generated table QR codes directly from a phone on the LAN.
+
 3. Run Prisma migrations and generate client when schema changes:
    ```powershell
    npx --workspace=@restro/api prisma migrate dev
@@ -36,6 +43,19 @@
    npm run build:admin
    npm run test:admin
    npm run lint:admin
+   npm run test:browser
+   ```
+
+5. Verify PostgreSQL backup and isolated restore cleanly:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\infrastructure\scripts\verify-backup-restore.ps1
+   ```
+
+6. Provision a Top Admin account (reading credentials from env):
+   ```powershell
+   $env:PLATFORM_ADMIN_EMAIL="admin@example.com"
+   $env:PLATFORM_ADMIN_PASSWORD="StrongPassword#123"
+   node --env-file=apps/api/.env ./apps/api/dist/scripts/create-platform-admin.js
    ```
 
 ## Coding & Safety Standards

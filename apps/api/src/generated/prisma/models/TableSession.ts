@@ -300,6 +300,7 @@ export type TableSessionWhereInput = {
   orders?: Prisma.OrderListRelationFilter
   waiterCalls?: Prisma.WaiterCallListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  feedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }
 
 export type TableSessionOrderByWithRelationInput = {
@@ -322,6 +323,7 @@ export type TableSessionOrderByWithRelationInput = {
   orders?: Prisma.OrderOrderByRelationAggregateInput
   waiterCalls?: Prisma.WaiterCallOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  feedbacks?: Prisma.CustomerFeedbackOrderByRelationAggregateInput
 }
 
 export type TableSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -348,6 +350,7 @@ export type TableSessionWhereUniqueInput = Prisma.AtLeast<{
   orders?: Prisma.OrderListRelationFilter
   waiterCalls?: Prisma.WaiterCallListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  feedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }, "id" | "id_branchId_restaurantId">
 
 export type TableSessionOrderByWithAggregationInput = {
@@ -411,6 +414,7 @@ export type TableSessionCreateInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUncheckedCreateInput = {
@@ -432,6 +436,7 @@ export type TableSessionUncheckedCreateInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUpdateInput = {
@@ -451,6 +456,7 @@ export type TableSessionUpdateInput = {
   orders?: Prisma.OrderUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateInput = {
@@ -472,6 +478,7 @@ export type TableSessionUncheckedUpdateInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionCreateManyInput = {
@@ -608,6 +615,11 @@ export type TableSessionScalarRelationFilter = {
   isNot?: Prisma.TableSessionWhereInput
 }
 
+export type TableSessionNullableScalarRelationFilter = {
+  is?: Prisma.TableSessionWhereInput | null
+  isNot?: Prisma.TableSessionWhereInput | null
+}
+
 export type TableSessionCreateNestedManyWithoutTableInput = {
   create?: Prisma.XOR<Prisma.TableSessionCreateWithoutTableInput, Prisma.TableSessionUncheckedCreateWithoutTableInput> | Prisma.TableSessionCreateWithoutTableInput[] | Prisma.TableSessionUncheckedCreateWithoutTableInput[]
   connectOrCreate?: Prisma.TableSessionCreateOrConnectWithoutTableInput | Prisma.TableSessionCreateOrConnectWithoutTableInput[]
@@ -696,6 +708,22 @@ export type TableSessionUpdateOneRequiredWithoutInvoicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TableSessionUpdateToOneWithWhereWithoutInvoicesInput, Prisma.TableSessionUpdateWithoutInvoicesInput>, Prisma.TableSessionUncheckedUpdateWithoutInvoicesInput>
 }
 
+export type TableSessionCreateNestedOneWithoutFeedbacksInput = {
+  create?: Prisma.XOR<Prisma.TableSessionCreateWithoutFeedbacksInput, Prisma.TableSessionUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.TableSessionCreateOrConnectWithoutFeedbacksInput
+  connect?: Prisma.TableSessionWhereUniqueInput
+}
+
+export type TableSessionUpdateOneWithoutFeedbacksNestedInput = {
+  create?: Prisma.XOR<Prisma.TableSessionCreateWithoutFeedbacksInput, Prisma.TableSessionUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.TableSessionCreateOrConnectWithoutFeedbacksInput
+  upsert?: Prisma.TableSessionUpsertWithoutFeedbacksInput
+  disconnect?: Prisma.TableSessionWhereInput | boolean
+  delete?: Prisma.TableSessionWhereInput | boolean
+  connect?: Prisma.TableSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TableSessionUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.TableSessionUpdateWithoutFeedbacksInput>, Prisma.TableSessionUncheckedUpdateWithoutFeedbacksInput>
+}
+
 export type TableSessionCreateWithoutTableInput = {
   id?: string
   status?: $Enums.TableSessionStatus
@@ -712,6 +740,7 @@ export type TableSessionCreateWithoutTableInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUncheckedCreateWithoutTableInput = {
@@ -730,6 +759,7 @@ export type TableSessionUncheckedCreateWithoutTableInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionCreateOrConnectWithoutTableInput = {
@@ -795,6 +825,7 @@ export type TableSessionCreateWithoutOrdersInput = {
   table: Prisma.RestaurantTableCreateNestedOneWithoutSessionsInput
   waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUncheckedCreateWithoutOrdersInput = {
@@ -815,6 +846,7 @@ export type TableSessionUncheckedCreateWithoutOrdersInput = {
   updatedAt?: Date | string
   waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionCreateOrConnectWithoutOrdersInput = {
@@ -849,6 +881,7 @@ export type TableSessionUpdateWithoutOrdersInput = {
   table?: Prisma.RestaurantTableUpdateOneRequiredWithoutSessionsNestedInput
   waiterCalls?: Prisma.WaiterCallUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateWithoutOrdersInput = {
@@ -869,6 +902,7 @@ export type TableSessionUncheckedUpdateWithoutOrdersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionCreateWithoutWaiterCallsInput = {
@@ -887,6 +921,7 @@ export type TableSessionCreateWithoutWaiterCallsInput = {
   table: Prisma.RestaurantTableCreateNestedOneWithoutSessionsInput
   orders?: Prisma.OrderCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUncheckedCreateWithoutWaiterCallsInput = {
@@ -907,6 +942,7 @@ export type TableSessionUncheckedCreateWithoutWaiterCallsInput = {
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTableSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionCreateOrConnectWithoutWaiterCallsInput = {
@@ -941,6 +977,7 @@ export type TableSessionUpdateWithoutWaiterCallsInput = {
   table?: Prisma.RestaurantTableUpdateOneRequiredWithoutSessionsNestedInput
   orders?: Prisma.OrderUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateWithoutWaiterCallsInput = {
@@ -961,6 +998,7 @@ export type TableSessionUncheckedUpdateWithoutWaiterCallsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionCreateWithoutInvoicesInput = {
@@ -979,6 +1017,7 @@ export type TableSessionCreateWithoutInvoicesInput = {
   table: Prisma.RestaurantTableCreateNestedOneWithoutSessionsInput
   orders?: Prisma.OrderCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionUncheckedCreateWithoutInvoicesInput = {
@@ -999,6 +1038,7 @@ export type TableSessionUncheckedCreateWithoutInvoicesInput = {
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTableSessionInput
   waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutTableSessionInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutTableSessionInput
 }
 
 export type TableSessionCreateOrConnectWithoutInvoicesInput = {
@@ -1033,6 +1073,7 @@ export type TableSessionUpdateWithoutInvoicesInput = {
   table?: Prisma.RestaurantTableUpdateOneRequiredWithoutSessionsNestedInput
   orders?: Prisma.OrderUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateWithoutInvoicesInput = {
@@ -1053,6 +1094,103 @@ export type TableSessionUncheckedUpdateWithoutInvoicesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutTableSessionNestedInput
+}
+
+export type TableSessionCreateWithoutFeedbacksInput = {
+  id?: string
+  status?: $Enums.TableSessionStatus
+  guestCount?: number | null
+  customerPhone?: string | null
+  notes?: string | null
+  openedByUserId?: string | null
+  assignedWaiterId?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  closedByUserId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  table: Prisma.RestaurantTableCreateNestedOneWithoutSessionsInput
+  orders?: Prisma.OrderCreateNestedManyWithoutTableSessionInput
+  waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutTableSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTableSessionInput
+}
+
+export type TableSessionUncheckedCreateWithoutFeedbacksInput = {
+  id?: string
+  restaurantId: string
+  branchId: string
+  tableId: string
+  status?: $Enums.TableSessionStatus
+  guestCount?: number | null
+  customerPhone?: string | null
+  notes?: string | null
+  openedByUserId?: string | null
+  assignedWaiterId?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  closedByUserId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTableSessionInput
+  waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutTableSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTableSessionInput
+}
+
+export type TableSessionCreateOrConnectWithoutFeedbacksInput = {
+  where: Prisma.TableSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TableSessionCreateWithoutFeedbacksInput, Prisma.TableSessionUncheckedCreateWithoutFeedbacksInput>
+}
+
+export type TableSessionUpsertWithoutFeedbacksInput = {
+  update: Prisma.XOR<Prisma.TableSessionUpdateWithoutFeedbacksInput, Prisma.TableSessionUncheckedUpdateWithoutFeedbacksInput>
+  create: Prisma.XOR<Prisma.TableSessionCreateWithoutFeedbacksInput, Prisma.TableSessionUncheckedCreateWithoutFeedbacksInput>
+  where?: Prisma.TableSessionWhereInput
+}
+
+export type TableSessionUpdateToOneWithWhereWithoutFeedbacksInput = {
+  where?: Prisma.TableSessionWhereInput
+  data: Prisma.XOR<Prisma.TableSessionUpdateWithoutFeedbacksInput, Prisma.TableSessionUncheckedUpdateWithoutFeedbacksInput>
+}
+
+export type TableSessionUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTableSessionStatusFieldUpdateOperationsInput | $Enums.TableSessionStatus
+  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedWaiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutSessionsNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutTableSessionNestedInput
+  waiterCalls?: Prisma.WaiterCallUpdateManyWithoutTableSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTableSessionNestedInput
+}
+
+export type TableSessionUncheckedUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTableSessionStatusFieldUpdateOperationsInput | $Enums.TableSessionStatus
+  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedWaiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutTableSessionNestedInput
+  waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutTableSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionCreateManyTableInput = {
@@ -1086,6 +1224,7 @@ export type TableSessionUpdateWithoutTableInput = {
   orders?: Prisma.OrderUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateWithoutTableInput = {
@@ -1104,6 +1243,7 @@ export type TableSessionUncheckedUpdateWithoutTableInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutTableSessionNestedInput
   waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutTableSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTableSessionNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutTableSessionNestedInput
 }
 
 export type TableSessionUncheckedUpdateManyWithoutTableInput = {
@@ -1130,12 +1270,14 @@ export type TableSessionCountOutputType = {
   orders: number
   waiterCalls: number
   invoices: number
+  feedbacks: number
 }
 
 export type TableSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | TableSessionCountOutputTypeCountOrdersArgs
   waiterCalls?: boolean | TableSessionCountOutputTypeCountWaiterCallsArgs
   invoices?: boolean | TableSessionCountOutputTypeCountInvoicesArgs
+  feedbacks?: boolean | TableSessionCountOutputTypeCountFeedbacksArgs
 }
 
 /**
@@ -1169,6 +1311,13 @@ export type TableSessionCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime
   where?: Prisma.InvoiceWhereInput
 }
 
+/**
+ * TableSessionCountOutputType without action
+ */
+export type TableSessionCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerFeedbackWhereInput
+}
+
 
 export type TableSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1190,6 +1339,7 @@ export type TableSessionSelect<ExtArgs extends runtime.Types.Extensions.Internal
   orders?: boolean | Prisma.TableSession$ordersArgs<ExtArgs>
   waiterCalls?: boolean | Prisma.TableSession$waiterCallsArgs<ExtArgs>
   invoices?: boolean | Prisma.TableSession$invoicesArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.TableSession$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.TableSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tableSession"]>
 
@@ -1255,6 +1405,7 @@ export type TableSessionInclude<ExtArgs extends runtime.Types.Extensions.Interna
   orders?: boolean | Prisma.TableSession$ordersArgs<ExtArgs>
   waiterCalls?: boolean | Prisma.TableSession$waiterCallsArgs<ExtArgs>
   invoices?: boolean | Prisma.TableSession$invoicesArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.TableSession$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.TableSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TableSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1271,6 +1422,7 @@ export type $TableSessionPayload<ExtArgs extends runtime.Types.Extensions.Intern
     orders: Prisma.$OrderPayload<ExtArgs>[]
     waiterCalls: Prisma.$WaiterCallPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    feedbacks: Prisma.$CustomerFeedbackPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1686,6 +1838,7 @@ export interface Prisma__TableSessionClient<T, Null = never, ExtArgs extends run
   orders<T extends Prisma.TableSession$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSession$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   waiterCalls<T extends Prisma.TableSession$waiterCallsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSession$waiterCallsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WaiterCallPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.TableSession$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSession$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feedbacks<T extends Prisma.TableSession$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSession$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2200,6 +2353,30 @@ export type TableSession$invoicesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * TableSession.feedbacks
+ */
+export type TableSession$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerFeedback
+   */
+  select?: Prisma.CustomerFeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerFeedback
+   */
+  omit?: Prisma.CustomerFeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerFeedbackInclude<ExtArgs> | null
+  where?: Prisma.CustomerFeedbackWhereInput
+  orderBy?: Prisma.CustomerFeedbackOrderByWithRelationInput | Prisma.CustomerFeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerFeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerFeedbackScalarFieldEnum | Prisma.CustomerFeedbackScalarFieldEnum[]
 }
 
 /**

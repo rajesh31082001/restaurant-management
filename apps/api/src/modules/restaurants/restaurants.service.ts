@@ -11,6 +11,7 @@ import {
   RestaurantStatus,
   TenantRole,
 } from '../../generated/prisma/client.js';
+import type { AuthenticatedUser } from '../../common/security/auth-types.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import { slugifyRestaurantName } from '../auth/auth.utils.js';
@@ -61,7 +62,28 @@ export class RestaurantsService {
     private readonly auditService: AuditService,
   ) {}
 
-  async listUserRestaurants(userId: string) {
+  async listUserRestaurants(
+    userOrId: string | Pick<AuthenticatedUser, 'id' | 'isPlatformAdmin'>,
+  ) {
+    const isPlatformAdmin =
+      typeof userOrId === 'object' && Boolean(userOrId.isPlatformAdmin);
+
+    if (isPlatformAdmin) {
+      const restaurants = await this.prisma.restaurant.findMany({
+        orderBy: { createdAt: 'asc' },
+        select: RESTAURANT_DETAIL_SELECT,
+      });
+
+      return restaurants.map((restaurant) => ({
+        membershipId: 'PLATFORM_ADMIN',
+        tenantRole: 'PLATFORM_ADMIN',
+        joinedAt: restaurant.createdAt,
+        branchMemberships: [],
+        restaurant,
+      }));
+    }
+
+    const userId = typeof userOrId === 'string' ? userOrId : userOrId.id;
     const memberships = await this.prisma.membership.findMany({
       where: {
         userId,

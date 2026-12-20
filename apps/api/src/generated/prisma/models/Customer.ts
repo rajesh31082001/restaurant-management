@@ -203,6 +203,7 @@ export type CustomerWhereInput = {
   orders?: Prisma.OrderListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   notificationLogs?: Prisma.NotificationLogListRelationFilter
+  feedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -218,6 +219,7 @@ export type CustomerOrderByWithRelationInput = {
   orders?: Prisma.OrderOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   notificationLogs?: Prisma.NotificationLogOrderByRelationAggregateInput
+  feedbacks?: Prisma.CustomerFeedbackOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -238,6 +240,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   orders?: Prisma.OrderListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   notificationLogs?: Prisma.NotificationLogListRelationFilter
+  feedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }, "id" | "restaurantId_phone" | "id_restaurantId">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -278,6 +281,7 @@ export type CustomerCreateInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -292,6 +296,7 @@ export type CustomerUncheckedCreateInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -306,6 +311,7 @@ export type CustomerUpdateInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -320,6 +326,7 @@ export type CustomerUncheckedUpdateInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -515,6 +522,22 @@ export type CustomerUpdateOneWithoutNotificationLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutNotificationLogsInput, Prisma.CustomerUpdateWithoutNotificationLogsInput>, Prisma.CustomerUncheckedUpdateWithoutNotificationLogsInput>
 }
 
+export type CustomerCreateNestedOneWithoutFeedbacksInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutFeedbacksInput, Prisma.CustomerUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutFeedbacksInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutFeedbacksNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutFeedbacksInput, Prisma.CustomerUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutFeedbacksInput
+  upsert?: Prisma.CustomerUpsertWithoutFeedbacksInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.CustomerUpdateWithoutFeedbacksInput>, Prisma.CustomerUncheckedUpdateWithoutFeedbacksInput>
+}
+
 export type CustomerCreateWithoutRestaurantInput = {
   id?: string
   name?: string | null
@@ -526,6 +549,7 @@ export type CustomerCreateWithoutRestaurantInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutRestaurantInput = {
@@ -539,6 +563,7 @@ export type CustomerUncheckedCreateWithoutRestaurantInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutRestaurantInput = {
@@ -591,6 +616,7 @@ export type CustomerCreateWithoutConsentsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutConsentsInput = {
@@ -604,6 +630,7 @@ export type CustomerUncheckedCreateWithoutConsentsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutConsentsInput = {
@@ -633,6 +660,7 @@ export type CustomerUpdateWithoutConsentsInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutConsentsInput = {
@@ -646,6 +674,7 @@ export type CustomerUncheckedUpdateWithoutConsentsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutOrdersInput = {
@@ -659,6 +688,7 @@ export type CustomerCreateWithoutOrdersInput = {
   consents?: Prisma.CustomerConsentCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutOrdersInput = {
@@ -672,6 +702,7 @@ export type CustomerUncheckedCreateWithoutOrdersInput = {
   consents?: Prisma.CustomerConsentUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutOrdersInput = {
@@ -701,6 +732,7 @@ export type CustomerUpdateWithoutOrdersInput = {
   consents?: Prisma.CustomerConsentUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutOrdersInput = {
@@ -714,6 +746,7 @@ export type CustomerUncheckedUpdateWithoutOrdersInput = {
   consents?: Prisma.CustomerConsentUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutInvoicesInput = {
@@ -727,6 +760,7 @@ export type CustomerCreateWithoutInvoicesInput = {
   consents?: Prisma.CustomerConsentCreateNestedManyWithoutCustomerInput
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutInvoicesInput = {
@@ -740,6 +774,7 @@ export type CustomerUncheckedCreateWithoutInvoicesInput = {
   consents?: Prisma.CustomerConsentUncheckedCreateNestedManyWithoutCustomerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutInvoicesInput = {
@@ -769,6 +804,7 @@ export type CustomerUpdateWithoutInvoicesInput = {
   consents?: Prisma.CustomerConsentUpdateManyWithoutCustomerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutInvoicesInput = {
@@ -782,6 +818,7 @@ export type CustomerUncheckedUpdateWithoutInvoicesInput = {
   consents?: Prisma.CustomerConsentUncheckedUpdateManyWithoutCustomerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutNotificationLogsInput = {
@@ -795,6 +832,7 @@ export type CustomerCreateWithoutNotificationLogsInput = {
   consents?: Prisma.CustomerConsentCreateNestedManyWithoutCustomerInput
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutNotificationLogsInput = {
@@ -808,6 +846,7 @@ export type CustomerUncheckedCreateWithoutNotificationLogsInput = {
   consents?: Prisma.CustomerConsentUncheckedCreateNestedManyWithoutCustomerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutNotificationLogsInput = {
@@ -837,6 +876,7 @@ export type CustomerUpdateWithoutNotificationLogsInput = {
   consents?: Prisma.CustomerConsentUpdateManyWithoutCustomerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutNotificationLogsInput = {
@@ -850,6 +890,79 @@ export type CustomerUncheckedUpdateWithoutNotificationLogsInput = {
   consents?: Prisma.CustomerConsentUncheckedUpdateManyWithoutCustomerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutFeedbacksInput = {
+  id?: string
+  name?: string | null
+  phone: string
+  whatsappNumber?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  restaurant: Prisma.RestaurantCreateNestedOneWithoutCustomersInput
+  consents?: Prisma.CustomerConsentCreateNestedManyWithoutCustomerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutFeedbacksInput = {
+  id?: string
+  restaurantId: string
+  name?: string | null
+  phone: string
+  whatsappNumber?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consents?: Prisma.CustomerConsentUncheckedCreateNestedManyWithoutCustomerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutFeedbacksInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutFeedbacksInput, Prisma.CustomerUncheckedCreateWithoutFeedbacksInput>
+}
+
+export type CustomerUpsertWithoutFeedbacksInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutFeedbacksInput, Prisma.CustomerUncheckedUpdateWithoutFeedbacksInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutFeedbacksInput, Prisma.CustomerUncheckedCreateWithoutFeedbacksInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutFeedbacksInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutFeedbacksInput, Prisma.CustomerUncheckedUpdateWithoutFeedbacksInput>
+}
+
+export type CustomerUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutCustomersNestedInput
+  consents?: Prisma.CustomerConsentUpdateManyWithoutCustomerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consents?: Prisma.CustomerConsentUncheckedUpdateManyWithoutCustomerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyRestaurantInput = {
@@ -872,6 +985,7 @@ export type CustomerUpdateWithoutRestaurantInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutRestaurantInput = {
@@ -885,6 +999,7 @@ export type CustomerUncheckedUpdateWithoutRestaurantInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutCustomerNestedInput
+  feedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutRestaurantInput = {
@@ -906,6 +1021,7 @@ export type CustomerCountOutputType = {
   orders: number
   invoices: number
   notificationLogs: number
+  feedbacks: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -913,6 +1029,7 @@ export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   orders?: boolean | CustomerCountOutputTypeCountOrdersArgs
   invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
   notificationLogs?: boolean | CustomerCountOutputTypeCountNotificationLogsArgs
+  feedbacks?: boolean | CustomerCountOutputTypeCountFeedbacksArgs
 }
 
 /**
@@ -953,6 +1070,13 @@ export type CustomerCountOutputTypeCountNotificationLogsArgs<ExtArgs extends run
   where?: Prisma.NotificationLogWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerFeedbackWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -967,6 +1091,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   orders?: boolean | Prisma.Customer$ordersArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   notificationLogs?: boolean | Prisma.Customer$notificationLogsArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.Customer$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1009,6 +1134,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   orders?: boolean | Prisma.Customer$ordersArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   notificationLogs?: boolean | Prisma.Customer$notificationLogsArgs<ExtArgs>
+  feedbacks?: boolean | Prisma.Customer$feedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1026,6 +1152,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     orders: Prisma.$OrderPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     notificationLogs: Prisma.$NotificationLogPayload<ExtArgs>[]
+    feedbacks: Prisma.$CustomerFeedbackPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1434,6 +1561,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   orders<T extends Prisma.Customer$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Customer$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationLogs<T extends Prisma.Customer$notificationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$notificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  feedbacks<T extends Prisma.Customer$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1964,6 +2092,30 @@ export type Customer$notificationLogsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.NotificationLogScalarFieldEnum | Prisma.NotificationLogScalarFieldEnum[]
+}
+
+/**
+ * Customer.feedbacks
+ */
+export type Customer$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerFeedback
+   */
+  select?: Prisma.CustomerFeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerFeedback
+   */
+  omit?: Prisma.CustomerFeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerFeedbackInclude<ExtArgs> | null
+  where?: Prisma.CustomerFeedbackWhereInput
+  orderBy?: Prisma.CustomerFeedbackOrderByWithRelationInput | Prisma.CustomerFeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerFeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerFeedbackScalarFieldEnum | Prisma.CustomerFeedbackScalarFieldEnum[]
 }
 
 /**

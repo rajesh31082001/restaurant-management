@@ -9,6 +9,7 @@ import { PasswordHasher } from '../src/common/security/password-hasher.service.j
 import { PrismaService } from '../src/database/prisma.service.js';
 import {
   OrderStatus,
+  OrderType,
   TableSessionStatus,
   WaiterCallStatus,
 } from '../src/generated/prisma/enums.js';
@@ -322,5 +323,92 @@ describe('Phase 6 Customer QR Ordering (e2e)', () => {
       .expect(200);
 
     expect(billRes.body.status).toBe(TableSessionStatus.BILL_REQUESTED);
+  });
+
+  it('enforces dine-in geofence and delivery range when branch location is configured', async () => {
+    // Configure branch geofence around Kolkata Park Street
+    await request(app.getHttpServer())
+      .patch(`/api/v1/branches/${branchAId}`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        latitude: 22.5535,
+        longitude: 88.3521,
+        dineInMaxDistanceMeters: 150,
+        deliveryMaxDistanceKm: 4.0,
+        allowDeliveryOrders: true,
+      })
+      .expect(200);
+
+    const resolved = await request(app.getHttpServer())
+      .get(`/api/v1/qr/resolve/${qrTokenA}`)
+      .expect(200);
+    expect(resolved.body.branch.latitude).toBeCloseTo(22.5535, 4);
+    expect(resolved.body.branch.dineInMaxDistanceMeters).toBe(150);
+    expect(resolved.body.branch.deliveryMaxDistanceKm).toBe(4);
+    expect(resolved.body.branch.allowDeliveryOrders).toBe(true);
+
+    // 1. Missing customer location fails when branch coordinates are configured
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-noloc-${runId}`,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        orderType: OrderType.DINE_IN,
+        items: [{ menuItemId: itemId, variantId, quantity: 1 }],
+      })
+      .expect(400);
+
+    // 2. Outside dine-in fence (~1.1 km north) rejects DINE_IN
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-outsidedine-${runId}`,
+        whatsappNumber: '+919876543210',
+        whatsappOrderUpdatesConsent: true,
+        orderType: OrderType.DINE_IN,
+        customerLatitude: 22.5635,
+        customerLongitude: 88.3521,
+        items: [{ menuItemId: itemId, variantId, quantity: 1 }],
+      })
+      .expect(400);
+
+    // 3. Same outside-dine-in customer CAN place a DELIVERY order with address
+    const deliveryOrder = await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-delivery-${runId}`,
+        customerName: 'Priya',
+        whatsappNumber: '+919876543211',
+        whatsappOrderUpdatesConsent: true,
+        orderType: OrderType.DELIVERY,
+        deliveryAddress: '18 Camac Street, Flat 3A, Kolkata 700017',
+        customerLatitude: 22.5635,
+        customerLongitude: 88.3521,
+        items: [{ menuItemId: itemId, variantId, quantity: 1 }],
+      })
+      .expect(201);
+
+    expect(deliveryOrder.body.order.orderType).toBe(OrderType.DELIVERY);
+    expect(deliveryOrder.body.order.deliveryAddress).toBe(
+      '18 Camac Street, Flat 3A, Kolkata 700017',
+    );
+    expect(deliveryOrder.body.order.distanceMeters).toBeGreaterThan(900);
+    expect(deliveryOrder.body.order.distanceMeters).toBeLessThan(1300);
+
+    // 4. Beyond 4.0 km (~11 km away) rejects DELIVERY as well
+    await request(app.getHttpServer())
+      .post(`/api/v1/qr/resolve/${qrTokenA}/orders`)
+      .send({
+        idempotencyKey: `idem-toofar-${runId}`,
+        whatsappNumber: '+919876543211',
+        whatsappOrderUpdatesConsent: true,
+        orderType: OrderType.DELIVERY,
+        deliveryAddress: 'Salt Lake Sector V, Kolkata',
+        customerLatitude: 22.5726,
+        customerLongitude: 88.4339,
+        items: [{ menuItemId: itemId, variantId, quantity: 1 }],
+      })
+      .expect(400);
   });
 });

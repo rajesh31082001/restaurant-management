@@ -10,11 +10,13 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { RawBodyRequest } from '@nestjs/common';
 import type { Request } from 'express';
+import { SkipThrottle } from '@nestjs/throttler';
 import { Public } from '../../common/security/decorators.js';
 import { PaymentsService } from './payments.service.js';
 
 @ApiTags('Payment Webhooks')
 @Public()
+@SkipThrottle()
 @Controller('webhooks/payments')
 export class PaymentWebhooksController {
   constructor(private readonly paymentsService: PaymentsService) {}

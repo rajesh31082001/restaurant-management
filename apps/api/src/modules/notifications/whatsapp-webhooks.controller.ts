@@ -12,11 +12,13 @@ import {
 import type { RawBodyRequest } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
+import { SkipThrottle } from '@nestjs/throttler';
 import { Public } from '../../common/security/decorators.js';
 import { NotificationsService } from './notifications.service.js';
 
 @ApiTags('WhatsApp Webhooks')
 @Public()
+@SkipThrottle()
 @Controller('webhooks/whatsapp')
 export class WhatsAppWebhooksController {
   constructor(private readonly notificationsService: NotificationsService) {}

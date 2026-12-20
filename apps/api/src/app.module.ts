@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -13,6 +15,7 @@ import { AuditModule } from './modules/audit/audit.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { BranchesModule } from './modules/branches/branches.module.js';
 import { BillingModule } from './modules/billing/billing.module.js';
+import { FeedbackModule } from './modules/feedback/feedback.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { InventoryModule } from './modules/inventory/inventory.module.js';
 import { KitchenModule } from './modules/kitchen/kitchen.module.js';
@@ -76,6 +79,16 @@ import { UsersModule } from './modules/users/users.module.js';
       },
     }),
 
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => [
+        {
+          ttl: config.get<number>('THROTTLE_TTL_MS') ?? 60_000,
+          limit: config.get<number>('THROTTLE_LIMIT') ?? 300,
+        },
+      ],
+    }),
+
     PrismaModule,
     RedisModule,
     SecurityModule,
@@ -96,9 +109,13 @@ import { UsersModule } from './modules/users/users.module.js';
     NotificationsModule,
     InventoryModule,
     ReportsModule,
+    FeedbackModule,
     PlatformModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule {}

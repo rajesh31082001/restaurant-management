@@ -1225,6 +1225,48 @@ export class NotificationsService implements OnModuleInit {
     }
   }
 
+  async triggerAutoServiceRecoveryAlert(params: {
+    restaurantId: string;
+    branchId: string;
+    branchName: string;
+    feedbackId: string;
+    tableNumber: string;
+    rating: number;
+    comment: string;
+  }): Promise<boolean> {
+    try {
+      const prefs = await this.getPreferencesSafe(
+        params.restaurantId,
+        params.branchId,
+      );
+      if (!prefs.whatsappEnabled || !prefs.notifyServiceRecovery) return false;
+      const targetPhone =
+        prefs.ownerAlertWhatsappNumber ?? prefs.staffAlertWhatsappNumber;
+      if (!targetPhone) return false;
+
+      await this.enqueueNotification({
+        restaurantId: params.restaurantId,
+        branchId: params.branchId,
+        recipientPhone: targetPhone,
+        eventType: NotificationEventType.SERVICE_RECOVERY_ALERT,
+        category: NotificationCategory.SERVICE_RECOVERY,
+        idempotencyKey: `feedback_recovery:${params.feedbackId}`,
+        variables: {
+          table: params.tableNumber,
+          branch_name: params.branchName,
+          rating: String(params.rating),
+          comment: params.comment,
+        },
+      });
+      return true;
+    } catch (err) {
+      this.logger.warn(
+        `Non-blocking auto service recovery alert skipped for feedback ${params.feedbackId}: ${String(err)}`,
+      );
+      return false;
+    }
+  }
+
   async triggerBillReady(params: {
     restaurantId: string;
     branchId: string;

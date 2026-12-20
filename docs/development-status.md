@@ -1,6 +1,6 @@
 # Development Status
 
-- **Current Phase**: Phase 12 – Owner Dashboard and Reporting (Complete)
+- **Current Phase**: Phase 14 – Testing, Security and Production Launch (Complete)
 - **Completed Phases**:
   - Phase 1 – Project Foundation
   - Phase 2 – Authentication and Multi-Tenancy
@@ -13,13 +13,16 @@
   - Phase 9 – Billing, GST, and Payments
   - Phase 10 – WhatsApp Business Automation
   - Phase 11 – Inventory Management
-  - Phase 12 – Owner Dashboard and Reporting (with downloadable Excel `.xlsx` reports)
+  - Phase 12 – Owner Dashboard and Reporting (downloadable Excel `.xlsx` reports)
+  - Phase 13 – Customer Feedback and Google Reviews
+  - Phase 14 – Testing, Security and Production Launch
 - **Completed Features**:
-  - Backend API (`@restro/api`): Auth, Multi-tenancy/RBAC, Restaurants, Branches, Invitations, Menu, Tables/QR, Customer QR Ordering, KDS, Waiter Calls & Staff Orders, Safe Table Closing, CGST Rule 46 GST Invoices + `pdfkit` PDF, Free NPCI `upi://pay` QR + UTR verification, Razorpay/Cashfree/Dev-Sandbox payments + webhooks, WhatsApp Business Automation, Inventory & Recipe Management, and Owner Dashboard & Analytics (real PostgreSQL aggregations across today/daily/weekly/monthly sales, branch performance, payment & GST slabs, best-sellers, inventory & staff/customer stats, downloadable multi-sheet `.xlsx` workbooks via `exceljs`, and 11 PM branch-timezone daily summary cron + WhatsApp alert)
-  - Customer Web PWA (`@restro/customer-web`): Mobile-first QR ordering, menu browsing, cart, checkout, order tracking, waiter call, bill request, GST bill view, and free `upi://pay` QR display
-  - Staff & Admin Console (`@restro/admin-web`): Role-based console with Floor & Tables, Waiter Calls, Orders, KDS, Cashier Desk, Inventory & Recipe Console, WhatsApp Automation, Owner Analytics & Excel Download (`ReportsPage`), and Branch/Staff/Tax views
+  - **Backend API (`@restro/api`)**: Multi-tenant RBAC + Top Admin (`isPlatformAdmin`) cross-tenant support, direct staff provisioning (`POST /restaurants/:id/staff`), Auth/Sessions, Restaurants & Branches, Menu CRUD + delete + multi-cuisine template, Tables & QR generation/download, Customer QR Ordering, KDS + Socket.IO real-time gateway, Staff/Waiter Table Operations, CGST Rule 46 GST Invoices + PDF, Free NPCI `upi://pay` QR + Razorpay/Cashfree/Dev Sandbox, WhatsApp Business Cloud API + BullMQ workers, Inventory & Recipe deductions, Owner Analytics + 6-sheet Excel `.xlsx` export + 11 PM summaries, Feedback & Google Reviews, and Phase 14 Rate Limiting (`@nestjs/throttler`) + Helmet/CORS/Env production hardening.
+  - **Customer Web PWA (`@restro/customer-web`)**: Mobile-first QR menu browsing, filters, variants/add-ons, cart, order placement & tracking, waiter call, bill request, GST invoice + `upi://pay` QR display, and post-meal feedback & Google Review invitation sheet.
+  - **Staff & Admin Console (`@restro/admin-web`)**: Role-based console with collapsible sidebar / mobile drawer, Overview, Waiter Desk (`/app/waiter`), Floor & Tables + QR Creator, Waiter Calls, Orders, KDS, Cashier Desk, Multi-Cuisine Menu Builder (`/app/menu`), Inventory & Recipes, WhatsApp Automation, Owner Reports & `.xlsx` Download, Feedback & Recovery Queue, and Restaurant/Branch Settings + UPI VPA + Staff Creation (`/app/management`).
+  - **DevOps, Backups & Browser E2E**: Multi-stage Dockerfiles (`infrastructure/docker/`), `docker-compose.prod.yml`, PostgreSQL backup & isolated restore verification scripts (`infrastructure/scripts/`), GitHub Actions CI pipeline (`.github/workflows/ci.yml`), and Playwright browser E2E suite (`tests/e2e-browser/`).
 - **Pending Features**:
-  - Phases 13–14: Customer Feedback & Google Reviews, Production Testing & Security Hardening
+  - Real-restaurant pilot onboarding & AWS staging provisioning (`infrastructure/aws/README.md`) when ready for cloud rollout.
 - **Database Migrations**:
   - `20261214170458_init_core_schema` (applied)
   - `20261214175059_add_phase2_auth_tokens_and_session_families` (applied)
@@ -32,5 +35,7 @@
   - `20261217183055_add_phase10_whatsapp_notifications` (applied)
   - `20261217190220_add_phase11_inventory_management` (applied)
   - `20261217191929_add_phase12_reporting_daily_summaries` (applied)
-- **Next Development Task**:
-  - Begin Phase 13 – Customer Feedback and Google Reviews (post-meal ratings & comments, equal Google Review invitation policy, and private owner service-recovery alerts).
+  - `20261218135552_add_phase13_customer_feedback` (applied)
+  - `20261220031345_add_branch_geofence_and_delivery_orders` (applied)
+- **Next Milestone**:
+  - Run a single-restaurant real pilot in staging, configure production AWS secrets/domains, and run `prisma migrate deploy`.

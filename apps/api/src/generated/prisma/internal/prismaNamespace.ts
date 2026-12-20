@@ -451,7 +451,8 @@ export const ModelName = {
   RecipeItem: 'RecipeItem',
   StockMovement: 'StockMovement',
   DailySalesSummary: 'DailySalesSummary',
-  ReportExportLog: 'ReportExportLog'
+  ReportExportLog: 'ReportExportLog',
+  CustomerFeedback: 'CustomerFeedback'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -467,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "restaurant" | "branch" | "user" | "membership" | "branchMembership" | "authSession" | "authToken" | "branchOperatingHour" | "staffInvitation" | "staffInvitationBranch" | "restaurantSettings" | "auditLog" | "menu" | "menuCategory" | "menuItem" | "menuItemVariant" | "menuItemAddon" | "menuItemImage" | "menuItemAllergen" | "menuItemBranchAvailability" | "restaurantTable" | "tableQrToken" | "tableSession" | "customer" | "customerConsent" | "order" | "orderItem" | "orderItemAddon" | "orderStatusHistory" | "waiterCall" | "orderCancellation" | "kitchenStation" | "kitchenTicket" | "kitchenTicketItem" | "taxRate" | "invoice" | "invoiceItem" | "payment" | "paymentTransaction" | "refund" | "paymentWebhookEvent" | "notificationTemplate" | "notificationPreference" | "notificationLog" | "inventoryCategory" | "inventoryItem" | "branchInventoryStock" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "recipe" | "recipeItem" | "stockMovement" | "dailySalesSummary" | "reportExportLog"
+    modelProps: "restaurant" | "branch" | "user" | "membership" | "branchMembership" | "authSession" | "authToken" | "branchOperatingHour" | "staffInvitation" | "staffInvitationBranch" | "restaurantSettings" | "auditLog" | "menu" | "menuCategory" | "menuItem" | "menuItemVariant" | "menuItemAddon" | "menuItemImage" | "menuItemAllergen" | "menuItemBranchAvailability" | "restaurantTable" | "tableQrToken" | "tableSession" | "customer" | "customerConsent" | "order" | "orderItem" | "orderItemAddon" | "orderStatusHistory" | "waiterCall" | "orderCancellation" | "kitchenStation" | "kitchenTicket" | "kitchenTicketItem" | "taxRate" | "invoice" | "invoiceItem" | "payment" | "paymentTransaction" | "refund" | "paymentWebhookEvent" | "notificationTemplate" | "notificationPreference" | "notificationLog" | "inventoryCategory" | "inventoryItem" | "branchInventoryStock" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "recipe" | "recipeItem" | "stockMovement" | "dailySalesSummary" | "reportExportLog" | "customerFeedback"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4541,6 +4542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CustomerFeedback: {
+      payload: Prisma.$CustomerFeedbackPayload<ExtArgs>
+      fields: Prisma.CustomerFeedbackFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerFeedbackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerFeedbackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerFeedbackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerFeedbackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerFeedbackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerFeedbackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerFeedbackCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerFeedbackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerFeedbackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        update: {
+          args: Prisma.CustomerFeedbackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerFeedbackDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerFeedbackUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerFeedbackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerFeedbackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerFeedbackPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerFeedbackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerFeedback>
+        }
+        groupBy: {
+          args: Prisma.CustomerFeedbackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerFeedbackGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerFeedbackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerFeedbackCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4614,6 +4689,12 @@ export const BranchScalarFieldEnum = {
   gstin: 'gstin',
   upiVpa: 'upiVpa',
   upiPayeeName: 'upiPayeeName',
+  googleReviewUrl: 'googleReviewUrl',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  dineInMaxDistanceMeters: 'dineInMaxDistanceMeters',
+  deliveryMaxDistanceKm: 'deliveryMaxDistanceKm',
+  allowDeliveryOrders: 'allowDeliveryOrders',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -4759,6 +4840,7 @@ export const RestaurantSettingsScalarFieldEnum = {
   stockShortagePolicy: 'stockShortagePolicy',
   cancelStockReversalPolicy: 'cancelStockReversalPolicy',
   autoMarkSoldOutOnLowStock: 'autoMarkSoldOutOnLowStock',
+  feedbackLowRatingThreshold: 'feedbackLowRatingThreshold',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -5002,7 +5084,12 @@ export const OrderScalarFieldEnum = {
   invoiceId: 'invoiceId',
   orderNumber: 'orderNumber',
   idempotencyKey: 'idempotencyKey',
+  orderType: 'orderType',
   status: 'status',
+  deliveryAddress: 'deliveryAddress',
+  customerLatitude: 'customerLatitude',
+  customerLongitude: 'customerLongitude',
+  distanceMeters: 'distanceMeters',
   subtotalAmount: 'subtotalAmount',
   discountAmount: 'discountAmount',
   taxAmount: 'taxAmount',
@@ -5591,6 +5678,36 @@ export const ReportExportLogScalarFieldEnum = {
 export type ReportExportLogScalarFieldEnum = (typeof ReportExportLogScalarFieldEnum)[keyof typeof ReportExportLogScalarFieldEnum]
 
 
+export const CustomerFeedbackScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableSessionId: 'tableSessionId',
+  customerId: 'customerId',
+  idempotencyKey: 'idempotencyKey',
+  rating: 'rating',
+  foodRating: 'foodRating',
+  serviceRating: 'serviceRating',
+  comment: 'comment',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  tableNumberSnapshot: 'tableNumberSnapshot',
+  googleReviewUrlShown: 'googleReviewUrlShown',
+  googleReviewInvitedAt: 'googleReviewInvitedAt',
+  googleReviewClickedAt: 'googleReviewClickedAt',
+  recoveryStatus: 'recoveryStatus',
+  ownerAlertTriggeredAt: 'ownerAlertTriggeredAt',
+  assignedToUserId: 'assignedToUserId',
+  recoveryNotes: 'recoveryNotes',
+  resolvedByUserId: 'resolvedByUserId',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerFeedbackScalarFieldEnum = (typeof CustomerFeedbackScalarFieldEnum)[keyof typeof CustomerFeedbackScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5688,6 +5805,41 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'BranchStatus'
  */
 export type EnumBranchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BranchStatus'>
@@ -5698,13 +5850,6 @@ export type EnumBranchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'BranchStatus[]'
  */
 export type ListEnumBranchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BranchStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -5779,20 +5924,6 @@ export type ListEnumAuthTokenTypeFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'InvitationStatus'
  */
 export type EnumInvitationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvitationStatus'>
@@ -5859,20 +5990,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -5971,6 +6088,20 @@ export type EnumConsentPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'ConsentPurpose[]'
  */
 export type ListEnumConsentPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentPurpose[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderType'
+ */
+export type EnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderType[]'
+ */
+export type ListEnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType[]'>
     
 
 
@@ -6213,6 +6344,20 @@ export type ListEnumStockMovementTypeFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'ServiceRecoveryStatus'
+ */
+export type EnumServiceRecoveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ServiceRecoveryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ServiceRecoveryStatus[]'
+ */
+export type ListEnumServiceRecoveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ServiceRecoveryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -6431,6 +6576,7 @@ export type GlobalOmitConfig = {
   stockMovement?: Prisma.StockMovementOmit
   dailySalesSummary?: Prisma.DailySalesSummaryOmit
   reportExportLog?: Prisma.ReportExportLogOmit
+  customerFeedback?: Prisma.CustomerFeedbackOmit
 }
 
 /* Types for Logging */

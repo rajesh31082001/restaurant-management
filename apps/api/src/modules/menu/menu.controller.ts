@@ -192,6 +192,27 @@ export class MenuController {
     );
   }
 
+  @ApiBearerAuth()
+  @Post('restaurants/:restaurantId/menu/templates/multi-cuisine')
+  @TenantScope({ restaurantParam: 'restaurantId' })
+  @RequirePermissions(Permission.MENU_MANAGE)
+  @ApiOperation({
+    summary:
+      'Populate a complete multi-cuisine starter menu (categories, dishes, variants, add-ons, allergens)',
+  })
+  @ApiCreatedResponse({ description: 'Multi-cuisine template menu applied' })
+  applyMultiCuisineTemplate(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Req() req: Request,
+  ) {
+    return this.menuService.applyMultiCuisineTemplate(
+      tenant.restaurantId,
+      actorUserId,
+      req.ip,
+    );
+  }
+
   // --------------------------------
   // CATEGORIES
   // --------------------------------
@@ -244,6 +265,27 @@ export class MenuController {
       categoryId,
       actorUserId,
       dto,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
+  @Delete('restaurants/:restaurantId/menu/categories/:categoryId')
+  @TenantScope({ restaurantParam: 'restaurantId' })
+  @RequirePermissions(Permission.MENU_MANAGE)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Delete an empty food category' })
+  @ApiNoContentResponse({ description: 'Menu category deleted' })
+  async deleteCategory(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('categoryId', ParseUUIDPipe) categoryId: string,
+    @Req() req: Request,
+  ): Promise<void> {
+    await this.menuService.deleteCategory(
+      tenant.restaurantId,
+      categoryId,
+      actorUserId,
       req.ip,
     );
   }
@@ -341,6 +383,27 @@ export class MenuController {
       itemId,
       actorUserId,
       dto.isPublished,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
+  @Delete('restaurants/:restaurantId/menu/items/:itemId')
+  @TenantScope({ restaurantParam: 'restaurantId' })
+  @RequirePermissions(Permission.MENU_MANAGE)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Remove a dish from the restaurant menu' })
+  @ApiNoContentResponse({ description: 'Menu item deleted' })
+  async deleteItem(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Req() req: Request,
+  ): Promise<void> {
+    await this.menuService.deleteItem(
+      tenant.restaurantId,
+      itemId,
+      actorUserId,
       req.ip,
     );
   }

@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  LocateFixed,
   MapPin,
   Search,
   ShoppingBag,
@@ -13,14 +14,17 @@ import { CartCheckoutSheet } from '@/features/cart/CartCheckoutSheet';
 import { ItemDetailModal } from '@/features/menu/ItemDetailModal';
 import { MenuItemCard } from '@/features/menu/MenuItemCard';
 import { CustomerBillSheet } from '@/features/orders/CustomerBillSheet';
+import { CustomerFeedbackSheet } from '@/features/orders/CustomerFeedbackSheet';
 import { OrderTrackingView } from '@/features/orders/OrderTrackingView';
 import { WaiterBillActions } from '@/features/orders/WaiterBillActions';
+import { useCustomerLocation } from '@/hooks/useCustomerLocation';
 import {
   useCustomerActions,
   usePublicMenu,
   useQrResolution,
   useSessionOrders,
 } from '@/hooks/useTableOrdering';
+import { evaluateCustomerLocationAccess } from '@/lib/geo';
 import { CustomerLayout } from '@/layouts/CustomerLayout';
 import {
   calculateCartTotals,
@@ -51,6 +55,7 @@ export function TableOrderingPage() {
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [billOpen, setBillOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
 
   const { items: cartItems, bindToken, addItem, clearCart } = useCartStore();
@@ -64,6 +69,14 @@ export function TableOrderingPage() {
 
   const qrQuery = useQrResolution(token);
   const resolved = qrQuery.data;
+
+  const hasBranchCoords =
+    resolved?.branch.latitude !== null &&
+    resolved?.branch.latitude !== undefined &&
+    resolved?.branch.longitude !== null &&
+    resolved?.branch.longitude !== undefined;
+
+  const customerLocation = useCustomerLocation(Boolean(hasBranchCoords));
 
   const menuQuery = usePublicMenu(resolved?.branch.id, {
     categoryId: selectedCategoryId,
@@ -120,30 +133,37 @@ export function TableOrderingPage() {
   const orders = ordersQuery.data?.orders ?? [];
   const categories = menuQuery.data?.categories ?? [];
   const menuItems = menuQuery.data?.items ?? [];
+  const locationAccess = evaluateCustomerLocationAccess({
+    branch: resolved.branch,
+    coords: customerLocation.coords,
+    locationStatus: customerLocation.status,
+  });
 
   return (
     <CustomerLayout>
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 px-4 py-3 backdrop-blur-sm">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             {resolved.restaurant.logoUrl ? (
               <img
                 src={resolved.restaurant.logoUrl}
                 alt={resolved.restaurant.name}
-                className="h-10 w-10 rounded-xl object-cover"
+                className="h-10 w-10 shrink-0 rounded-xl object-cover"
               />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
                 <Utensils className="h-5 w-5" />
               </div>
             )}
-            <div>
-              <h1 className="text-base font-bold leading-tight text-stone-900">
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-bold leading-tight text-stone-900">
                 {resolved.restaurant.name}
               </h1>
-              <p className="flex items-center gap-1 text-xs text-stone-500">
-                <MapPin className="h-3 w-3" />
-                {resolved.branch.name} • Table {resolved.table.tableNumber}
+              <p className="flex items-center gap-1 truncate text-xs text-stone-500">
+                <MapPin className="h-3 w-3 shrink-0" />
+                <span className="truncate">
+                  {resolved.branch.name} • Table {resolved.table.tableNumber}
+                </span>
               </p>
             </div>
           </div>
@@ -188,19 +208,95 @@ export function TableOrderingPage() {
               setBillOpen(true);
             }}
           />
-          {orders.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-4">
+            {orders.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setBillOpen(true)}
+                className="text-xs font-semibold text-orange-600 hover:underline cursor-pointer"
+              >
+                View GST Bill & Pay via UPI QR →
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setBillOpen(true)}
-              className="mt-2 text-xs font-semibold text-orange-600 hover:underline cursor-pointer"
+              onClick={() => setFeedbackOpen(true)}
+              className="text-xs font-semibold text-stone-700 hover:text-orange-600 hover:underline cursor-pointer"
             >
-              View GST Bill & Pay via UPI QR →
+              Rate Meal &amp; Feedback →
             </button>
-          )}
+          </div>
         </div>
       </header>
 
       <main className="px-4 pt-4">
+        {locationAccess.geofenceEnabled && (
+          <div
+            className={`mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs ${
+              locationAccess.zone === 'DINE_IN'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                : locationAccess.zone === 'DELIVERY_ONLY'
+                  ? 'border-sky-200 bg-sky-50 text-sky-900'
+                  : locationAccess.zone === 'OUT_OF_RANGE' ||
+                      locationAccess.zone === 'LOCATION_REQUIRED'
+                    ? 'border-amber-200 bg-amber-50 text-amber-900'
+                    : 'border-stone-200 bg-white text-stone-700'
+            }`}
+          >
+            <div className="flex items-start gap-2">
+              <LocateFixed className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                {locationAccess.zone === 'CHECKING' && (
+                  <p className="font-medium">
+                    Checking your location to verify dine-in or delivery range...
+                  </p>
+                )}
+                {locationAccess.zone === 'LOCATION_REQUIRED' && (
+                  <p className="font-medium">
+                    Allow location access to place an order (you can still
+                    browse the menu). {customerLocation.errorMessage ?? ''}
+                  </p>
+                )}
+                {locationAccess.zone === 'DINE_IN' && (
+                  <p className="font-medium">
+                    Verified at restaurant ({locationAccess.distanceMeters}m away)
+                    — Dine-In &amp; Delivery ordering enabled.
+                  </p>
+                )}
+                {locationAccess.zone === 'DELIVERY_ONLY' && (
+                  <p className="font-medium">
+                    You are{' '}
+                    {((locationAccess.distanceMeters ?? 0) / 1000).toFixed(1)} km
+                    away (outside the {locationAccess.dineInLimitMeters}m dine-in
+                    range). Dine-in is disabled; you can order for{' '}
+                    <strong>Delivery</strong> within{' '}
+                    {locationAccess.deliveryLimitKm} km!
+                  </p>
+                )}
+                {locationAccess.zone === 'OUT_OF_RANGE' && (
+                  <p className="font-medium">
+                    You are{' '}
+                    {((locationAccess.distanceMeters ?? 0) / 1000).toFixed(1)} km
+                    away — outside this branch&apos;s{' '}
+                    {locationAccess.deliveryLimitKm} km delivery radius. Menu is
+                    view-only.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {locationAccess.zone !== 'CHECKING' && (
+              <button
+                type="button"
+                onClick={customerLocation.retry}
+                className="shrink-0 rounded-lg border border-current/25 bg-white/70 px-2.5 py-1 font-semibold hover:bg-white cursor-pointer"
+              >
+                Refresh GPS
+              </button>
+            )}
+          </div>
+        )}
+
         {activeTab === 'menu' ? (
           <div className="space-y-4">
             <div className="relative">
@@ -323,6 +419,9 @@ export function TableOrderingPage() {
         currency={currency}
         isSubmitting={placeOrderMutation.isPending}
         errorMessage={orderError}
+        locationAccess={locationAccess}
+        customerCoords={customerLocation.coords}
+        onRetryLocation={customerLocation.retry}
         onSubmitOrder={handlePlaceOrder}
       />
 
@@ -330,6 +429,13 @@ export function TableOrderingPage() {
         open={billOpen}
         onClose={() => setBillOpen(false)}
         token={token}
+      />
+
+      <CustomerFeedbackSheet
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        token={token}
+        restaurantName={resolved.restaurant.name}
       />
     </CustomerLayout>
   );

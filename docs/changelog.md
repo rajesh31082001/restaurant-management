@@ -1,5 +1,30 @@
 # Changelog
 
+## Post-Phase 14 Enhancements – Staff Removal & Location Geofencing
+
+- Added `DELETE /api/v1/restaurants/:restaurantId/memberships/:membershipId` (`MembershipsService.removeMember`) to remove restaurant staff members (`MembershipStatus.REMOVED`, deactivate all `branchMemberships`, audit `MEMBERSHIP_REMOVED`) while preventing self-removal and last-active-OWNER removal; filtered removed members out of active directory listings.
+- Added **Remove Staff** and **Remove from Branch** actions with confirmation in `apps/admin-web` (`ManagementPage.tsx`).
+- Added Prisma migration `20261220031345_add_branch_geofence_and_delivery_orders` introducing `OrderType` (`DINE_IN` / `DELIVERY`), `Branch` coordinates & geofence settings (`latitude`, `longitude`, `dineInMaxDistanceMeters`, `deliveryMaxDistanceKm`, `allowDeliveryOrders`), and `Order` delivery/geofence tracking (`orderType`, `deliveryAddress`, `customerLatitude`, `customerLongitude`, `distanceMeters`).
+- Added interactive Leaflet/OpenStreetMap `BranchLocationMap` picker with clickable pin, GPS button, dine-in fence circle, and delivery radius circle in `ManagementPage.tsx`, plus `DELIVERY` badges and delivery address display in `OrdersPage.tsx` and `KitchenDisplayPage.tsx`.
+- Added customer geolocation verification (`useCustomerLocation.ts`, `lib/geo.ts`, backend `haversineDistanceMeters` enforcement in `OrdersService.placeCustomerOrder`) so out-of-restaurant customers cannot place fake `DINE_IN` orders and are automatically routed to `DELIVERY` within the branch's delivery radius (or menu view-only when out of range).
+
+## Phase 14 – Testing, Security and Production Launch
+
+- Added `@nestjs/throttler` (`6.8.0`) global API rate limiting (`THROTTLE_TTL_MS`, `THROTTLE_LIMIT`) behind `trust proxy = 1`, tighter throttling on public auth/QR ordering/feedback submission endpoints, and `@SkipThrottle()` exemptions for `/health` probes and HMAC-verified payment/WhatsApp webhook endpoints.
+- Hardened `env.validation.ts`, `configure-app.ts`, and `main.ts`: disabled `X-Powered-By`, strengthened Helmet headers (`X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`), disabled Swagger `/api/docs` automatically in `NODE_ENV=production` unless `ENABLE_SWAGGER=true`, and rejected placeholder/duplicate JWT secrets in production.
+- Added `apps/api/test/security-hardening.e2e-spec.ts` and expanded `env.validation.spec.ts` verifying `429 Too Many Requests`, health probe exemptions, and production secret checks.
+- Added production container infrastructure (`infrastructure/docker/api.Dockerfile`, `web.Dockerfile`, `nginx.spa.conf`, `docker-compose.prod.yml`), AWS checklist (`infrastructure/aws/README.md`), and `.github/workflows/ci.yml`.
+- Added PostgreSQL backup & isolated temporary restore verification scripts (`infrastructure/scripts/backup-postgres.ps1`, `verify-backup-restore.ps1`, `backup-postgres.sh`).
+- Added Playwright browser end-to-end tests (`playwright.config.ts`, `tests/e2e-browser/restaurant-journey.spec.ts`, `npm run test:browser`) verifying customer mobile QR ordering and admin desktop/mobile journeys.
+
+## Phase 13 – Customer Feedback and Google Reviews
+
+- Added `20261218135552_add_phase13_customer_feedback` migration (`customer_feedback`, `ServiceRecoveryStatus`, `Branch.googleReviewUrl`, `RestaurantSettings.feedbackLowRatingThreshold`).
+- Implemented `FeedbackModule` (`feedback-policy.ts`, `FeedbackService`, `FeedbackController`, `feedback.dto.ts`) enforcing an equal Google Review invitation policy across all ratings (`1..5` without selective review gating), URL protocol sanitization (`http`/`https`), private owner WhatsApp alerts (`triggerAutoServiceRecoveryAlert`), Google Review click-through engagement tracking, and `PENDING -> IN_PROGRESS -> RESOLVED` service recovery tracking.
+- Added `CustomerFeedbackSheet.tsx` to `apps/customer-web` allowing QR guests to rate their meal (`1..5` + optional comment) and receive equal-access Google Review invitations with engagement tracking.
+- Added `/app/feedback` (`FeedbackPage.tsx`) to `apps/admin-web` for managing branch Google Review URLs, rating & CTR summaries, and resolving service recovery alerts.
+- Added unit tests (`feedback-policy.spec.ts`) and e2e tests (`feedback.e2e-spec.ts`).
+
 ## Phase 12 – Owner Dashboard and Reporting
 
 - Added `20261217191929_add_phase12_reporting_daily_summaries` migration (`daily_sales_summaries`, `report_export_logs`, and `DAILY_SALES_REPORT` notification event).

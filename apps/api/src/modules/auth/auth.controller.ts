@@ -19,6 +19,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import type { Request } from 'express';
+import { Throttle } from '@nestjs/throttler';
 import { CurrentUser, Public } from '../../common/security/decorators.js';
 import type { AuthenticatedUser } from '../../common/security/auth-types.js';
 import { UsersService } from '../users/users.service.js';
@@ -42,6 +43,7 @@ export class AuthController {
   ) {}
 
   @Public()
+  @Throttle({ default: { limit: 25, ttl: 60_000 } })
   @Post('register')
   @ApiOperation({ summary: 'Register a new user account' })
   @ApiCreatedResponse({ description: 'User registered and session created' })
@@ -50,6 +52,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 25, ttl: 60_000 } })
   @Post('register-restaurant')
   @ApiOperation({
     summary: 'Register a new restaurant owner, restaurant, and initial branch',
@@ -62,6 +65,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 25, ttl: 60_000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Authenticate with email and password' })
@@ -133,6 +137,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 25, ttl: 60_000 } })
   @Post('forgot-password')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Request a password reset token' })
@@ -144,6 +149,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 25, ttl: 60_000 } })
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({

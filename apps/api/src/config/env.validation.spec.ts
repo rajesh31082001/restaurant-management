@@ -46,4 +46,22 @@ describe('validateEnv', () => {
       }),
     ).toThrow(/PORT/);
   });
+
+  it('rejects identical or placeholder JWT secrets in production', () => {
+    expect(() =>
+      validateEnv({
+        ...VALID_BASE_ENV,
+        NODE_ENV: 'production',
+        JWT_REFRESH_SECRET: VALID_BASE_ENV.JWT_ACCESS_SECRET,
+      }),
+    ).toThrow(/must differ in production/);
+
+    expect(() =>
+      validateEnv({
+        ...VALID_BASE_ENV,
+        NODE_ENV: 'production',
+        JWT_ACCESS_SECRET: 'replace_with_a_long_random_secret_123456',
+      }),
+    ).toThrow(/placeholder credentials/);
+  });
 });

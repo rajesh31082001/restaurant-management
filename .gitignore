@@ -7,3 +7,8 @@ coverage/
 *.log
 .DS_Store
 .vscode/
+infrastructure/backups/
+*.dump
+*.dump.sha256
+playwright-report/
+test-results/

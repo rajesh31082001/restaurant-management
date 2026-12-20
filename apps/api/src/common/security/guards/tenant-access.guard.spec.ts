@@ -48,6 +48,7 @@ describe('TenantAccessGuard', () => {
   let prisma: {
     branch: { findUnique: ReturnType<typeof vi.fn> };
     membership: { findUnique: ReturnType<typeof vi.fn> };
+    restaurant: { findUnique: ReturnType<typeof vi.fn> };
   };
   let guard: TenantAccessGuard;
 
@@ -73,6 +74,7 @@ describe('TenantAccessGuard', () => {
     prisma = {
       branch: { findUnique: vi.fn() },
       membership: { findUnique: vi.fn() },
+      restaurant: { findUnique: vi.fn() },
     };
     guard = new TenantAccessGuard(
       reflector as unknown as Reflector,
@@ -220,6 +222,30 @@ describe('TenantAccessGuard', () => {
       restaurantId: RESTAURANT_A,
       allowedBranchIds: [BRANCH_A],
       membershipId: 'mem-2',
+    });
+  });
+
+  it('allows platform admins across any restaurant branch without a local membership', async () => {
+    mockMetadata({
+      permissions: [Permission.BRANCH_CREATE],
+      scope: { restaurantParam: 'restaurantId', branchParam: 'branchId' },
+    });
+    prisma.branch.findUnique.mockResolvedValueOnce({
+      id: BRANCH_A,
+      restaurantId: RESTAURANT_B,
+    });
+    prisma.restaurant.findUnique.mockResolvedValueOnce({ id: RESTAURANT_B });
+
+    const { context, request } = createContext(
+      { restaurantId: RESTAURANT_B, branchId: BRANCH_A },
+      { id: USER_ID, isPlatformAdmin: true },
+    );
+    await expect(guard.canActivate(context)).resolves.toBe(true);
+    expect(request.tenantContext).toMatchObject({
+      restaurantId: RESTAURANT_B,
+      branchId: BRANCH_A,
+      membershipId: 'PLATFORM_ADMIN',
+      tenantRole: TenantRole.OWNER,
     });
   });
 });

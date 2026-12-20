@@ -1,0 +1,87 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: restro_user
+          POSTGRES_PASSWORD: ci_postgres_password
+          POSTGRES_DB: restro_management
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U restro_user -d restro_management"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client & apply migrations
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgresql://restro_user:ci_postgres_password@127.0.0.1:5433/restro_management?schema=public
+        run: |
+          npx prisma generate
+          npx prisma migrate deploy
+
+      - name: Lint API & Frontend Workspaces
+        run: |
+          npm run lint:api
+          npm run lint:customer
+          npm run lint:admin
+
+      - name: Build All Workspaces
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgresql://restro_user:ci_postgres_password@127.0.0.1:5433/restro_management?schema=public
+        run: |
+          cd ../..
+          npm run build:api
+          npm run build:customer
+          npm run build:admin
+
+      - name: Unit Tests
+        run: |
+          npm run test:api
+          npm run test:customer
+          npm run test:admin
+
+      - name: API E2E & Security Hardening Tests
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://restro_user:ci_postgres_password@127.0.0.1:5433/restro_management?schema=public
+          REDIS_URL: redis://127.0.0.1:6379
+          JWT_ACCESS_SECRET: ci_test_access_secret_at_least_32_characters_long
+          JWT_REFRESH_SECRET: ci_test_refresh_secret_at_least_32_characters_long
+          PAYMENT_WEBHOOK_SECRET: ci_test_webhook_secret_min_16
+        run: npm run test:e2e:api

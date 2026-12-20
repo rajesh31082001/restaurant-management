@@ -160,6 +160,14 @@ export const ConsentPurpose = {
 export type ConsentPurpose = (typeof ConsentPurpose)[keyof typeof ConsentPurpose]
 
 
+export const OrderType = {
+  DINE_IN: 'DINE_IN',
+  DELIVERY: 'DELIVERY'
+} as const
+
+export type OrderType = (typeof OrderType)[keyof typeof OrderType]
+
+
 export const OrderStatus = {
   PLACED: 'PLACED',
   ACCEPTED: 'ACCEPTED',
@@ -358,6 +366,16 @@ export const StockReversalPolicy = {
 } as const
 
 export type StockReversalPolicy = (typeof StockReversalPolicy)[keyof typeof StockReversalPolicy]
+
+
+export const ServiceRecoveryStatus = {
+  NONE: 'NONE',
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type ServiceRecoveryStatus = (typeof ServiceRecoveryStatus)[keyof typeof ServiceRecoveryStatus]
 
 
 export const NotificationTemplateStatus = {

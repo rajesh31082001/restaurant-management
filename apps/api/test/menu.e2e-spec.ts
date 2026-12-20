@@ -276,4 +276,57 @@ describe('Phase 4 Menu Management (e2e)', () => {
       .set('Authorization', `Bearer ${ownerBToken}`)
       .expect(404);
   });
+
+  it('populates multi-cuisine template idempotently and removes dishes & empty categories', async () => {
+    const templateRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/templates/multi-cuisine`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({})
+      .expect(201);
+
+    expect(templateRes.body.categoriesCreated).toBeGreaterThanOrEqual(5);
+    expect(templateRes.body.itemsCreated).toBeGreaterThanOrEqual(15);
+
+    // Re-applying is idempotent and does not duplicate dishes
+    const repeatRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/templates/multi-cuisine`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({})
+      .expect(201);
+    expect(repeatRes.body.itemsCreated).toBe(0);
+
+    // Remove draft dish and verify it disappears from restaurant items list
+    await request(app.getHttpServer())
+      .delete(
+        `/api/v1/restaurants/${restaurantAId}/menu/items/${draftItemId}`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(204);
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/restaurants/${restaurantAId}/menu/items/${draftItemId}`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(404);
+
+    // Create & delete an empty category; deleting non-empty category is rejected
+    await request(app.getHttpServer())
+      .delete(
+        `/api/v1/restaurants/${restaurantAId}/menu/categories/${categoryId}`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(400);
+
+    const emptyCat = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/menu/categories`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({ name: 'Temp Category' })
+      .expect(201);
+
+    await request(app.getHttpServer())
+      .delete(
+        `/api/v1/restaurants/${restaurantAId}/menu/categories/${emptyCat.body.id}`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(204);
+  });
 });

@@ -12,10 +12,12 @@ import {
   NotificationEventType,
   OrderItemStatus,
   OrderStatus,
+  OrderType,
   Prisma,
   TableSessionStatus,
   TableStatus,
 } from '../../generated/prisma/client.js';
+import { haversineDistanceMeters } from '../../common/geo/haversine.js';
 import type { TenantContext } from '../../common/security/auth-types.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { KitchenGateway } from '../../gateways/kitchen.gateway.js';
@@ -70,25 +72,73 @@ export class OrdersService {
     ipAddress?: string,
   ) {
     const normalizedWhatsapp = this.normalizePhone(dto.whatsappNumber);
+    const resolvedQr = await this.tablesService.resolveQrToken(qrToken);
 
-    const sessionCtx = await this.tablesService.startOrJoinQrSession(
-      qrToken,
-      {
-        customerPhone: normalizedWhatsapp,
-      },
-      ipAddress,
-    );
-
-    if (!sessionCtx.restaurant.allowOnlineOrders) {
+    if (!resolvedQr.restaurant.allowOnlineOrders) {
       throw new BadRequestException(
         'Online QR ordering is currently disabled for this restaurant',
       );
     }
 
-    const restaurantId = sessionCtx.restaurant.id;
-    const branchId = sessionCtx.branch.id;
-    const tableId = sessionCtx.table.id;
-    const tableSessionId = sessionCtx.session.id;
+    const orderType = dto.orderType ?? OrderType.DINE_IN;
+    const trimmedDeliveryAddress = dto.deliveryAddress?.trim() || null;
+
+    if (orderType === OrderType.DELIVERY) {
+      if (!resolvedQr.branch.allowDeliveryOrders) {
+        throw new BadRequestException(
+          'Delivery orders are currently disabled for this branch',
+        );
+      }
+      if (!trimmedDeliveryAddress) {
+        throw new BadRequestException(
+          'Delivery address is required for delivery orders',
+        );
+      }
+    }
+
+    let distanceMeters: number | null = null;
+    if (
+      resolvedQr.branch.latitude !== null &&
+      resolvedQr.branch.longitude !== null
+    ) {
+      if (
+        dto.customerLatitude === undefined ||
+        dto.customerLongitude === undefined
+      ) {
+        throw new BadRequestException(
+          'Location access is required to verify dine-in or delivery eligibility for this branch',
+        );
+      }
+
+      distanceMeters = Math.round(
+        haversineDistanceMeters(
+          resolvedQr.branch.latitude,
+          resolvedQr.branch.longitude,
+          dto.customerLatitude,
+          dto.customerLongitude,
+        ),
+      );
+
+      if (orderType === OrderType.DINE_IN) {
+        if (distanceMeters > resolvedQr.branch.dineInMaxDistanceMeters) {
+          throw new BadRequestException(
+            `You are ${distanceMeters}m away from ${resolvedQr.branch.name} (dine-in limit: ${resolvedQr.branch.dineInMaxDistanceMeters}m). Please place a Delivery order instead.`,
+          );
+        }
+      } else {
+        const maxDeliveryMeters = Math.round(
+          resolvedQr.branch.deliveryMaxDistanceKm * 1000,
+        );
+        if (distanceMeters > maxDeliveryMeters) {
+          throw new BadRequestException(
+            `Your location (${(distanceMeters / 1000).toFixed(1)} km away) is outside this branch's ${resolvedQr.branch.deliveryMaxDistanceKm} km delivery radius.`,
+          );
+        }
+      }
+    }
+
+    const restaurantId = resolvedQr.restaurant.id;
+    const branchId = resolvedQr.branch.id;
 
     const existingOrder = await this.prisma.order.findUnique({
       where: {
@@ -106,6 +156,17 @@ export class OrdersService {
         order: serializeOrder(existingOrder),
       };
     }
+
+    const sessionCtx = await this.tablesService.startOrJoinQrSession(
+      qrToken,
+      {
+        customerPhone: normalizedWhatsapp,
+      },
+      ipAddress,
+    );
+
+    const tableId = sessionCtx.table.id;
+    const tableSessionId = sessionCtx.session.id;
 
     const { subtotalAmount, computedItems } = await this.computeOrderLines(
       restaurantId,
@@ -180,7 +241,13 @@ export class OrdersService {
             customerId: customer.id,
             orderNumber,
             idempotencyKey: dto.idempotencyKey.trim(),
+            orderType,
             status: OrderStatus.PLACED,
+            deliveryAddress:
+              orderType === OrderType.DELIVERY ? trimmedDeliveryAddress : null,
+            customerLatitude: dto.customerLatitude ?? null,
+            customerLongitude: dto.customerLongitude ?? null,
+            distanceMeters,
             subtotalAmount,
             discountAmount,
             taxAmount,

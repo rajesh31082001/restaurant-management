@@ -5,7 +5,9 @@ import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
+  IsEnum,
   IsInt,
+  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
@@ -14,8 +16,10 @@ import {
   MaxLength,
   Min,
   MinLength,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
+import { OrderType } from '../../../generated/prisma/enums.js';
 
 export class OrderItemAddonSelectionDto {
   @ApiProperty({ format: 'uuid' })
@@ -107,6 +111,37 @@ export class PlaceCustomerOrderDto {
   @IsString()
   @MaxLength(500)
   specialInstructions?: string;
+
+  @ApiPropertyOptional({ enum: OrderType, default: OrderType.DINE_IN })
+  @IsOptional()
+  @IsEnum(OrderType)
+  orderType?: OrderType;
+
+  @ApiPropertyOptional({
+    example: 'Flat 4B, Park Mansions, Park Street, Kolkata 700016',
+    maxLength: 500,
+  })
+  @ValidateIf((o: PlaceCustomerOrderDto) => o.orderType === OrderType.DELIVERY)
+  @IsString()
+  @MinLength(5)
+  @MaxLength(500)
+  deliveryAddress?: string;
+
+  @ApiPropertyOptional({ example: 22.5726 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-90)
+  @Max(90)
+  customerLatitude?: number;
+
+  @ApiPropertyOptional({ example: 88.3639 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-180)
+  @Max(180)
+  customerLongitude?: number;
 
   @ApiProperty({ type: [OrderItemSelectionDto] })
   @IsArray()

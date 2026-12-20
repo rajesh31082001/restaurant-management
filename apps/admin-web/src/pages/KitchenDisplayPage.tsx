@@ -142,8 +142,21 @@ export function KitchenDisplayPage() {
                     <span className="font-mono font-bold text-slate-900">
                       {order.orderNumber}
                     </span>
-                    <Badge variant="warning">Table {order.table.tableNumber}</Badge>
+                    <Badge
+                      variant={
+                        order.orderType === 'DELIVERY' ? 'info' : 'warning'
+                      }
+                    >
+                      {order.orderType === 'DELIVERY'
+                        ? 'DELIVERY'
+                        : `Table ${order.table.tableNumber}`}
+                    </Badge>
                   </div>
+                  {order.orderType === 'DELIVERY' && order.deliveryAddress && (
+                    <p className="text-xs font-medium text-sky-800">
+                      Deliver to: {order.deliveryAddress}
+                    </p>
+                  )}
                   <ul className="text-xs text-slate-700">
                     {order.items.map((item) => (
                       <li key={item.id}>
@@ -185,14 +198,16 @@ export function KitchenDisplayPage() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {tickets.map((ticket) => (
             <Card key={ticket.id}>
-              <CardHeader className="flex items-center justify-between bg-slate-50/70 py-3">
+              <CardHeader className="flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 py-3">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-sm font-bold text-slate-900">
                       {ticket.ticketNumber}
                     </span>
                     <Badge variant="info">
-                      Table {ticket.order.table.tableNumber}
+                      {ticket.order.orderType === 'DELIVERY'
+                        ? 'DELIVERY'
+                        : `Table ${ticket.order.table.tableNumber}`}
                     </Badge>
                   </div>
                   <p className="text-xs text-slate-500">

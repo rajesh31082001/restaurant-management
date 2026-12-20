@@ -1,8 +1,24 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { randomBytes } from 'node:crypto';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  BranchStatus,
+  MembershipStatus,
+  Prisma,
+  RestaurantStatus,
+  TenantRole,
+  UserStatus,
+} from '../../generated/prisma/client.js';
+import { PasswordHasher } from '../../common/security/password-hasher.service.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
+import { slugifyRestaurantName } from '../auth/auth.utils.js';
 import { USER_SAFE_SELECT } from '../users/users.service.js';
 import type {
+  CreatePlatformRestaurantWithOwnerDto,
   ListPlatformRestaurantsQueryDto,
   PaginationQueryDto,
   UpdateRestaurantStatusDto,
@@ -13,6 +29,7 @@ export class PlatformService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly auditService: AuditService,
+    private readonly passwordHasher: PasswordHasher,
   ) {}
 
   async listRestaurants(query: ListPlatformRestaurantsQueryDto) {
@@ -56,6 +73,137 @@ export class PlatformService {
         totalPages: Math.ceil(total / limit),
       },
     };
+  }
+
+  async createRestaurantWithOwner(
+    actorUserId: string,
+    dto: CreatePlatformRestaurantWithOwnerDto,
+    ipAddress?: string,
+  ) {
+    const email = dto.ownerEmail.trim().toLowerCase();
+    const existingOwner = await this.prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
+    if (existingOwner) {
+      throw new ConflictException(
+        'An account with this owner email already exists',
+      );
+    }
+
+    const passwordHash = await this.passwordHasher.hash(dto.ownerPassword);
+    const slug =
+      dto.restaurantSlug?.trim().toLowerCase() ||
+      `${slugifyRestaurantName(dto.restaurantName)}-${randomBytes(3).toString('hex')}`;
+    const timezone = dto.timezone?.trim() || 'Asia/Kolkata';
+
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const owner = await tx.user.create({
+          data: {
+            name: dto.ownerName.trim(),
+            email,
+            phone: dto.ownerPhone?.trim() || null,
+            passwordHash,
+            isPlatformAdmin: false,
+            status: UserStatus.ACTIVE,
+          },
+          select: USER_SAFE_SELECT,
+        });
+
+        const restaurant = await tx.restaurant.create({
+          data: {
+            name: dto.restaurantName.trim(),
+            legalName: dto.legalName?.trim() || null,
+            slug,
+            gstin: dto.gstin?.trim().toUpperCase() || null,
+            status: dto.status ?? RestaurantStatus.ACTIVE,
+          },
+          select: {
+            id: true,
+            name: true,
+            legalName: true,
+            slug: true,
+            gstin: true,
+            status: true,
+            createdAt: true,
+          },
+        });
+
+        await tx.restaurantSettings.create({
+          data: {
+            restaurantId: restaurant.id,
+            timezone,
+            upiVpa: dto.upiVpa?.trim() || null,
+            upiPayeeName:
+              dto.upiPayeeName?.trim() || dto.restaurantName.trim(),
+          },
+        });
+
+        const branch = await tx.branch.create({
+          data: {
+            restaurantId: restaurant.id,
+            name: dto.branchName?.trim() || 'Main Branch',
+            code: dto.branchCode?.trim().toUpperCase() || 'MAIN',
+            city: dto.city?.trim() || null,
+            timezone,
+            status: BranchStatus.ACTIVE,
+          },
+          select: {
+            id: true,
+            name: true,
+            code: true,
+            city: true,
+            timezone: true,
+            status: true,
+          },
+        });
+
+        await tx.membership.create({
+          data: {
+            restaurantId: restaurant.id,
+            userId: owner.id,
+            role: TenantRole.OWNER,
+            status: MembershipStatus.ACTIVE,
+            joinedAt: new Date(),
+          },
+        });
+
+        await this.auditService.record(
+          {
+            restaurantId: restaurant.id,
+            branchId: branch.id,
+            actorUserId,
+            action: 'PLATFORM_RESTAURANT_CREATED',
+            entityType: 'Restaurant',
+            entityId: restaurant.id,
+            metadata: {
+              slug: restaurant.slug,
+              ownerUserId: owner.id,
+              ownerEmail: owner.email,
+            },
+            ipAddress,
+          },
+          tx,
+        );
+
+        return {
+          restaurant,
+          branch,
+          owner,
+        };
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Owner email or restaurant slug is already in use',
+        );
+      }
+      throw error;
+    }
   }
 
   async updateRestaurantStatus(

@@ -1,12 +1,16 @@
 export type AdminNavKey =
   | 'overview'
+  | 'platform'
+  | 'waiter'
   | 'tables'
   | 'waiter-calls'
   | 'orders'
   | 'kitchen'
   | 'cashier'
+  | 'menu'
   | 'inventory'
   | 'notifications'
+  | 'feedback'
   | 'reports'
   | 'management';
 
@@ -27,6 +31,18 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
       'branch:read',
       'report:read',
     ],
+  },
+  {
+    key: 'platform',
+    label: 'Platform & Tenants',
+    path: '/app/platform',
+    requiredAnyPermissions: [],
+  },
+  {
+    key: 'waiter',
+    label: 'Waiter Desk',
+    path: '/app/waiter',
+    requiredAnyPermissions: ['order:create'],
   },
   {
     key: 'tables',
@@ -59,6 +75,12 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     requiredAnyPermissions: ['billing:read', 'billing:manage'],
   },
   {
+    key: 'menu',
+    label: 'Menu Builder',
+    path: '/app/menu',
+    requiredAnyPermissions: ['menu:manage'],
+  },
+  {
     key: 'inventory',
     label: 'Inventory',
     path: '/app/inventory',
@@ -71,6 +93,12 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     requiredAnyPermissions: ['branch:update', 'restaurant:update'],
   },
   {
+    key: 'feedback',
+    label: 'Feedback',
+    path: '/app/feedback',
+    requiredAnyPermissions: ['report:read', 'branch:update'],
+  },
+  {
     key: 'reports',
     label: 'Reports & Excel',
     path: '/app/reports',
@@ -78,7 +106,7 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   },
   {
     key: 'management',
-    label: 'Branch & Staff',
+    label: 'Settings & Staff',
     path: '/app/management',
     requiredAnyPermissions: [
       'membership:read',
@@ -95,16 +123,28 @@ export function hasPermission(
   return permissions.includes(permission);
 }
 
-export function getVisibleNavItems(permissions: readonly string[]): AdminNavItem[] {
-  return ADMIN_NAV_ITEMS.filter((item) =>
-    item.requiredAnyPermissions.some((perm) => permissions.includes(perm)),
-  );
+export function getVisibleNavItems(
+  permissions: readonly string[],
+  isPlatformAdmin = false,
+): AdminNavItem[] {
+  return ADMIN_NAV_ITEMS.filter((item) => {
+    if (item.key === 'platform') {
+      return isPlatformAdmin;
+    }
+    return item.requiredAnyPermissions.some((perm) =>
+      permissions.includes(perm),
+    );
+  });
 }
 
 export function getDefaultLandingPath(
   permissions: readonly string[],
   branchRole: string | null,
+  isPlatformAdmin = false,
 ): string {
+  if (isPlatformAdmin && permissions.length === 0) {
+    return '/app/platform';
+  }
   if (branchRole === 'KITCHEN' && permissions.includes('kitchen:read')) {
     return '/app/kitchen';
   }
@@ -113,6 +153,9 @@ export function getDefaultLandingPath(
     (permissions.includes('billing:read') || permissions.includes('billing:manage'))
   ) {
     return '/app/cashier';
+  }
+  if (branchRole === 'WAITER' && permissions.includes('order:create')) {
+    return '/app/waiter';
   }
   if (branchRole === 'WAITER' && permissions.includes('table:read')) {
     return '/app/tables';
@@ -123,6 +166,6 @@ export function getDefaultLandingPath(
   ) {
     return '/app/inventory';
   }
-  const visible = getVisibleNavItems(permissions);
+  const visible = getVisibleNavItems(permissions, isPlatformAdmin);
   return visible[0]?.path ?? '/app/overview';
 }

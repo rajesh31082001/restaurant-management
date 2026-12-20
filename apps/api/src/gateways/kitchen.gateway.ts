@@ -41,6 +41,7 @@ interface SocketUserData {
   id: string;
   email: string;
   name: string;
+  isPlatformAdmin: boolean;
 }
 
 interface SocketQrSessionData {
@@ -137,7 +138,7 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
       return { ok: false, error: 'Unauthorized or invalid branchId' };
     }
 
-    const authorized = await this.canAccessBranchOrders(user.id, branchId);
+    const authorized = await this.canAccessBranchOrders(user, branchId);
     if (!authorized) {
       return { ok: false, error: 'Forbidden' };
     }
@@ -377,6 +378,7 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
               id: true,
               email: true,
               name: true,
+              isPlatformAdmin: true,
               status: true,
             },
           },
@@ -397,6 +399,7 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
         id: session.user.id,
         email: session.user.email,
         name: session.user.name,
+        isPlatformAdmin: session.user.isPlatformAdmin,
       };
     } catch {
       return null;
@@ -465,7 +468,7 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
   }
 
   private async canAccessBranchOrders(
-    userId: string,
+    user: SocketUserData,
     branchId: string,
   ): Promise<boolean> {
     const branch = await this.prisma.branch.findUnique({
@@ -474,11 +477,15 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
     });
     if (!branch) return false;
 
+    if (user.isPlatformAdmin) {
+      return true;
+    }
+
     const membership = await this.prisma.membership.findUnique({
       where: {
         restaurantId_userId: {
           restaurantId: branch.restaurantId,
-          userId,
+          userId: user.id,
         },
       },
       select: {

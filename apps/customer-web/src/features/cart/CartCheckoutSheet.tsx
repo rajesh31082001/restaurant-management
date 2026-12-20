@@ -1,15 +1,16 @@
-import { Minus, Plus, Trash2 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { MapPin, Minus, Plus, Trash2, Truck, Utensils } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { SheetDialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import type { CustomerLocationAccess } from '@/lib/geo';
 import {
   calculateCartTotals,
   formatCurrency,
   toPaise,
   useCartStore,
 } from '@/stores/cart-store';
-import type { PlaceOrderPayload } from '@/types/customer';
+import type { OrderType, PlaceOrderPayload } from '@/types/customer';
 
 interface CartCheckoutSheetProps {
   open: boolean;
@@ -17,6 +18,9 @@ interface CartCheckoutSheetProps {
   currency: string;
   isSubmitting: boolean;
   errorMessage: string | null;
+  locationAccess: CustomerLocationAccess;
+  customerCoords: { latitude: number; longitude: number } | null;
+  onRetryLocation: () => void;
   onSubmitOrder: (payload: PlaceOrderPayload) => Promise<void>;
 }
 
@@ -26,11 +30,16 @@ export function CartCheckoutSheet({
   currency,
   isSubmitting,
   errorMessage,
+  locationAccess,
+  customerCoords,
+  onRetryLocation,
   onSubmitOrder,
 }: CartCheckoutSheetProps) {
   const { items, idempotencyKey, updateQuantity, removeItem } = useCartStore();
   const { subtotalPaise } = calculateCartTotals(items);
 
+  const [orderType, setOrderType] = useState<OrderType>('DINE_IN');
+  const [deliveryAddress, setDeliveryAddress] = useState('');
   const [customerName, setCustomerName] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [orderUpdatesConsent, setOrderUpdatesConsent] = useState(true);
@@ -38,12 +47,41 @@ export function CartCheckoutSheet({
   const [orderNotes, setOrderNotes] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!locationAccess.canDineIn && locationAccess.canDelivery) {
+      setOrderType('DELIVERY');
+    } else if (locationAccess.canDineIn && !locationAccess.canDelivery) {
+      setOrderType('DINE_IN');
+    }
+  }, [locationAccess.canDineIn, locationAccess.canDelivery]);
+
+  const orderingBlockedByLocation =
+    locationAccess.geofenceEnabled &&
+    !locationAccess.canDineIn &&
+    !locationAccess.canDelivery;
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setValidationError(null);
 
     if (items.length === 0) {
       setValidationError('Your cart is empty');
+      return;
+    }
+
+    if (orderingBlockedByLocation) {
+      setValidationError(
+        locationAccess.zone === 'LOCATION_REQUIRED'
+          ? 'Please share your location before placing an order.'
+          : `You are outside this restaurant's ${locationAccess.deliveryLimitKm} km delivery area.`,
+      );
+      return;
+    }
+
+    if (orderType === 'DELIVERY' && deliveryAddress.trim().length < 5) {
+      setValidationError(
+        'Please enter a complete delivery address (at least 5 characters).',
+      );
       return;
     }
 
@@ -61,6 +99,16 @@ export function CartCheckoutSheet({
       whatsappNumber: cleanedPhone,
       whatsappOrderUpdatesConsent: orderUpdatesConsent,
       whatsappMarketingConsent: marketingConsent,
+      orderType,
+      ...(orderType === 'DELIVERY'
+        ? { deliveryAddress: deliveryAddress.trim() }
+        : {}),
+      ...(customerCoords
+        ? {
+            customerLatitude: customerCoords.latitude,
+            customerLongitude: customerCoords.longitude,
+          }
+        : {}),
       ...(orderNotes.trim() ? { specialInstructions: orderNotes.trim() } : {}),
       items: items.map((item) => ({
         menuItemId: item.menuItemId,
@@ -171,6 +219,84 @@ export function CartCheckoutSheet({
           </div>
 
           <div className="space-y-3 border-t border-stone-200 pt-3">
+            {locationAccess.geofenceEnabled && (
+              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-semibold text-stone-800">
+                    <MapPin className="h-3.5 w-3.5 text-orange-600" />
+                    {locationAccess.zone === 'DINE_IN' &&
+                      `At Restaurant (${locationAccess.distanceMeters}m away)`}
+                    {locationAccess.zone === 'DELIVERY_ONLY' &&
+                      `Outside restaurant (${((locationAccess.distanceMeters ?? 0) / 1000).toFixed(1)} km away) — Delivery Only`}
+                    {locationAccess.zone === 'OUT_OF_RANGE' &&
+                      `Outside ${locationAccess.deliveryLimitKm} km delivery radius (${((locationAccess.distanceMeters ?? 0) / 1000).toFixed(1)} km away)`}
+                    {locationAccess.zone === 'LOCATION_REQUIRED' &&
+                      'Location access required to order'}
+                    {locationAccess.zone === 'CHECKING' &&
+                      'Verifying your location...'}
+                  </span>
+                  {(locationAccess.zone === 'LOCATION_REQUIRED' ||
+                    locationAccess.zone === 'OUT_OF_RANGE') && (
+                    <button
+                      type="button"
+                      onClick={onRetryLocation}
+                      className="font-semibold text-orange-600 hover:underline cursor-pointer"
+                    >
+                      Retry GPS
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={!locationAccess.canDineIn}
+                onClick={() => setOrderType('DINE_IN')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
+                  orderType === 'DINE_IN'
+                    ? 'border-orange-600 bg-orange-50 text-orange-700'
+                    : 'border-stone-200 bg-white text-stone-700'
+                }`}
+              >
+                <Utensils className="h-3.5 w-3.5" />
+                Dine-In (Table)
+              </button>
+              <button
+                type="button"
+                disabled={!locationAccess.canDelivery}
+                onClick={() => setOrderType('DELIVERY')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
+                  orderType === 'DELIVERY'
+                    ? 'border-orange-600 bg-orange-50 text-orange-700'
+                    : 'border-stone-200 bg-white text-stone-700'
+                }`}
+              >
+                <Truck className="h-3.5 w-3.5" />
+                Delivery
+              </button>
+            </div>
+
+            {orderType === 'DELIVERY' && (
+              <div>
+                <label
+                  htmlFor="delivery-address"
+                  className="mb-1 block text-xs font-semibold text-stone-700"
+                >
+                  Delivery Address *
+                </label>
+                <Input
+                  id="delivery-address"
+                  required
+                  placeholder="House/Flat No., Street, Landmark"
+                  maxLength={500}
+                  value={deliveryAddress}
+                  onChange={(e) => setDeliveryAddress(e.target.value)}
+                />
+              </div>
+            )}
+
             <div>
               <label
                 htmlFor="order-notes"
@@ -267,9 +393,13 @@ export function CartCheckoutSheet({
               type="submit"
               size="lg"
               className="w-full"
-              disabled={isSubmitting}
+              disabled={isSubmitting || orderingBlockedByLocation}
             >
-              {isSubmitting ? 'Placing Order...' : 'Place Order'}
+              {isSubmitting
+                ? 'Placing Order...'
+                : orderType === 'DELIVERY'
+                  ? 'Place Delivery Order'
+                  : 'Place Dine-In Order'}
             </Button>
           </div>
         </form>

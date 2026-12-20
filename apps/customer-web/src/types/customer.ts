@@ -1,3 +1,4 @@
+export type OrderType = 'DINE_IN' | 'DELIVERY';
 export type DietaryType = 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN';
 export type SpiceLevel = 'NONE' | 'MILD' | 'MEDIUM' | 'HOT' | 'EXTRA_HOT';
 export type OrderStatus =
@@ -27,6 +28,12 @@ export interface QrResolutionResponse {
     name: string;
     code: string;
     timezone: string;
+    googleReviewUrl?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    dineInMaxDistanceMeters?: number;
+    deliveryMaxDistanceKm?: number;
+    allowDeliveryOrders?: boolean;
   };
   table: {
     id: string;
@@ -113,6 +120,12 @@ export interface PublicBranchMenuResponse {
     name: string;
     code: string;
     timezone: string;
+    googleReviewUrl?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    dineInMaxDistanceMeters?: number;
+    deliveryMaxDistanceKm?: number;
+    allowDeliveryOrders?: boolean;
   };
   categories: MenuCategory[];
   items: MenuItem[];
@@ -144,7 +157,10 @@ export interface CustomerOrderItem {
 export interface CustomerOrder {
   id: string;
   orderNumber: string;
+  orderType?: OrderType;
   status: OrderStatus;
+  deliveryAddress?: string | null;
+  distanceMeters?: number | null;
   subtotalAmount: string;
   discountAmount: string;
   taxAmount: string;
@@ -166,6 +182,10 @@ export interface PlaceOrderPayload {
   whatsappOrderUpdatesConsent: boolean;
   whatsappMarketingConsent?: boolean;
   specialInstructions?: string;
+  orderType?: OrderType;
+  deliveryAddress?: string;
+  customerLatitude?: number;
+  customerLongitude?: number;
   items: {
     menuItemId: string;
     variantId?: string;
@@ -204,4 +224,30 @@ export interface CustomerInvoice {
     upiQrDataUrl: string | null;
     paymentLinkUrl: string | null;
   }>;
+}
+
+export interface SubmitFeedbackPayload {
+  idempotencyKey?: string;
+  rating: number;
+  foodRating?: number;
+  serviceRating?: number;
+  comment?: string;
+  customerName?: string;
+  customerPhone?: string;
+}
+
+export interface FeedbackSubmissionResponse {
+  isDuplicate: boolean;
+  feedback: {
+    id: string;
+    rating: number;
+    comment: string | null;
+    recoveryStatus: 'NONE' | 'PENDING' | 'IN_PROGRESS' | 'RESOLVED';
+    createdAt: string;
+  };
+  googleReview: {
+    enabled: boolean;
+    url: string | null;
+    invitationMessage: string | null;
+  };
 }

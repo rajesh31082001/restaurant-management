@@ -19,12 +19,50 @@ export interface RestaurantSummary {
   myRole?: string;
 }
 
+export interface RestaurantSettingsDetails {
+  id: string;
+  currency: string;
+  timezone: string;
+  locale: string;
+  taxInclusivePrices: boolean;
+  allowOnlineOrders: boolean;
+  allowCashPayments: boolean;
+  upiVpa: string | null;
+  upiPayeeName: string | null;
+  invoicePrefix: string;
+  defaultGstType: GstType;
+}
+
+export interface RestaurantDetails extends RestaurantSummary {
+  legalName: string | null;
+  email: string | null;
+  phone: string | null;
+  gstin: string | null;
+  logoUrl: string | null;
+  settings: RestaurantSettingsDetails | null;
+}
+
 export interface BranchSummary {
   id: string;
   restaurantId: string;
   name: string;
   code: string;
+  email?: string | null;
+  phone?: string | null;
+  addressLine1?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postalCode?: string | null;
   timezone: string;
+  gstin?: string | null;
+  upiVpa?: string | null;
+  upiPayeeName?: string | null;
+  googleReviewUrl?: string | null;
+  latitude?: string | number | null;
+  longitude?: string | number | null;
+  dineInMaxDistanceMeters?: number;
+  deliveryMaxDistanceKm?: string | number;
+  allowDeliveryOrders?: boolean;
   status: 'ACTIVE' | 'INACTIVE';
 }
 
@@ -39,6 +77,7 @@ export interface BranchContextSummary {
 export type TableStatus = 'AVAILABLE' | 'OCCUPIED' | 'RESERVED' | 'OUT_OF_SERVICE';
 export type TableSessionStatus = 'OPEN' | 'BILL_REQUESTED' | 'CLOSED';
 export type WaiterCallStatus = 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED';
+export type OrderType = 'DINE_IN' | 'DELIVERY';
 export type OrderStatus =
   | 'PLACED'
   | 'ACCEPTED'
@@ -155,7 +194,10 @@ export interface StaffOrder {
   tableId: string;
   tableSessionId: string;
   orderNumber: string;
+  orderType?: OrderType;
   status: OrderStatus;
+  deliveryAddress?: string | null;
+  distanceMeters?: number | null;
   subtotalAmount: string;
   discountAmount: string;
   taxAmount: string;
@@ -221,6 +263,8 @@ export interface KitchenTicket {
   order: {
     id: string;
     orderNumber: string;
+    orderType?: OrderType;
+    deliveryAddress?: string | null;
     status: OrderStatus;
     specialInstructions: string | null;
     placedAt: string;
@@ -233,21 +277,131 @@ export interface KitchenTicket {
   }>;
 }
 
-export interface BranchMenuItem {
+export type DietaryType = 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN';
+export type SpiceLevel = 'NONE' | 'MILD' | 'MEDIUM' | 'HOT' | 'EXTRA_HOT';
+export type AllergenType =
+  | 'GLUTEN'
+  | 'DAIRY'
+  | 'NUTS'
+  | 'PEANUTS'
+  | 'SOY'
+  | 'EGGS'
+  | 'FISH'
+  | 'SHELLFISH'
+  | 'SESAME'
+  | 'MUSTARD'
+  | 'SULFITES';
+
+export interface MenuRecord {
   id: string;
   name: string;
+  description: string | null;
+  isDefault: boolean;
+  isPublished: boolean;
+  displayOrder: number;
+}
+
+export interface MenuCategoryRecord {
+  id: string;
+  name: string;
+  description: string | null;
+  menuId: string | null;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface BranchMenuItem {
+  id: string;
+  categoryId: string;
+  category?: {
+    id: string;
+    name: string;
+    displayOrder: number;
+    isActive: boolean;
+    menuId: string | null;
+  };
+  name: string;
+  description: string | null;
+  basePrice: string;
   effectivePrice: string;
+  priceOverride: string | null;
+  dietaryType: DietaryType;
+  spiceLevel: SpiceLevel;
+  prepTimeMinutes: number | null;
+  isPublished: boolean;
+  isActive: boolean;
   isAvailable: boolean;
   isSoldOut: boolean;
-  variants: Array<{ id: string; name: string; price: string; isDefault: boolean; isAvailable: boolean }>;
-  addons: Array<{ id: string; name: string; price: string; isAvailable: boolean; maxQuantity: number }>;
+  isOrderable: boolean;
+  displayOrder: number;
+  variants: Array<{
+    id: string;
+    name: string;
+    price: string;
+    isDefault: boolean;
+    isAvailable: boolean;
+  }>;
+  addons: Array<{
+    id: string;
+    name: string;
+    price: string;
+    isAvailable: boolean;
+    maxQuantity: number;
+  }>;
+  allergens?: Array<{
+    id: string;
+    allergen: AllergenType;
+    notes: string | null;
+  }>;
 }
 
 export interface BranchMenuResponse {
-  categories: Array<{
+  branchId: string;
+  categories: Array<
+    MenuCategoryRecord & {
+      items: BranchMenuItem[];
+    }
+  >;
+  items: BranchMenuItem[];
+}
+
+export interface TableQrDetails {
+  tableId: string;
+  tableNumber: string;
+  tokenId: string;
+  token: string;
+  qrUrl: string;
+  dataUrl: string;
+  expiresAt: string | null;
+  createdAt: string;
+}
+
+export type TenantRole = 'OWNER' | 'RESTAURANT_ADMIN';
+export type BranchRole =
+  | 'BRANCH_MANAGER'
+  | 'CASHIER'
+  | 'WAITER'
+  | 'KITCHEN'
+  | 'INVENTORY_MANAGER';
+
+export interface RestaurantMembershipRecord {
+  id: string;
+  role: TenantRole | null;
+  status: string;
+  joinedAt: string | null;
+  user: {
     id: string;
     name: string;
-    items: BranchMenuItem[];
+    email: string;
+    phone: string | null;
+    status: string;
+  };
+  branchMemberships: Array<{
+    id: string;
+    branchId: string;
+    role: BranchRole;
+    isActive: boolean;
+    branch: { id: string; name: string; code: string };
   }>;
 }
 
@@ -668,4 +822,63 @@ export interface DailySalesSummaryRecord {
   netCollected: string;
   summarySentAt: string | null;
   branch?: { id: string; name: string; code: string };
+}
+
+export type ServiceRecoveryStatus =
+  | 'NONE'
+  | 'PENDING'
+  | 'IN_PROGRESS'
+  | 'RESOLVED';
+
+export interface CustomerFeedbackRecord {
+  id: string;
+  branchId: string;
+  rating: number;
+  foodRating: number | null;
+  serviceRating: number | null;
+  comment: string | null;
+  customerName: string | null;
+  customerPhone: string | null;
+  tableNumberSnapshot: string | null;
+  googleReviewUrlShown: string | null;
+  googleReviewInvitedAt: string | null;
+  googleReviewClickedAt: string | null;
+  recoveryStatus: ServiceRecoveryStatus;
+  recoveryNotes: string | null;
+  resolvedAt: string | null;
+  createdAt: string;
+  branch?: { id: string; name: string; code: string };
+}
+
+export interface FeedbackSummaryResponse {
+  totalCount: number;
+  averageRating: number;
+  ratingDistribution: Record<number, number>;
+  recovery: {
+    pendingCount: number;
+    inProgressCount: number;
+    resolvedCount: number;
+  };
+  googleReviews: {
+    invitedCount: number;
+    clickedCount: number;
+    clickThroughRatePercent: number;
+  };
+}
+
+export interface PlatformRestaurantRecord {
+  id: string;
+  name: string;
+  legalName: string | null;
+  slug: string;
+  email: string | null;
+  phone: string | null;
+  gstin: string | null;
+  status: 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'CANCELLED';
+  createdAt: string;
+  updatedAt: string;
+  _count?: {
+    branches: number;
+    memberships: number;
+  };
 }

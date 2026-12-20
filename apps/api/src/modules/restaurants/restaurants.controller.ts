@@ -7,7 +7,10 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import type { Request } from 'express';
-import type { TenantContext } from '../../common/security/auth-types.js';
+import type {
+  AuthenticatedUser,
+  TenantContext,
+} from '../../common/security/auth-types.js';
 import {
   CurrentTenant,
   CurrentUser,
@@ -30,8 +33,8 @@ export class RestaurantsController {
   @Get()
   @ApiOperation({ summary: 'List restaurants accessible to the current user' })
   @ApiOkResponse({ description: 'List of user restaurant memberships' })
-  listMyRestaurants(@CurrentUser('id') userId: string) {
-    return this.restaurantsService.listUserRestaurants(userId);
+  listMyRestaurants(@CurrentUser() user: AuthenticatedUser) {
+    return this.restaurantsService.listUserRestaurants(user);
   }
 
   @Post()

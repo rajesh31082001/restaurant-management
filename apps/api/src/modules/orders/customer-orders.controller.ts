@@ -15,6 +15,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import type { Request } from 'express';
+import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../common/security/decorators.js';
 import {
   CreateWaiterCallDto,
@@ -29,6 +30,7 @@ import { OrdersService } from './orders.service.js';
 export class CustomerOrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Post('orders')
   @ApiOperation({
     summary:
@@ -52,6 +54,7 @@ export class CustomerOrdersController {
     return this.ordersService.getCustomerSessionOrders(token);
   }
 
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Post('waiter-call')
   @ApiOperation({ summary: 'Send a one-tap waiter assistance request' })
   @ApiCreatedResponse({ description: 'Waiter call recorded' })

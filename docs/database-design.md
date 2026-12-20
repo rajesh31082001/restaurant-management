@@ -17,6 +17,7 @@
 6. `20261214182738_add_phase6_customer_orders_and_waiter_calls` — Added `customers`, `customer_consents`, `orders`, `order_items`, `order_item_addons`, `order_status_history`, and `waiter_calls` with composite FKs, unique `(branchId, idempotencyKey)` and `(branchId, orderNumber)` constraints, and `Decimal(10,2)` snapshot pricing.
 7. `20261214184806_add_phase7_kitchen_kds` — Added `kitchen_stations`, `kitchen_tickets`, `kitchen_ticket_items`, `order_cancellations`, and `Order.rejectedAt` with composite `(id, branchId, restaurantId)` foreign keys.
 8. `20261217180523_add_phase9_billing_gst_payments` — Added `tax_rates`, `invoices`, `invoice_items`, `payments`, `payment_transactions`, `refunds`, `payment_webhook_events`, `Order.invoiceId`, `Branch.gstin/upiVpa/upiPayeeName`, and `RestaurantSettings.upiVpa/upiPayeeName/invoicePrefix/defaultGstType` with composite tenant/branch FKs, idempotency unique keys, and immutable `Decimal(10,2)` invoice snapshots.
+9. `20261220031345_add_branch_geofence_and_delivery_orders` — Added `OrderType` enum (`DINE_IN`, `DELIVERY`), branch location & geofence settings (`latitude`, `longitude`, `dineInMaxDistanceMeters`, `deliveryMaxDistanceKm`, `allowDeliveryOrders`), and delivery order metadata (`orderType`, `deliveryAddress`, `customerLatitude`, `customerLongitude`, `distanceMeters` on `orders`).
 
 ## Core Schema Summary
 
@@ -49,3 +50,4 @@
 | `stock_movements` | Immutable branch stock audit ledger | `Decimal(12,3)` `quantityDelta`/`balanceBefore`/`balanceAfter`, `isNegativeOverride`, `orderId` & `purchaseOrderId` traceability |
 | `daily_sales_summaries` | Persisted 11 PM branch closing rollups | Unique `(branchId, summaryDate)`, `Decimal(12,2)` sales/tax/refund/net totals, `summarySentAt` deduplication |
 | `report_export_logs` | Multi-sheet `.xlsx` export audit history | Restaurant/branch scope, date range, row count, file name (`XLSX`) |
+| `customer_feedback` | Post-meal ratings, Google Review engagement & recovery workflow | Unique `(branchId, idempotencyKey)`, composite FKs, `googleReviewInvitedAt` / `googleReviewClickedAt`, `ServiceRecoveryStatus` |

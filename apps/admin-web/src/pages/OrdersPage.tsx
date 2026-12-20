@@ -135,7 +135,9 @@ export function OrdersPage() {
                         {order.orderNumber}
                       </span>
                       <Badge variant="info">
-                        Table {order.table.tableNumber}
+                        {order.orderType === 'DELIVERY'
+                          ? 'DELIVERY'
+                          : `Table ${order.table.tableNumber}`}
                       </Badge>
                       <Badge
                         variant={
@@ -180,6 +182,15 @@ export function OrdersPage() {
                         </li>
                       ))}
                     </ul>
+                    {order.orderType === 'DELIVERY' && order.deliveryAddress && (
+                      <p className="mt-2 border-t border-slate-200 pt-1.5 font-medium text-sky-800">
+                        Delivery Address: {order.deliveryAddress}
+                        {order.distanceMeters !== null &&
+                        order.distanceMeters !== undefined
+                          ? ` (${(order.distanceMeters / 1000).toFixed(2)} km away)`
+                          : ''}
+                      </p>
+                    )}
                     {order.specialInstructions && (
                       <p className="mt-2 border-t border-slate-200 pt-1.5 font-medium text-amber-800">
                         Note: {order.specialInstructions}

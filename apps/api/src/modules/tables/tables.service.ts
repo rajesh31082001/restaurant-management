@@ -533,6 +533,12 @@ export class TablesService {
                 name: true,
                 code: true,
                 timezone: true,
+                googleReviewUrl: true,
+                latitude: true,
+                longitude: true,
+                dineInMaxDistanceMeters: true,
+                deliveryMaxDistanceKm: true,
+                allowDeliveryOrders: true,
                 status: true,
                 restaurant: {
                   select: {
@@ -598,6 +604,12 @@ export class TablesService {
         name: branch.name,
         code: branch.code,
         timezone: branch.timezone,
+        googleReviewUrl: branch.googleReviewUrl,
+        latitude: branch.latitude !== null ? Number(branch.latitude) : null,
+        longitude: branch.longitude !== null ? Number(branch.longitude) : null,
+        dineInMaxDistanceMeters: branch.dineInMaxDistanceMeters,
+        deliveryMaxDistanceKm: Number(branch.deliveryMaxDistanceKm),
+        allowDeliveryOrders: branch.allowDeliveryOrders,
       },
       table: {
         id: table.id,

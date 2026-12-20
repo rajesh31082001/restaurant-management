@@ -17,21 +17,27 @@ async function bootstrap(): Promise<void> {
 
   configureApp(app);
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Restaurant Management API')
-    .setDescription('Multi-tenant Restaurant Management System')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
+  const config = app.get(ConfigService);
+  const nodeEnv = config.get<string>('NODE_ENV') ?? 'development';
+  const enableSwagger =
+    config.get<boolean>('ENABLE_SWAGGER') ?? nodeEnv !== 'production';
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  if (enableSwagger) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Restaurant Management API')
+      .setDescription('Multi-tenant Restaurant Management System')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   const server = app.getHttpServer();
   server.keepAliveTimeout = 65_000;
   server.headersTimeout = 66_000;
 
-  const config = app.get(ConfigService);
   const port = config.get<number>('PORT') ?? 3000;
 
   await app.listen(port, '0.0.0.0');

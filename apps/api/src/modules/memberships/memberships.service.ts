@@ -31,6 +31,7 @@ import type {
   AcceptInvitationWithSignupDto,
   AddRestaurantMemberDto,
   BranchAssignmentInput,
+  CreateStaffAccountDto,
   CreateStaffInvitationDto,
   UpdateMembershipDto,
   UpsertBranchMembershipDto,
@@ -158,7 +159,10 @@ export class MembershipsService {
 
   async listRestaurantMemberships(restaurantId: string) {
     return this.prisma.membership.findMany({
-      where: { restaurantId },
+      where: {
+        restaurantId,
+        status: { not: MembershipStatus.REMOVED },
+      },
       orderBy: { createdAt: 'asc' },
       select: {
         id: true,
@@ -169,6 +173,7 @@ export class MembershipsService {
         createdAt: true,
         user: { select: MEMBER_USER_SELECT },
         branchMemberships: {
+          where: { isActive: true },
           select: {
             id: true,
             branchId: true,
@@ -188,6 +193,10 @@ export class MembershipsService {
       where: {
         restaurantId,
         branchId,
+        isActive: true,
+        membership: {
+          status: { not: MembershipStatus.REMOVED },
+        },
       },
       orderBy: { createdAt: 'asc' },
       select: {
@@ -304,6 +313,121 @@ export class MembershipsService {
     }
   }
 
+  async createStaffAccount(
+    tenant: TenantContext,
+    actorUserId: string,
+    dto: CreateStaffAccountDto,
+    ipAddress?: string,
+  ) {
+    this.assertOwnerRoleAssignmentAllowed(tenant, dto.tenantRole);
+    this.assertRoleOrBranchAssignmentPresent(
+      dto.tenantRole,
+      dto.branchAssignments,
+    );
+
+    const email = dto.email.trim().toLowerCase();
+    const existingUser = await this.prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
+    if (existingUser) {
+      throw new ConflictException(
+        'A user with this email already exists. Add them as an existing member instead.',
+      );
+    }
+
+    await this.assertBranchesBelongToRestaurant(
+      tenant.restaurantId,
+      dto.branchAssignments,
+    );
+
+    const passwordHash = await this.passwordHasher.hash(dto.password);
+
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: {
+            name: dto.name.trim(),
+            email,
+            phone: dto.phone?.trim() || null,
+            passwordHash,
+            status: UserStatus.ACTIVE,
+          },
+          select: { id: true },
+        });
+
+        const membership = await tx.membership.create({
+          data: {
+            restaurantId: tenant.restaurantId,
+            userId: user.id,
+            role: dto.tenantRole ?? null,
+            status: MembershipStatus.ACTIVE,
+            joinedAt: new Date(),
+          },
+        });
+
+        if (dto.branchAssignments && dto.branchAssignments.length > 0) {
+          await tx.branchMembership.createMany({
+            data: dto.branchAssignments.map((assignment) => ({
+              restaurantId: tenant.restaurantId,
+              branchId: assignment.branchId,
+              membershipId: membership.id,
+              role: assignment.role,
+              isActive: true,
+            })),
+          });
+        }
+
+        await this.auditService.record(
+          {
+            restaurantId: tenant.restaurantId,
+            actorUserId,
+            action: 'STAFF_ACCOUNT_CREATED',
+            entityType: 'Membership',
+            entityId: membership.id,
+            metadata: {
+              targetUserId: user.id,
+              tenantRole: dto.tenantRole ?? null,
+              branchCount: dto.branchAssignments?.length ?? 0,
+            },
+            ipAddress,
+          },
+          tx,
+        );
+
+        return tx.membership.findUniqueOrThrow({
+          where: { id: membership.id },
+          select: {
+            id: true,
+            role: true,
+            status: true,
+            joinedAt: true,
+            user: { select: MEMBER_USER_SELECT },
+            branchMemberships: {
+              select: {
+                id: true,
+                branchId: true,
+                role: true,
+                isActive: true,
+                branch: {
+                  select: { id: true, name: true, code: true },
+                },
+              },
+            },
+          },
+        });
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('A user with this email already exists');
+      }
+      throw error;
+    }
+  }
+
   async updateMembership(
     tenant: TenantContext,
     actorUserId: string,
@@ -372,6 +496,16 @@ export class MembershipsService {
         },
       });
 
+      if (dto.status === MembershipStatus.REMOVED) {
+        await tx.branchMembership.updateMany({
+          where: {
+            membershipId: existing.id,
+            restaurantId: tenant.restaurantId,
+          },
+          data: { isActive: false },
+        });
+      }
+
       await this.auditService.record(
         {
           restaurantId: tenant.restaurantId,
@@ -389,6 +523,92 @@ export class MembershipsService {
       );
 
       return updated;
+    });
+  }
+
+  async removeMember(
+    tenant: TenantContext,
+    actorUserId: string,
+    membershipId: string,
+    ipAddress?: string,
+  ) {
+    const existing = await this.prisma.membership.findFirst({
+      where: {
+        id: membershipId,
+        restaurantId: tenant.restaurantId,
+      },
+      select: {
+        id: true,
+        userId: true,
+        role: true,
+        status: true,
+      },
+    });
+
+    if (!existing || existing.status === MembershipStatus.REMOVED) {
+      throw new NotFoundException('Membership not found in this restaurant');
+    }
+
+    if (existing.userId === actorUserId) {
+      throw new BadRequestException('You cannot remove your own membership');
+    }
+
+    if (
+      existing.role === TenantRole.OWNER &&
+      tenant.tenantRole !== TenantRole.OWNER
+    ) {
+      throw new ForbiddenException(
+        'Only an OWNER can remove an OWNER membership',
+      );
+    }
+
+    if (
+      existing.role === TenantRole.OWNER &&
+      existing.status === MembershipStatus.ACTIVE
+    ) {
+      const activeOwners = await this.prisma.membership.count({
+        where: {
+          restaurantId: tenant.restaurantId,
+          role: TenantRole.OWNER,
+          status: MembershipStatus.ACTIVE,
+        },
+      });
+      if (activeOwners <= 1) {
+        throw new BadRequestException(
+          'Restaurant must retain at least one active OWNER',
+        );
+      }
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.membership.update({
+        where: { id: existing.id },
+        data: { status: MembershipStatus.REMOVED },
+      });
+
+      await tx.branchMembership.updateMany({
+        where: {
+          membershipId: existing.id,
+          restaurantId: tenant.restaurantId,
+        },
+        data: { isActive: false },
+      });
+
+      await this.auditService.record(
+        {
+          restaurantId: tenant.restaurantId,
+          actorUserId,
+          action: 'MEMBERSHIP_REMOVED',
+          entityType: 'Membership',
+          entityId: existing.id,
+          metadata: {
+            removedUserId: existing.userId,
+            previousRole: existing.role,
+          },
+          ipAddress,
+        },
+        tx,
+      );
     });
   }
 

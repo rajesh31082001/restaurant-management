@@ -94,6 +94,38 @@ export class TenantAccessGuard implements CanActivate {
       throw new ForbiddenException('Restaurant context is required');
     }
 
+    if (user.isPlatformAdmin) {
+      const restaurant = await this.prisma.restaurant.findUnique({
+        where: { id: resolvedRestaurantId },
+        select: { id: true },
+      });
+      if (!restaurant) {
+        throw new NotFoundException('Restaurant not found');
+      }
+
+      const platformPermissions = resolveEffectivePermissions(
+        TenantRole.OWNER,
+        null,
+      );
+      const hasAllPermissions = requiredPermissions.every((permission) =>
+        platformPermissions.has(permission),
+      );
+      if (!hasAllPermissions) {
+        throw new ForbiddenException('Insufficient permissions');
+      }
+
+      request.tenantContext = {
+        restaurantId: resolvedRestaurantId,
+        ...(rawBranchId ? { branchId: rawBranchId } : {}),
+        membershipId: 'PLATFORM_ADMIN',
+        tenantRole: TenantRole.OWNER,
+        branchRole: null,
+        permissions: platformPermissions,
+      };
+
+      return true;
+    }
+
     const shouldLoadActiveBranchMemberships =
       Boolean(rawBranchId) || Boolean(scopeOptions?.allowBranchScopedAccess);
 

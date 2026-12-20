@@ -432,5 +432,93 @@ describe('Phase 2 Auth & Multi-Tenancy (e2e)', () => {
       .send({ status: RestaurantStatus.ACTIVE })
       .expect(200);
     expect(statusRes.body.status).toBe(RestaurantStatus.ACTIVE);
+
+    // Top Admin can list ALL restaurants and inspect branches across any restaurant
+    const adminRestaurants = await request(app.getHttpServer())
+      .get('/api/v1/restaurants')
+      .set('Authorization', `Bearer ${platformAdminToken}`)
+      .expect(200);
+    const adminRestIds = adminRestaurants.body.map(
+      (r: { restaurant: { id: string } }) => r.restaurant.id,
+    );
+    expect(adminRestIds).toContain(restaurantAId);
+    expect(adminRestIds).toContain(restaurantBId);
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/restaurants/${restaurantAId}/branches`)
+      .set('Authorization', `Bearer ${platformAdminToken}`)
+      .expect(200);
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/restaurants/${restaurantBId}/branches`)
+      .set('Authorization', `Bearer ${platformAdminToken}`)
+      .expect(200);
+
+    // Restaurant B Owner can create another branch in Restaurant B, NOT in Restaurant A
+    const createdBranchB2 = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantBId}/branches`)
+      .set('Authorization', `Bearer ${ownerBToken}`)
+      .send({ name: 'Second Branch', code: 'BR-TWO' })
+      .expect(201);
+    expect(createdBranchB2.body.restaurantId).toBe(restaurantBId);
+
+    await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/branches`)
+      .set('Authorization', `Bearer ${ownerBToken}`)
+      .send({ name: 'Hijack Branch', code: 'HJK' })
+      .expect(403);
+
+    // Non-platform owner cannot use Top Admin restaurant+owner provisioning
+    const newOwnerEmail = `p2-provisioned-owner-${runId}@example.com`;
+    await request(app.getHttpServer())
+      .post('/api/v1/platform/restaurants')
+      .set('Authorization', `Bearer ${ownerBToken}`)
+      .send({
+        restaurantName: 'Blocked Provision',
+        ownerName: 'Blocked Owner',
+        ownerEmail: newOwnerEmail,
+        ownerPassword: 'OwnerPass#123',
+      })
+      .expect(403);
+
+    // Top Admin can provision a brand new restaurant + initial branch + Owner credential
+    const provisioned = await request(app.getHttpServer())
+      .post('/api/v1/platform/restaurants')
+      .set('Authorization', `Bearer ${platformAdminToken}`)
+      .send({
+        restaurantName: `Provisioned Bistro ${runId}`,
+        branchName: 'City Center',
+        branchCode: 'CC01',
+        upiVpa: 'bistro@okaxis',
+        ownerName: 'Provisioned Owner',
+        ownerEmail: newOwnerEmail,
+        ownerPassword: 'OwnerPass#123',
+      })
+      .expect(201);
+
+    createdUserIds.push(provisioned.body.owner.id);
+    createdRestaurantIds.push(provisioned.body.restaurant.id);
+    expect(provisioned.body.owner.passwordHash).toBeUndefined();
+    expect(provisioned.body.branch.code).toBe('CC01');
+
+    // Newly provisioned owner signs in cleanly, sees only their restaurant, and cannot access Restaurant A
+    const newOwnerLogin = await request(app.getHttpServer())
+      .post('/api/v1/auth/login')
+      .send({ email: newOwnerEmail, password: 'OwnerPass#123' })
+      .expect(200);
+
+    const newOwnerRestaurants = await request(app.getHttpServer())
+      .get('/api/v1/restaurants')
+      .set('Authorization', `Bearer ${newOwnerLogin.body.tokens.accessToken}`)
+      .expect(200);
+    expect(newOwnerRestaurants.body).toHaveLength(1);
+    expect(newOwnerRestaurants.body[0].restaurant.id).toBe(
+      provisioned.body.restaurant.id,
+    );
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/restaurants/${restaurantAId}/branches`)
+      .set('Authorization', `Bearer ${newOwnerLogin.body.tokens.accessToken}`)
+      .expect(403);
   });
 });

@@ -14,12 +14,18 @@
     "lint:api": "npm run lint --workspace=@restro/api",
     "format:api": "npm run format --workspace=@restro/api",
     "dev:customer": "npm run dev --workspace=@restro/customer-web",
+    "dev:customer:https": "npm run dev:https --workspace=@restro/customer-web",
     "build:customer": "npm run build --workspace=@restro/customer-web",
     "test:customer": "npm run test --workspace=@restro/customer-web",
     "lint:customer": "npm run lint --workspace=@restro/customer-web",
     "dev:admin": "npm run dev --workspace=@restro/admin-web",
+    "dev:admin:https": "npm run dev:https --workspace=@restro/admin-web",
     "build:admin": "npm run build --workspace=@restro/admin-web",
     "test:admin": "npm run test --workspace=@restro/admin-web",
-    "lint:admin": "npm run lint --workspace=@restro/admin-web"
+    "lint:admin": "npm run lint --workspace=@restro/admin-web",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

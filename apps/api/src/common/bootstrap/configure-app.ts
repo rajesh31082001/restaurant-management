@@ -12,9 +12,15 @@ export function configureApp(app: NestExpressApplication): void {
   const config = app.get(ConfigService);
 
   app.set('trust proxy', 1);
+  app.disable('x-powered-by');
   app.enableShutdownHooks();
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      frameguard: { action: 'deny' },
+      referrerPolicy: { policy: 'no-referrer' },
+    }),
+  );
 
   app.setGlobalPrefix('api/v1');
 

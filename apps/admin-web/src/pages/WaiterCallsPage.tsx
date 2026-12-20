@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { BellRing, Check, CheckCheck } from 'lucide-react';
+import { BellRing, Check, CheckCheck, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { OrderComposerDialog } from '@/features/orders/OrderComposerDialog';
 import { useAdminBranch } from '@/hooks/useAdminBranch';
 import { hasPermission } from '@/lib/permissions';
 import { formatTimeAgo } from '@/lib/utils';
@@ -14,8 +15,13 @@ export function WaiterCallsPage() {
   const queryClient = useQueryClient();
   const { selectedBranchId, permissions } = useAdminBranch();
   const canManage = hasPermission(permissions, 'table:manage');
+  const canCreateOrder = hasPermission(permissions, 'order:create');
 
   const [filter, setFilter] = useState<'ALL' | WaiterCallStatus>('ALL');
+  const [orderTarget, setOrderTarget] = useState<{
+    id: string;
+    tableNumber: string;
+  } | null>(null);
 
   const callsQuery = useQuery({
     queryKey: ['branch', selectedBranchId, 'waiter-calls', filter],
@@ -113,9 +119,24 @@ export function WaiterCallsPage() {
                   </div>
                 </div>
 
-                {canManage && call.status !== 'RESOLVED' && (
-                  <div className="flex items-center gap-2">
-                    {call.status === 'OPEN' && (
+                {call.status !== 'RESOLVED' && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {canCreateOrder && (
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        onClick={() =>
+                          setOrderTarget({
+                            id: call.tableId,
+                            tableNumber: call.table.tableNumber,
+                          })
+                        }
+                      >
+                        <PlusCircle className="h-3.5 w-3.5" />
+                        Take Order
+                      </Button>
+                    )}
+                    {canManage && call.status === 'OPEN' && (
                       <Button
                         size="sm"
                         variant="outline"
@@ -126,21 +147,33 @@ export function WaiterCallsPage() {
                         Acknowledge
                       </Button>
                     )}
-                    <Button
-                      size="sm"
-                      variant="success"
-                      disabled={resolveMutation.isPending}
-                      onClick={() => resolveMutation.mutate(call.id)}
-                    >
-                      <CheckCheck className="h-3.5 w-3.5" />
-                      Resolve
-                    </Button>
+                    {canManage && (
+                      <Button
+                        size="sm"
+                        variant="success"
+                        disabled={resolveMutation.isPending}
+                        onClick={() => resolveMutation.mutate(call.id)}
+                      >
+                        <CheckCheck className="h-3.5 w-3.5" />
+                        Resolve
+                      </Button>
+                    )}
                   </div>
                 )}
               </CardContent>
             </Card>
           ))}
         </div>
+      )}
+
+      {orderTarget && (
+        <OrderComposerDialog
+          open={Boolean(orderTarget)}
+          onClose={() => setOrderTarget(null)}
+          branchId={selectedBranchId}
+          tableId={orderTarget.id}
+          tableNumber={orderTarget.tableNumber}
+        />
       )}
     </div>
   );

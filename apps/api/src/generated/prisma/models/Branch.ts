@@ -20,8 +20,24 @@ export type BranchModel = runtime.Types.Result.DefaultSelection<Prisma.$BranchPa
 
 export type AggregateBranch = {
   _count: BranchCountAggregateOutputType | null
+  _avg: BranchAvgAggregateOutputType | null
+  _sum: BranchSumAggregateOutputType | null
   _min: BranchMinAggregateOutputType | null
   _max: BranchMaxAggregateOutputType | null
+}
+
+export type BranchAvgAggregateOutputType = {
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  dineInMaxDistanceMeters: number | null
+  deliveryMaxDistanceKm: runtime.Decimal | null
+}
+
+export type BranchSumAggregateOutputType = {
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  dineInMaxDistanceMeters: number | null
+  deliveryMaxDistanceKm: runtime.Decimal | null
 }
 
 export type BranchMinAggregateOutputType = {
@@ -41,6 +57,12 @@ export type BranchMinAggregateOutputType = {
   gstin: string | null
   upiVpa: string | null
   upiPayeeName: string | null
+  googleReviewUrl: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  dineInMaxDistanceMeters: number | null
+  deliveryMaxDistanceKm: runtime.Decimal | null
+  allowDeliveryOrders: boolean | null
   status: $Enums.BranchStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -63,6 +85,12 @@ export type BranchMaxAggregateOutputType = {
   gstin: string | null
   upiVpa: string | null
   upiPayeeName: string | null
+  googleReviewUrl: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  dineInMaxDistanceMeters: number | null
+  deliveryMaxDistanceKm: runtime.Decimal | null
+  allowDeliveryOrders: boolean | null
   status: $Enums.BranchStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -85,12 +113,32 @@ export type BranchCountAggregateOutputType = {
   gstin: number
   upiVpa: number
   upiPayeeName: number
+  googleReviewUrl: number
+  latitude: number
+  longitude: number
+  dineInMaxDistanceMeters: number
+  deliveryMaxDistanceKm: number
+  allowDeliveryOrders: number
   status: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type BranchAvgAggregateInputType = {
+  latitude?: true
+  longitude?: true
+  dineInMaxDistanceMeters?: true
+  deliveryMaxDistanceKm?: true
+}
+
+export type BranchSumAggregateInputType = {
+  latitude?: true
+  longitude?: true
+  dineInMaxDistanceMeters?: true
+  deliveryMaxDistanceKm?: true
+}
 
 export type BranchMinAggregateInputType = {
   id?: true
@@ -109,6 +157,12 @@ export type BranchMinAggregateInputType = {
   gstin?: true
   upiVpa?: true
   upiPayeeName?: true
+  googleReviewUrl?: true
+  latitude?: true
+  longitude?: true
+  dineInMaxDistanceMeters?: true
+  deliveryMaxDistanceKm?: true
+  allowDeliveryOrders?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -131,6 +185,12 @@ export type BranchMaxAggregateInputType = {
   gstin?: true
   upiVpa?: true
   upiPayeeName?: true
+  googleReviewUrl?: true
+  latitude?: true
+  longitude?: true
+  dineInMaxDistanceMeters?: true
+  deliveryMaxDistanceKm?: true
+  allowDeliveryOrders?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -153,6 +213,12 @@ export type BranchCountAggregateInputType = {
   gstin?: true
   upiVpa?: true
   upiPayeeName?: true
+  googleReviewUrl?: true
+  latitude?: true
+  longitude?: true
+  dineInMaxDistanceMeters?: true
+  deliveryMaxDistanceKm?: true
+  allowDeliveryOrders?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -197,6 +263,18 @@ export type BranchAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: BranchAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: BranchSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: BranchMinAggregateInputType
@@ -227,6 +305,8 @@ export type BranchGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: BranchCountAggregateInputType | true
+  _avg?: BranchAvgAggregateInputType
+  _sum?: BranchSumAggregateInputType
   _min?: BranchMinAggregateInputType
   _max?: BranchMaxAggregateInputType
 }
@@ -248,10 +328,18 @@ export type BranchGroupByOutputType = {
   gstin: string | null
   upiVpa: string | null
   upiPayeeName: string | null
+  googleReviewUrl: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  dineInMaxDistanceMeters: number
+  deliveryMaxDistanceKm: runtime.Decimal
+  allowDeliveryOrders: boolean
   status: $Enums.BranchStatus
   createdAt: Date
   updatedAt: Date
   _count: BranchCountAggregateOutputType | null
+  _avg: BranchAvgAggregateOutputType | null
+  _sum: BranchSumAggregateOutputType | null
   _min: BranchMinAggregateOutputType | null
   _max: BranchMaxAggregateOutputType | null
 }
@@ -291,6 +379,12 @@ export type BranchWhereInput = {
   gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiVpa?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiPayeeName?: Prisma.StringNullableFilter<"Branch"> | string | null
+  googleReviewUrl?: Prisma.StringNullableFilter<"Branch"> | string | null
+  latitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFilter<"Branch"> | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFilter<"Branch"> | boolean
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
@@ -316,6 +410,7 @@ export type BranchWhereInput = {
   stockMovements?: Prisma.StockMovementListRelationFilter
   dailySalesSummaries?: Prisma.DailySalesSummaryListRelationFilter
   reportExportLogs?: Prisma.ReportExportLogListRelationFilter
+  customerFeedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }
 
 export type BranchOrderByWithRelationInput = {
@@ -335,6 +430,12 @@ export type BranchOrderByWithRelationInput = {
   gstin?: Prisma.SortOrderInput | Prisma.SortOrder
   upiVpa?: Prisma.SortOrderInput | Prisma.SortOrder
   upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleReviewUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
+  allowDeliveryOrders?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -360,6 +461,7 @@ export type BranchOrderByWithRelationInput = {
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   dailySalesSummaries?: Prisma.DailySalesSummaryOrderByRelationAggregateInput
   reportExportLogs?: Prisma.ReportExportLogOrderByRelationAggregateInput
+  customerFeedbacks?: Prisma.CustomerFeedbackOrderByRelationAggregateInput
 }
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -384,6 +486,12 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiVpa?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiPayeeName?: Prisma.StringNullableFilter<"Branch"> | string | null
+  googleReviewUrl?: Prisma.StringNullableFilter<"Branch"> | string | null
+  latitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFilter<"Branch"> | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFilter<"Branch"> | boolean
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
@@ -409,6 +517,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   stockMovements?: Prisma.StockMovementListRelationFilter
   dailySalesSummaries?: Prisma.DailySalesSummaryListRelationFilter
   reportExportLogs?: Prisma.ReportExportLogListRelationFilter
+  customerFeedbacks?: Prisma.CustomerFeedbackListRelationFilter
 }, "id" | "restaurantId_code" | "id_restaurantId">
 
 export type BranchOrderByWithAggregationInput = {
@@ -428,12 +537,20 @@ export type BranchOrderByWithAggregationInput = {
   gstin?: Prisma.SortOrderInput | Prisma.SortOrder
   upiVpa?: Prisma.SortOrderInput | Prisma.SortOrder
   upiPayeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  googleReviewUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
+  allowDeliveryOrders?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BranchCountOrderByAggregateInput
+  _avg?: Prisma.BranchAvgOrderByAggregateInput
   _max?: Prisma.BranchMaxOrderByAggregateInput
   _min?: Prisma.BranchMinOrderByAggregateInput
+  _sum?: Prisma.BranchSumOrderByAggregateInput
 }
 
 export type BranchScalarWhereWithAggregatesInput = {
@@ -456,6 +573,12 @@ export type BranchScalarWhereWithAggregatesInput = {
   gstin?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   upiVpa?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   upiPayeeName?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  googleReviewUrl?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  latitude?: Prisma.DecimalNullableWithAggregatesFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableWithAggregatesFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntWithAggregatesFilter<"Branch"> | number
+  deliveryMaxDistanceKm?: Prisma.DecimalWithAggregatesFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
   status?: Prisma.EnumBranchStatusWithAggregatesFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
@@ -477,6 +600,12 @@ export type BranchCreateInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -502,6 +631,7 @@ export type BranchCreateInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateInput = {
@@ -521,6 +651,12 @@ export type BranchUncheckedCreateInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -545,6 +681,7 @@ export type BranchUncheckedCreateInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUpdateInput = {
@@ -563,6 +700,12 @@ export type BranchUpdateInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -588,6 +731,7 @@ export type BranchUpdateInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateInput = {
@@ -607,6 +751,12 @@ export type BranchUncheckedUpdateInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +781,7 @@ export type BranchUncheckedUpdateInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyInput = {
@@ -650,6 +801,12 @@ export type BranchCreateManyInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -671,6 +828,12 @@ export type BranchUpdateManyMutationInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -693,6 +856,12 @@ export type BranchUncheckedUpdateManyInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -735,9 +904,22 @@ export type BranchCountOrderByAggregateInput = {
   gstin?: Prisma.SortOrder
   upiVpa?: Prisma.SortOrder
   upiPayeeName?: Prisma.SortOrder
+  googleReviewUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
+  allowDeliveryOrders?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BranchAvgOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
 }
 
 export type BranchMaxOrderByAggregateInput = {
@@ -757,6 +939,12 @@ export type BranchMaxOrderByAggregateInput = {
   gstin?: Prisma.SortOrder
   upiVpa?: Prisma.SortOrder
   upiPayeeName?: Prisma.SortOrder
+  googleReviewUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
+  allowDeliveryOrders?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -779,9 +967,22 @@ export type BranchMinOrderByAggregateInput = {
   gstin?: Prisma.SortOrder
   upiVpa?: Prisma.SortOrder
   upiPayeeName?: Prisma.SortOrder
+  googleReviewUrl?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
+  allowDeliveryOrders?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BranchSumOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  dineInMaxDistanceMeters?: Prisma.SortOrder
+  deliveryMaxDistanceKm?: Prisma.SortOrder
 }
 
 export type BranchScalarRelationFilter = {
@@ -834,6 +1035,34 @@ export type BranchUncheckedUpdateManyWithoutRestaurantNestedInput = {
   update?: Prisma.BranchUpdateWithWhereUniqueWithoutRestaurantInput | Prisma.BranchUpdateWithWhereUniqueWithoutRestaurantInput[]
   updateMany?: Prisma.BranchUpdateManyWithWhereWithoutRestaurantInput | Prisma.BranchUpdateManyWithWhereWithoutRestaurantInput[]
   deleteMany?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type EnumBranchStatusFieldUpdateOperationsInput = {
@@ -1144,6 +1373,20 @@ export type BranchUpdateOneWithoutReportExportLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutReportExportLogsInput, Prisma.BranchUpdateWithoutReportExportLogsInput>, Prisma.BranchUncheckedUpdateWithoutReportExportLogsInput>
 }
 
+export type BranchCreateNestedOneWithoutCustomerFeedbacksInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedCreateWithoutCustomerFeedbacksInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCustomerFeedbacksInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutCustomerFeedbacksNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedCreateWithoutCustomerFeedbacksInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCustomerFeedbacksInput
+  upsert?: Prisma.BranchUpsertWithoutCustomerFeedbacksInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutCustomerFeedbacksInput, Prisma.BranchUpdateWithoutCustomerFeedbacksInput>, Prisma.BranchUncheckedUpdateWithoutCustomerFeedbacksInput>
+}
+
 export type BranchCreateWithoutRestaurantInput = {
   id?: string
   name: string
@@ -1160,6 +1403,12 @@ export type BranchCreateWithoutRestaurantInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1184,6 +1433,7 @@ export type BranchCreateWithoutRestaurantInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRestaurantInput = {
@@ -1202,6 +1452,12 @@ export type BranchUncheckedCreateWithoutRestaurantInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1226,6 +1482,7 @@ export type BranchUncheckedCreateWithoutRestaurantInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRestaurantInput = {
@@ -1274,6 +1531,12 @@ export type BranchScalarWhereInput = {
   gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiVpa?: Prisma.StringNullableFilter<"Branch"> | string | null
   upiPayeeName?: Prisma.StringNullableFilter<"Branch"> | string | null
+  googleReviewUrl?: Prisma.StringNullableFilter<"Branch"> | string | null
+  latitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFilter<"Branch"> | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFilter<"Branch"> | boolean
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
@@ -1295,6 +1558,12 @@ export type BranchCreateWithoutBranchMembershipsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1319,6 +1588,7 @@ export type BranchCreateWithoutBranchMembershipsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutBranchMembershipsInput = {
@@ -1338,6 +1608,12 @@ export type BranchUncheckedCreateWithoutBranchMembershipsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1361,6 +1637,7 @@ export type BranchUncheckedCreateWithoutBranchMembershipsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutBranchMembershipsInput = {
@@ -1395,6 +1672,12 @@ export type BranchUpdateWithoutBranchMembershipsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1419,6 +1702,7 @@ export type BranchUpdateWithoutBranchMembershipsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutBranchMembershipsInput = {
@@ -1438,6 +1722,12 @@ export type BranchUncheckedUpdateWithoutBranchMembershipsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1461,6 +1751,7 @@ export type BranchUncheckedUpdateWithoutBranchMembershipsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOperatingHoursInput = {
@@ -1479,6 +1770,12 @@ export type BranchCreateWithoutOperatingHoursInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1503,6 +1800,7 @@ export type BranchCreateWithoutOperatingHoursInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOperatingHoursInput = {
@@ -1522,6 +1820,12 @@ export type BranchUncheckedCreateWithoutOperatingHoursInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1545,6 +1849,7 @@ export type BranchUncheckedCreateWithoutOperatingHoursInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOperatingHoursInput = {
@@ -1579,6 +1884,12 @@ export type BranchUpdateWithoutOperatingHoursInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1603,6 +1914,7 @@ export type BranchUpdateWithoutOperatingHoursInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOperatingHoursInput = {
@@ -1622,6 +1934,12 @@ export type BranchUncheckedUpdateWithoutOperatingHoursInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1645,6 +1963,7 @@ export type BranchUncheckedUpdateWithoutOperatingHoursInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutInvitationBranchesInput = {
@@ -1663,6 +1982,12 @@ export type BranchCreateWithoutInvitationBranchesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1687,6 +2012,7 @@ export type BranchCreateWithoutInvitationBranchesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutInvitationBranchesInput = {
@@ -1706,6 +2032,12 @@ export type BranchUncheckedCreateWithoutInvitationBranchesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1729,6 +2061,7 @@ export type BranchUncheckedCreateWithoutInvitationBranchesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutInvitationBranchesInput = {
@@ -1763,6 +2096,12 @@ export type BranchUpdateWithoutInvitationBranchesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1787,6 +2126,7 @@ export type BranchUpdateWithoutInvitationBranchesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutInvitationBranchesInput = {
@@ -1806,6 +2146,12 @@ export type BranchUncheckedUpdateWithoutInvitationBranchesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1829,6 +2175,7 @@ export type BranchUncheckedUpdateWithoutInvitationBranchesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutMenuAvailabilitiesInput = {
@@ -1847,6 +2194,12 @@ export type BranchCreateWithoutMenuAvailabilitiesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1871,6 +2224,7 @@ export type BranchCreateWithoutMenuAvailabilitiesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutMenuAvailabilitiesInput = {
@@ -1890,6 +2244,12 @@ export type BranchUncheckedCreateWithoutMenuAvailabilitiesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1913,6 +2273,7 @@ export type BranchUncheckedCreateWithoutMenuAvailabilitiesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutMenuAvailabilitiesInput = {
@@ -1947,6 +2308,12 @@ export type BranchUpdateWithoutMenuAvailabilitiesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1971,6 +2338,7 @@ export type BranchUpdateWithoutMenuAvailabilitiesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutMenuAvailabilitiesInput = {
@@ -1990,6 +2358,12 @@ export type BranchUncheckedUpdateWithoutMenuAvailabilitiesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2013,6 +2387,7 @@ export type BranchUncheckedUpdateWithoutMenuAvailabilitiesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTablesInput = {
@@ -2031,6 +2406,12 @@ export type BranchCreateWithoutTablesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2055,6 +2436,7 @@ export type BranchCreateWithoutTablesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTablesInput = {
@@ -2074,6 +2456,12 @@ export type BranchUncheckedCreateWithoutTablesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2097,6 +2485,7 @@ export type BranchUncheckedCreateWithoutTablesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTablesInput = {
@@ -2131,6 +2520,12 @@ export type BranchUpdateWithoutTablesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2155,6 +2550,7 @@ export type BranchUpdateWithoutTablesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTablesInput = {
@@ -2174,6 +2570,12 @@ export type BranchUncheckedUpdateWithoutTablesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2197,6 +2599,7 @@ export type BranchUncheckedUpdateWithoutTablesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOrdersInput = {
@@ -2215,6 +2618,12 @@ export type BranchCreateWithoutOrdersInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2239,6 +2648,7 @@ export type BranchCreateWithoutOrdersInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOrdersInput = {
@@ -2258,6 +2668,12 @@ export type BranchUncheckedCreateWithoutOrdersInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2281,6 +2697,7 @@ export type BranchUncheckedCreateWithoutOrdersInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOrdersInput = {
@@ -2315,6 +2732,12 @@ export type BranchUpdateWithoutOrdersInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2339,6 +2762,7 @@ export type BranchUpdateWithoutOrdersInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOrdersInput = {
@@ -2358,6 +2782,12 @@ export type BranchUncheckedUpdateWithoutOrdersInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2381,6 +2811,7 @@ export type BranchUncheckedUpdateWithoutOrdersInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutWaiterCallsInput = {
@@ -2399,6 +2830,12 @@ export type BranchCreateWithoutWaiterCallsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2423,6 +2860,7 @@ export type BranchCreateWithoutWaiterCallsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutWaiterCallsInput = {
@@ -2442,6 +2880,12 @@ export type BranchUncheckedCreateWithoutWaiterCallsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2465,6 +2909,7 @@ export type BranchUncheckedCreateWithoutWaiterCallsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutWaiterCallsInput = {
@@ -2499,6 +2944,12 @@ export type BranchUpdateWithoutWaiterCallsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2523,6 +2974,7 @@ export type BranchUpdateWithoutWaiterCallsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutWaiterCallsInput = {
@@ -2542,6 +2994,12 @@ export type BranchUncheckedUpdateWithoutWaiterCallsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2565,6 +3023,7 @@ export type BranchUncheckedUpdateWithoutWaiterCallsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutKitchenStationsInput = {
@@ -2583,6 +3042,12 @@ export type BranchCreateWithoutKitchenStationsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2607,6 +3072,7 @@ export type BranchCreateWithoutKitchenStationsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutKitchenStationsInput = {
@@ -2626,6 +3092,12 @@ export type BranchUncheckedCreateWithoutKitchenStationsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2649,6 +3121,7 @@ export type BranchUncheckedCreateWithoutKitchenStationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutKitchenStationsInput = {
@@ -2683,6 +3156,12 @@ export type BranchUpdateWithoutKitchenStationsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2707,6 +3186,7 @@ export type BranchUpdateWithoutKitchenStationsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutKitchenStationsInput = {
@@ -2726,6 +3206,12 @@ export type BranchUncheckedUpdateWithoutKitchenStationsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2749,6 +3235,7 @@ export type BranchUncheckedUpdateWithoutKitchenStationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutKitchenTicketsInput = {
@@ -2767,6 +3254,12 @@ export type BranchCreateWithoutKitchenTicketsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2791,6 +3284,7 @@ export type BranchCreateWithoutKitchenTicketsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutKitchenTicketsInput = {
@@ -2810,6 +3304,12 @@ export type BranchUncheckedCreateWithoutKitchenTicketsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2833,6 +3333,7 @@ export type BranchUncheckedCreateWithoutKitchenTicketsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutKitchenTicketsInput = {
@@ -2867,6 +3368,12 @@ export type BranchUpdateWithoutKitchenTicketsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2891,6 +3398,7 @@ export type BranchUpdateWithoutKitchenTicketsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutKitchenTicketsInput = {
@@ -2910,6 +3418,12 @@ export type BranchUncheckedUpdateWithoutKitchenTicketsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2933,6 +3447,7 @@ export type BranchUncheckedUpdateWithoutKitchenTicketsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTaxRatesInput = {
@@ -2951,6 +3466,12 @@ export type BranchCreateWithoutTaxRatesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2975,6 +3496,7 @@ export type BranchCreateWithoutTaxRatesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTaxRatesInput = {
@@ -2994,6 +3516,12 @@ export type BranchUncheckedCreateWithoutTaxRatesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3017,6 +3545,7 @@ export type BranchUncheckedCreateWithoutTaxRatesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTaxRatesInput = {
@@ -3051,6 +3580,12 @@ export type BranchUpdateWithoutTaxRatesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3075,6 +3610,7 @@ export type BranchUpdateWithoutTaxRatesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTaxRatesInput = {
@@ -3094,6 +3630,12 @@ export type BranchUncheckedUpdateWithoutTaxRatesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3117,6 +3659,7 @@ export type BranchUncheckedUpdateWithoutTaxRatesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutInvoicesInput = {
@@ -3135,6 +3678,12 @@ export type BranchCreateWithoutInvoicesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3159,6 +3708,7 @@ export type BranchCreateWithoutInvoicesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutInvoicesInput = {
@@ -3178,6 +3728,12 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3201,6 +3757,7 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutInvoicesInput = {
@@ -3235,6 +3792,12 @@ export type BranchUpdateWithoutInvoicesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3259,6 +3822,7 @@ export type BranchUpdateWithoutInvoicesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutInvoicesInput = {
@@ -3278,6 +3842,12 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3301,6 +3871,7 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPaymentsInput = {
@@ -3319,6 +3890,12 @@ export type BranchCreateWithoutPaymentsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3343,6 +3920,7 @@ export type BranchCreateWithoutPaymentsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPaymentsInput = {
@@ -3362,6 +3940,12 @@ export type BranchUncheckedCreateWithoutPaymentsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3385,6 +3969,7 @@ export type BranchUncheckedCreateWithoutPaymentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPaymentsInput = {
@@ -3419,6 +4004,12 @@ export type BranchUpdateWithoutPaymentsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3443,6 +4034,7 @@ export type BranchUpdateWithoutPaymentsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPaymentsInput = {
@@ -3462,6 +4054,12 @@ export type BranchUncheckedUpdateWithoutPaymentsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3485,6 +4083,7 @@ export type BranchUncheckedUpdateWithoutPaymentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutRefundsInput = {
@@ -3503,6 +4102,12 @@ export type BranchCreateWithoutRefundsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3527,6 +4132,7 @@ export type BranchCreateWithoutRefundsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRefundsInput = {
@@ -3546,6 +4152,12 @@ export type BranchUncheckedCreateWithoutRefundsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3569,6 +4181,7 @@ export type BranchUncheckedCreateWithoutRefundsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRefundsInput = {
@@ -3603,6 +4216,12 @@ export type BranchUpdateWithoutRefundsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3627,6 +4246,7 @@ export type BranchUpdateWithoutRefundsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRefundsInput = {
@@ -3646,6 +4266,12 @@ export type BranchUncheckedUpdateWithoutRefundsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3669,6 +4295,7 @@ export type BranchUncheckedUpdateWithoutRefundsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutNotificationTemplatesInput = {
@@ -3687,6 +4314,12 @@ export type BranchCreateWithoutNotificationTemplatesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3711,6 +4344,7 @@ export type BranchCreateWithoutNotificationTemplatesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutNotificationTemplatesInput = {
@@ -3730,6 +4364,12 @@ export type BranchUncheckedCreateWithoutNotificationTemplatesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3753,6 +4393,7 @@ export type BranchUncheckedCreateWithoutNotificationTemplatesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutNotificationTemplatesInput = {
@@ -3787,6 +4428,12 @@ export type BranchUpdateWithoutNotificationTemplatesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3811,6 +4458,7 @@ export type BranchUpdateWithoutNotificationTemplatesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutNotificationTemplatesInput = {
@@ -3830,6 +4478,12 @@ export type BranchUncheckedUpdateWithoutNotificationTemplatesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3853,6 +4507,7 @@ export type BranchUncheckedUpdateWithoutNotificationTemplatesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutNotificationPreferencesInput = {
@@ -3871,6 +4526,12 @@ export type BranchCreateWithoutNotificationPreferencesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3895,6 +4556,7 @@ export type BranchCreateWithoutNotificationPreferencesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutNotificationPreferencesInput = {
@@ -3914,6 +4576,12 @@ export type BranchUncheckedCreateWithoutNotificationPreferencesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3937,6 +4605,7 @@ export type BranchUncheckedCreateWithoutNotificationPreferencesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutNotificationPreferencesInput = {
@@ -3971,6 +4640,12 @@ export type BranchUpdateWithoutNotificationPreferencesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3995,6 +4670,7 @@ export type BranchUpdateWithoutNotificationPreferencesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutNotificationPreferencesInput = {
@@ -4014,6 +4690,12 @@ export type BranchUncheckedUpdateWithoutNotificationPreferencesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4037,6 +4719,7 @@ export type BranchUncheckedUpdateWithoutNotificationPreferencesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutNotificationLogsInput = {
@@ -4055,6 +4738,12 @@ export type BranchCreateWithoutNotificationLogsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4079,6 +4768,7 @@ export type BranchCreateWithoutNotificationLogsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutNotificationLogsInput = {
@@ -4098,6 +4788,12 @@ export type BranchUncheckedCreateWithoutNotificationLogsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4121,6 +4817,7 @@ export type BranchUncheckedCreateWithoutNotificationLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutNotificationLogsInput = {
@@ -4155,6 +4852,12 @@ export type BranchUpdateWithoutNotificationLogsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4179,6 +4882,7 @@ export type BranchUpdateWithoutNotificationLogsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutNotificationLogsInput = {
@@ -4198,6 +4902,12 @@ export type BranchUncheckedUpdateWithoutNotificationLogsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4221,6 +4931,7 @@ export type BranchUncheckedUpdateWithoutNotificationLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutInventoryStocksInput = {
@@ -4239,6 +4950,12 @@ export type BranchCreateWithoutInventoryStocksInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4263,6 +4980,7 @@ export type BranchCreateWithoutInventoryStocksInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutInventoryStocksInput = {
@@ -4282,6 +5000,12 @@ export type BranchUncheckedCreateWithoutInventoryStocksInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4305,6 +5029,7 @@ export type BranchUncheckedCreateWithoutInventoryStocksInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutInventoryStocksInput = {
@@ -4339,6 +5064,12 @@ export type BranchUpdateWithoutInventoryStocksInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4363,6 +5094,7 @@ export type BranchUpdateWithoutInventoryStocksInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutInventoryStocksInput = {
@@ -4382,6 +5114,12 @@ export type BranchUncheckedUpdateWithoutInventoryStocksInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4405,6 +5143,7 @@ export type BranchUncheckedUpdateWithoutInventoryStocksInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPurchaseOrdersInput = {
@@ -4423,6 +5162,12 @@ export type BranchCreateWithoutPurchaseOrdersInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4447,6 +5192,7 @@ export type BranchCreateWithoutPurchaseOrdersInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -4466,6 +5212,12 @@ export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4489,6 +5241,7 @@ export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -4523,6 +5276,12 @@ export type BranchUpdateWithoutPurchaseOrdersInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4547,6 +5306,7 @@ export type BranchUpdateWithoutPurchaseOrdersInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -4566,6 +5326,12 @@ export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4589,6 +5355,7 @@ export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutStockMovementsInput = {
@@ -4607,6 +5374,12 @@ export type BranchCreateWithoutStockMovementsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4631,6 +5404,7 @@ export type BranchCreateWithoutStockMovementsInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutStockMovementsInput = {
@@ -4650,6 +5424,12 @@ export type BranchUncheckedCreateWithoutStockMovementsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4673,6 +5453,7 @@ export type BranchUncheckedCreateWithoutStockMovementsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutStockMovementsInput = {
@@ -4707,6 +5488,12 @@ export type BranchUpdateWithoutStockMovementsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4731,6 +5518,7 @@ export type BranchUpdateWithoutStockMovementsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutStockMovementsInput = {
@@ -4750,6 +5538,12 @@ export type BranchUncheckedUpdateWithoutStockMovementsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4773,6 +5567,7 @@ export type BranchUncheckedUpdateWithoutStockMovementsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutDailySalesSummariesInput = {
@@ -4791,6 +5586,12 @@ export type BranchCreateWithoutDailySalesSummariesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4815,6 +5616,7 @@ export type BranchCreateWithoutDailySalesSummariesInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutDailySalesSummariesInput = {
@@ -4834,6 +5636,12 @@ export type BranchUncheckedCreateWithoutDailySalesSummariesInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4857,6 +5665,7 @@ export type BranchUncheckedCreateWithoutDailySalesSummariesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutDailySalesSummariesInput = {
@@ -4891,6 +5700,12 @@ export type BranchUpdateWithoutDailySalesSummariesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4915,6 +5730,7 @@ export type BranchUpdateWithoutDailySalesSummariesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutDailySalesSummariesInput = {
@@ -4934,6 +5750,12 @@ export type BranchUncheckedUpdateWithoutDailySalesSummariesInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4957,6 +5779,7 @@ export type BranchUncheckedUpdateWithoutDailySalesSummariesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutReportExportLogsInput = {
@@ -4975,6 +5798,12 @@ export type BranchCreateWithoutReportExportLogsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4999,6 +5828,7 @@ export type BranchCreateWithoutReportExportLogsInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutReportExportLogsInput = {
@@ -5018,6 +5848,12 @@ export type BranchUncheckedCreateWithoutReportExportLogsInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5041,6 +5877,7 @@ export type BranchUncheckedCreateWithoutReportExportLogsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutReportExportLogsInput = {
@@ -5075,6 +5912,12 @@ export type BranchUpdateWithoutReportExportLogsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5099,6 +5942,7 @@ export type BranchUpdateWithoutReportExportLogsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutReportExportLogsInput = {
@@ -5118,6 +5962,12 @@ export type BranchUncheckedUpdateWithoutReportExportLogsInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5141,9 +5991,10 @@ export type BranchUncheckedUpdateWithoutReportExportLogsInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
   dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
 }
 
-export type BranchCreateManyRestaurantInput = {
+export type BranchCreateWithoutCustomerFeedbacksInput = {
   id?: string
   name: string
   code: string
@@ -5159,12 +6010,105 @@ export type BranchCreateManyRestaurantInput = {
   gstin?: string | null
   upiVpa?: string | null
   upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  restaurant: Prisma.RestaurantCreateNestedOneWithoutBranchesInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  operatingHours?: Prisma.BranchOperatingHourCreateNestedManyWithoutBranchInput
+  invitationBranches?: Prisma.StaffInvitationBranchCreateNestedManyWithoutBranchInput
+  menuAvailabilities?: Prisma.MenuItemBranchAvailabilityCreateNestedManyWithoutBranchInput
+  tables?: Prisma.RestaurantTableCreateNestedManyWithoutBranchInput
+  orders?: Prisma.OrderCreateNestedManyWithoutBranchInput
+  waiterCalls?: Prisma.WaiterCallCreateNestedManyWithoutBranchInput
+  kitchenStations?: Prisma.KitchenStationCreateNestedManyWithoutBranchInput
+  kitchenTickets?: Prisma.KitchenTicketCreateNestedManyWithoutBranchInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutBranchInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutBranchInput
+  notificationTemplates?: Prisma.NotificationTemplateCreateNestedManyWithoutBranchInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutBranchInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutBranchInput
+  inventoryStocks?: Prisma.BranchInventoryStockCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBranchInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryCreateNestedManyWithoutBranchInput
+  reportExportLogs?: Prisma.ReportExportLogCreateNestedManyWithoutBranchInput
 }
 
-export type BranchUpdateWithoutRestaurantInput = {
+export type BranchUncheckedCreateWithoutCustomerFeedbacksInput = {
+  id?: string
+  restaurantId: string
+  name: string
+  code: string
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  timezone?: string
+  gstin?: string | null
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
+  status?: $Enums.BranchStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  operatingHours?: Prisma.BranchOperatingHourUncheckedCreateNestedManyWithoutBranchInput
+  invitationBranches?: Prisma.StaffInvitationBranchUncheckedCreateNestedManyWithoutBranchInput
+  menuAvailabilities?: Prisma.MenuItemBranchAvailabilityUncheckedCreateNestedManyWithoutBranchInput
+  tables?: Prisma.RestaurantTableUncheckedCreateNestedManyWithoutBranchInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBranchInput
+  waiterCalls?: Prisma.WaiterCallUncheckedCreateNestedManyWithoutBranchInput
+  kitchenStations?: Prisma.KitchenStationUncheckedCreateNestedManyWithoutBranchInput
+  kitchenTickets?: Prisma.KitchenTicketUncheckedCreateNestedManyWithoutBranchInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBranchInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutBranchInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedCreateNestedManyWithoutBranchInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutBranchInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutBranchInput
+  inventoryStocks?: Prisma.BranchInventoryStockUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBranchInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedCreateNestedManyWithoutBranchInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutCustomerFeedbacksInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedCreateWithoutCustomerFeedbacksInput>
+}
+
+export type BranchUpsertWithoutCustomerFeedbacksInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedUpdateWithoutCustomerFeedbacksInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedCreateWithoutCustomerFeedbacksInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutCustomerFeedbacksInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutCustomerFeedbacksInput, Prisma.BranchUncheckedUpdateWithoutCustomerFeedbacksInput>
+}
+
+export type BranchUpdateWithoutCustomerFeedbacksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5180,9 +6124,16 @@ export type BranchUpdateWithoutRestaurantInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutBranchesNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
   operatingHours?: Prisma.BranchOperatingHourUpdateManyWithoutBranchNestedInput
   invitationBranches?: Prisma.StaffInvitationBranchUpdateManyWithoutBranchNestedInput
@@ -5206,8 +6157,9 @@ export type BranchUpdateWithoutRestaurantInput = {
   reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
 }
 
-export type BranchUncheckedUpdateWithoutRestaurantInput = {
+export type BranchUncheckedUpdateWithoutCustomerFeedbacksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5222,6 +6174,12 @@ export type BranchUncheckedUpdateWithoutRestaurantInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5248,6 +6206,131 @@ export type BranchUncheckedUpdateWithoutRestaurantInput = {
   reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
 }
 
+export type BranchCreateManyRestaurantInput = {
+  id?: string
+  name: string
+  code: string
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  timezone?: string
+  gstin?: string | null
+  upiVpa?: string | null
+  upiPayeeName?: string | null
+  googleReviewUrl?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: number
+  deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: boolean
+  status?: $Enums.BranchStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BranchUpdateWithoutRestaurantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  operatingHours?: Prisma.BranchOperatingHourUpdateManyWithoutBranchNestedInput
+  invitationBranches?: Prisma.StaffInvitationBranchUpdateManyWithoutBranchNestedInput
+  menuAvailabilities?: Prisma.MenuItemBranchAvailabilityUpdateManyWithoutBranchNestedInput
+  tables?: Prisma.RestaurantTableUpdateManyWithoutBranchNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutBranchNestedInput
+  waiterCalls?: Prisma.WaiterCallUpdateManyWithoutBranchNestedInput
+  kitchenStations?: Prisma.KitchenStationUpdateManyWithoutBranchNestedInput
+  kitchenTickets?: Prisma.KitchenTicketUpdateManyWithoutBranchNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutBranchNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutBranchNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUpdateManyWithoutBranchNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutBranchNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutBranchNestedInput
+  inventoryStocks?: Prisma.BranchInventoryStockUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBranchNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUpdateManyWithoutBranchNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutRestaurantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  operatingHours?: Prisma.BranchOperatingHourUncheckedUpdateManyWithoutBranchNestedInput
+  invitationBranches?: Prisma.StaffInvitationBranchUncheckedUpdateManyWithoutBranchNestedInput
+  menuAvailabilities?: Prisma.MenuItemBranchAvailabilityUncheckedUpdateManyWithoutBranchNestedInput
+  tables?: Prisma.RestaurantTableUncheckedUpdateManyWithoutBranchNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutBranchNestedInput
+  waiterCalls?: Prisma.WaiterCallUncheckedUpdateManyWithoutBranchNestedInput
+  kitchenStations?: Prisma.KitchenStationUncheckedUpdateManyWithoutBranchNestedInput
+  kitchenTickets?: Prisma.KitchenTicketUncheckedUpdateManyWithoutBranchNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutBranchNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutBranchNestedInput
+  notificationTemplates?: Prisma.NotificationTemplateUncheckedUpdateManyWithoutBranchNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutBranchNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutBranchNestedInput
+  inventoryStocks?: Prisma.BranchInventoryStockUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBranchNestedInput
+  dailySalesSummaries?: Prisma.DailySalesSummaryUncheckedUpdateManyWithoutBranchNestedInput
+  reportExportLogs?: Prisma.ReportExportLogUncheckedUpdateManyWithoutBranchNestedInput
+  customerFeedbacks?: Prisma.CustomerFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+}
+
 export type BranchUncheckedUpdateManyWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -5264,6 +6347,12 @@ export type BranchUncheckedUpdateManyWithoutRestaurantInput = {
   gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiVpa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upiPayeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleReviewUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
+  deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5296,6 +6385,7 @@ export type BranchCountOutputType = {
   stockMovements: number
   dailySalesSummaries: number
   reportExportLogs: number
+  customerFeedbacks: number
 }
 
 export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5320,6 +6410,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   stockMovements?: boolean | BranchCountOutputTypeCountStockMovementsArgs
   dailySalesSummaries?: boolean | BranchCountOutputTypeCountDailySalesSummariesArgs
   reportExportLogs?: boolean | BranchCountOutputTypeCountReportExportLogsArgs
+  customerFeedbacks?: boolean | BranchCountOutputTypeCountCustomerFeedbacksArgs
 }
 
 /**
@@ -5479,6 +6570,13 @@ export type BranchCountOutputTypeCountReportExportLogsArgs<ExtArgs extends runti
   where?: Prisma.ReportExportLogWhereInput
 }
 
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountCustomerFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerFeedbackWhereInput
+}
+
 
 export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5497,6 +6595,12 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   gstin?: boolean
   upiVpa?: boolean
   upiPayeeName?: boolean
+  googleReviewUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  dineInMaxDistanceMeters?: boolean
+  deliveryMaxDistanceKm?: boolean
+  allowDeliveryOrders?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5522,6 +6626,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   stockMovements?: boolean | Prisma.Branch$stockMovementsArgs<ExtArgs>
   dailySalesSummaries?: boolean | Prisma.Branch$dailySalesSummariesArgs<ExtArgs>
   reportExportLogs?: boolean | Prisma.Branch$reportExportLogsArgs<ExtArgs>
+  customerFeedbacks?: boolean | Prisma.Branch$customerFeedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -5542,6 +6647,12 @@ export type BranchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   gstin?: boolean
   upiVpa?: boolean
   upiPayeeName?: boolean
+  googleReviewUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  dineInMaxDistanceMeters?: boolean
+  deliveryMaxDistanceKm?: boolean
+  allowDeliveryOrders?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5565,6 +6676,12 @@ export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   gstin?: boolean
   upiVpa?: boolean
   upiPayeeName?: boolean
+  googleReviewUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  dineInMaxDistanceMeters?: boolean
+  deliveryMaxDistanceKm?: boolean
+  allowDeliveryOrders?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -5588,12 +6705,18 @@ export type BranchSelectScalar = {
   gstin?: boolean
   upiVpa?: boolean
   upiPayeeName?: boolean
+  googleReviewUrl?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  dineInMaxDistanceMeters?: boolean
+  deliveryMaxDistanceKm?: boolean
+  allowDeliveryOrders?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "code" | "email" | "phone" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "country" | "timezone" | "gstin" | "upiVpa" | "upiPayeeName" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "code" | "email" | "phone" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "country" | "timezone" | "gstin" | "upiVpa" | "upiPayeeName" | "googleReviewUrl" | "latitude" | "longitude" | "dineInMaxDistanceMeters" | "deliveryMaxDistanceKm" | "allowDeliveryOrders" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branchMemberships?: boolean | Prisma.Branch$branchMembershipsArgs<ExtArgs>
@@ -5617,6 +6740,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   stockMovements?: boolean | Prisma.Branch$stockMovementsArgs<ExtArgs>
   dailySalesSummaries?: boolean | Prisma.Branch$dailySalesSummariesArgs<ExtArgs>
   reportExportLogs?: boolean | Prisma.Branch$reportExportLogsArgs<ExtArgs>
+  customerFeedbacks?: boolean | Prisma.Branch$customerFeedbacksArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5651,6 +6775,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     dailySalesSummaries: Prisma.$DailySalesSummaryPayload<ExtArgs>[]
     reportExportLogs: Prisma.$ReportExportLogPayload<ExtArgs>[]
+    customerFeedbacks: Prisma.$CustomerFeedbackPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5669,6 +6794,12 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     gstin: string | null
     upiVpa: string | null
     upiPayeeName: string | null
+    googleReviewUrl: string | null
+    latitude: runtime.Decimal | null
+    longitude: runtime.Decimal | null
+    dineInMaxDistanceMeters: number
+    deliveryMaxDistanceKm: runtime.Decimal
+    allowDeliveryOrders: boolean
     status: $Enums.BranchStatus
     createdAt: Date
     updatedAt: Date
@@ -6088,6 +7219,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   stockMovements<T extends Prisma.Branch$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dailySalesSummaries<T extends Prisma.Branch$dailySalesSummariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$dailySalesSummariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailySalesSummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reportExportLogs<T extends Prisma.Branch$reportExportLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$reportExportLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportExportLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerFeedbacks<T extends Prisma.Branch$customerFeedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$customerFeedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6133,6 +7265,12 @@ export interface BranchFieldRefs {
   readonly gstin: Prisma.FieldRef<"Branch", 'String'>
   readonly upiVpa: Prisma.FieldRef<"Branch", 'String'>
   readonly upiPayeeName: Prisma.FieldRef<"Branch", 'String'>
+  readonly googleReviewUrl: Prisma.FieldRef<"Branch", 'String'>
+  readonly latitude: Prisma.FieldRef<"Branch", 'Decimal'>
+  readonly longitude: Prisma.FieldRef<"Branch", 'Decimal'>
+  readonly dineInMaxDistanceMeters: Prisma.FieldRef<"Branch", 'Int'>
+  readonly deliveryMaxDistanceKm: Prisma.FieldRef<"Branch", 'Decimal'>
+  readonly allowDeliveryOrders: Prisma.FieldRef<"Branch", 'Boolean'>
   readonly status: Prisma.FieldRef<"Branch", 'BranchStatus'>
   readonly createdAt: Prisma.FieldRef<"Branch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Branch", 'DateTime'>
@@ -7038,6 +8176,30 @@ export type Branch$reportExportLogsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ReportExportLogScalarFieldEnum | Prisma.ReportExportLogScalarFieldEnum[]
+}
+
+/**
+ * Branch.customerFeedbacks
+ */
+export type Branch$customerFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerFeedback
+   */
+  select?: Prisma.CustomerFeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerFeedback
+   */
+  omit?: Prisma.CustomerFeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerFeedbackInclude<ExtArgs> | null
+  where?: Prisma.CustomerFeedbackWhereInput
+  orderBy?: Prisma.CustomerFeedbackOrderByWithRelationInput | Prisma.CustomerFeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerFeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerFeedbackScalarFieldEnum | Prisma.CustomerFeedbackScalarFieldEnum[]
 }
 
 /**

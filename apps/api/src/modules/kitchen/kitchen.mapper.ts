@@ -27,6 +27,8 @@ export const KITCHEN_TICKET_SELECT = {
     select: {
       id: true,
       orderNumber: true,
+      orderType: true,
+      deliveryAddress: true,
       status: true,
       specialInstructions: true,
       placedAt: true,

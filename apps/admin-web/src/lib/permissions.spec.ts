@@ -15,10 +15,11 @@ describe('admin role-based navigation and landing resolution', () => {
     ];
 
     const keys = getVisibleNavItems(waiterPerms).map((i) => i.key);
-    expect(keys).toEqual(['overview', 'tables', 'waiter-calls', 'orders']);
+    expect(keys).toEqual(['overview', 'waiter', 'tables', 'waiter-calls', 'orders']);
     expect(keys).not.toContain('cashier');
     expect(keys).not.toContain('kitchen');
-    expect(getDefaultLandingPath(waiterPerms, 'WAITER')).toBe('/app/tables');
+    expect(keys).not.toContain('menu');
+    expect(getDefaultLandingPath(waiterPerms, 'WAITER')).toBe('/app/waiter');
   });
 
   it('routes kitchen staff to KDS and hides billing/table management views', () => {
@@ -62,11 +63,13 @@ describe('admin role-based navigation and landing resolution', () => {
       'restaurant:read',
       'branch:read',
       'branch:update',
+      'menu:manage',
       'table:read',
       'order:read',
     ];
 
     const keys = getVisibleNavItems(managerPerms).map((i) => i.key);
+    expect(keys).toContain('menu');
     expect(keys).toContain('notifications');
     expect(keys).toContain('management');
   });
@@ -86,10 +89,22 @@ describe('admin role-based navigation and landing resolution', () => {
     );
   });
 
-  it('shows reports navigation only to roles with report:read permission', () => {
+  it('shows reports and feedback navigation only to roles with report:read / branch:update', () => {
     const ownerPerms = ['restaurant:read', 'branch:read', 'report:read'];
-    expect(getVisibleNavItems(ownerPerms).map((i) => i.key)).toContain(
-      'reports',
+    const keys = getVisibleNavItems(ownerPerms).map((i) => i.key);
+    expect(keys).toContain('reports');
+    expect(keys).toContain('feedback');
+    expect(keys).not.toContain('platform');
+  });
+
+  it('exposes /app/platform only when isPlatformAdmin is true', () => {
+    const ownerPerms = ['restaurant:read', 'branch:read'];
+    expect(getVisibleNavItems(ownerPerms, false).map((i) => i.key)).not.toContain(
+      'platform',
     );
+    expect(getVisibleNavItems(ownerPerms, true).map((i) => i.key)).toContain(
+      'platform',
+    );
+    expect(getDefaultLandingPath([], null, true)).toBe('/app/platform');
   });
 });

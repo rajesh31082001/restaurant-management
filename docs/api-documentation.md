@@ -245,3 +245,13 @@ All unhandled and HTTP exceptions are normalized by `HttpExceptionFilter`:
 | `GET` | `/api/v1/restaurants/:restaurantId/reports/exports` | `report:read` | List Excel export audit history |
 | `GET` | `/api/v1/restaurants/:restaurantId/reports/daily-summaries` & `/branches/:branchId/reports/daily-summaries` | `report:read` | List persisted 11 PM daily closing summaries |
 | `POST` | `/api/v1/branches/:branchId/reports/daily-summary/run` | `report:read` | Generate/persist daily summary in branch timezone and send owner WhatsApp alert if enabled |
+
+## Phase 13 Endpoints – Customer Feedback & Google Reviews
+
+| Method | Path | Access / Permission | Description |
+|---|---|---|---|
+| `POST` | `/api/v1/qr/resolve/:token/feedback` | Public (QR token) | Submit 1–5 rating & comments; invites all guests equally to Google Reviews and alerts owner on negative feedback |
+| `POST` | `/api/v1/qr/resolve/:token/feedback/:feedbackId/google-review-click` | Public (QR token) | Track customer click engagement on Google Review invitation link |
+| `GET` | `/api/v1/restaurants/:restaurantId/feedback` & `/summary` | `report:read` | List restaurant feedback and get ratings, recovery counts & Google Review CTR metrics |
+| `GET` | `/api/v1/branches/:branchId/feedback` & `/summary` | `report:read` | List branch feedback and engagement summary |
+| `PATCH` | `/api/v1/branches/:branchId/feedback/:feedbackId/recovery` | `branch:update` | Update service recovery status (`IN_PROGRESS` / `RESOLVED`), assignee, and resolution notes |

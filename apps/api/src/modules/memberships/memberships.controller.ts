@@ -37,6 +37,7 @@ import {
   AcceptInvitationDto,
   AcceptInvitationWithSignupDto,
   AddRestaurantMemberDto,
+  CreateStaffAccountDto,
   CreateStaffInvitationDto,
   UpdateMembershipDto,
   UpsertBranchMembershipDto,
@@ -98,6 +99,29 @@ export class MembershipsController {
   }
 
   @ApiBearerAuth()
+  @Post('restaurants/:restaurantId/staff')
+  @TenantScope({ restaurantParam: 'restaurantId' })
+  @RequirePermissions(Permission.MEMBERSHIP_MANAGE)
+  @ApiOperation({
+    summary:
+      'Directly provision a new staff account (Branch Admin, Waiter, Kitchen, Cashier, etc.) with login credentials',
+  })
+  @ApiCreatedResponse({ description: 'Staff account and membership created' })
+  createStaffAccount(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Body() dto: CreateStaffAccountDto,
+    @Req() req: Request,
+  ) {
+    return this.membershipsService.createStaffAccount(
+      tenant,
+      actorUserId,
+      dto,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
   @Patch('restaurants/:restaurantId/memberships/:membershipId')
   @TenantScope({ restaurantParam: 'restaurantId' })
   @RequirePermissions(Permission.MEMBERSHIP_MANAGE)
@@ -115,6 +139,29 @@ export class MembershipsController {
       actorUserId,
       membershipId,
       dto,
+      req.ip,
+    );
+  }
+
+  @ApiBearerAuth()
+  @Delete('restaurants/:restaurantId/memberships/:membershipId')
+  @TenantScope({ restaurantParam: 'restaurantId' })
+  @RequirePermissions(Permission.MEMBERSHIP_MANAGE)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Remove a staff member from the restaurant and deactivate all branch assignments',
+  })
+  @ApiNoContentResponse({ description: 'Staff member removed' })
+  async removeMember(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('membershipId', ParseUUIDPipe) membershipId: string,
+    @Req() req: Request,
+  ) {
+    await this.membershipsService.removeMember(
+      tenant,
+      actorUserId,
+      membershipId,
       req.ip,
     );
   }

@@ -37,6 +37,12 @@ const BRANCH_DETAIL_SELECT = {
   gstin: true,
   upiVpa: true,
   upiPayeeName: true,
+  googleReviewUrl: true,
+  latitude: true,
+  longitude: true,
+  dineInMaxDistanceMeters: true,
+  deliveryMaxDistanceKm: true,
+  allowDeliveryOrders: true,
   status: true,
   createdAt: true,
   updatedAt: true,
@@ -117,6 +123,18 @@ export class BranchesService {
             gstin: dto.gstin?.trim().toUpperCase() || null,
             upiVpa: dto.upiVpa?.trim() || null,
             upiPayeeName: dto.upiPayeeName?.trim() || null,
+            googleReviewUrl: dto.googleReviewUrl?.trim() || null,
+            ...(dto.latitude !== undefined ? { latitude: dto.latitude } : {}),
+            ...(dto.longitude !== undefined ? { longitude: dto.longitude } : {}),
+            ...(dto.dineInMaxDistanceMeters !== undefined
+              ? { dineInMaxDistanceMeters: dto.dineInMaxDistanceMeters }
+              : {}),
+            ...(dto.deliveryMaxDistanceKm !== undefined
+              ? { deliveryMaxDistanceKm: dto.deliveryMaxDistanceKm }
+              : {}),
+            ...(dto.allowDeliveryOrders !== undefined
+              ? { allowDeliveryOrders: dto.allowDeliveryOrders }
+              : {}),
             status: BranchStatus.ACTIVE,
           },
           select: { id: true, code: true },
@@ -214,7 +232,13 @@ export class BranchesService {
           dto.timezone !== undefined ||
           dto.gstin !== undefined ||
           dto.upiVpa !== undefined ||
-          dto.upiPayeeName !== undefined;
+          dto.upiPayeeName !== undefined ||
+          dto.googleReviewUrl !== undefined ||
+          dto.latitude !== undefined ||
+          dto.longitude !== undefined ||
+          dto.dineInMaxDistanceMeters !== undefined ||
+          dto.deliveryMaxDistanceKm !== undefined ||
+          dto.allowDeliveryOrders !== undefined;
 
         if (hasScalarFields) {
           await tx.branch.update({
@@ -249,6 +273,24 @@ export class BranchesService {
                 : {}),
               ...(dto.upiPayeeName !== undefined
                 ? { upiPayeeName: dto.upiPayeeName.trim() }
+                : {}),
+              ...(dto.googleReviewUrl !== undefined
+                ? {
+                    googleReviewUrl: dto.googleReviewUrl
+                      ? dto.googleReviewUrl.trim() || null
+                      : null,
+                  }
+                : {}),
+              ...(dto.latitude !== undefined ? { latitude: dto.latitude } : {}),
+              ...(dto.longitude !== undefined ? { longitude: dto.longitude } : {}),
+              ...(dto.dineInMaxDistanceMeters !== undefined
+                ? { dineInMaxDistanceMeters: dto.dineInMaxDistanceMeters }
+                : {}),
+              ...(dto.deliveryMaxDistanceKm !== undefined
+                ? { deliveryMaxDistanceKm: dto.deliveryMaxDistanceKm }
+                : {}),
+              ...(dto.allowDeliveryOrders !== undefined
+                ? { allowDeliveryOrders: dto.allowDeliveryOrders }
                 : {}),
             },
           });

@@ -74,3 +74,8 @@ Global guards execute in order via `SecurityModule`:
 - **Real PostgreSQL Analytics & Branch-Timezone Boundaries**: Reports convert local calendar filter dates (`startDate`, `endDate`) to exact UTC windows using IANA timezone resolution (`reports-timezone.ts`), enforce `report:read` RBAC + restaurant/branch tenancy checks, and compute all monetary figures via `Prisma.Decimal` directly from PostgreSQL orders, invoices, payments, refunds, and inventory stocks.
 - **Downloadable Excel Workbook (`.xlsx`)**: Per product decision, analytics exports generate multi-sheet `.xlsx` files via `exceljs` (replacing Google Sheets sync) with audit records in `report_export_logs`.
 - **11 PM Daily Summary Scheduler**: A 15-minute scheduler tick inspects active branches whose local clock is `23:xx`, stores idempotent `DailySalesSummary` rows keyed by `(branchId, summaryDate)`, and dispatches `DAILY_SALES_REPORT` WhatsApp summaries to owners once per branch per day.
+
+## Customer Feedback & Google Review Policy (`src/modules/feedback/`)
+
+- **Equal Invitation Policy**: Both positive (`4–5`) and negative (`1–3`) reviewers receive identical public Google Review invitations whenever `Branch.googleReviewUrl` is configured (no selective gating), while negative ratings (`<= feedbackLowRatingThreshold`) additionally trigger private `SERVICE_RECOVERY_ALERT` owner notifications and `ServiceRecoveryStatus` workflow tracking.
+- **Engagement Tracking**: Customer click events on the Google Review invitation are tracked via `POST /api/v1/qr/resolve/:token/feedback/:feedbackId/google-review-click` scoped strictly to the resolved branch/restaurant.

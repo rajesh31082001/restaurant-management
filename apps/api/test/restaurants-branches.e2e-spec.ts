@@ -369,4 +369,138 @@ describe('Phase 3 Restaurant & Branch Management (e2e)', () => {
       .set('Authorization', `Bearer ${managerToken}`)
       .expect(403);
   });
+
+  it('allows owner to directly provision a Branch Admin and shared Waiter login credential', async () => {
+    const branchAdminEmail = `p3-direct-mgr-${runId}@example.com`;
+    const sharedWaiterEmail = `p3-waiter-team-${runId}@example.com`;
+
+    const branchAdminRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/staff`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        name: 'Direct Branch Admin',
+        email: branchAdminEmail,
+        password: 'BranchAdmin#123',
+        branchAssignments: [
+          { branchId: branchA1Id, role: BranchRole.BRANCH_MANAGER },
+        ],
+      })
+      .expect(201);
+
+    createdUserIds.push(branchAdminRes.body.user.id);
+    expect(branchAdminRes.body.user.passwordHash).toBeUndefined();
+    expect(branchAdminRes.body.branchMemberships[0].role).toBe(
+      BranchRole.BRANCH_MANAGER,
+    );
+
+    const waiterRes = await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/staff`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        name: 'Shared Waiter Credential',
+        email: sharedWaiterEmail,
+        password: 'WaiterPass#123',
+        branchAssignments: [{ branchId: branchA1Id, role: BranchRole.WAITER }],
+      })
+      .expect(201);
+
+    createdUserIds.push(waiterRes.body.user.id);
+
+    // Duplicate email rejected
+    await request(app.getHttpServer())
+      .post(`/api/v1/restaurants/${restaurantAId}/staff`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        name: 'Duplicate',
+        email: sharedWaiterEmail,
+        password: 'WaiterPass#123',
+        branchAssignments: [{ branchId: branchA1Id, role: BranchRole.WAITER }],
+      })
+      .expect(409);
+
+    // Both created accounts can sign in immediately and resolve their branch permissions
+    const mgrLogin = await request(app.getHttpServer())
+      .post('/api/v1/auth/login')
+      .send({ email: branchAdminEmail, password: 'BranchAdmin#123' })
+      .expect(200);
+
+    const mgrCtx = await request(app.getHttpServer())
+      .get(`/api/v1/branches/${branchA1Id}/context`)
+      .set('Authorization', `Bearer ${mgrLogin.body.tokens.accessToken}`)
+      .expect(200);
+    expect(mgrCtx.body.branchRole).toBe(BranchRole.BRANCH_MANAGER);
+    expect(mgrCtx.body.permissions).toContain('menu:manage');
+    expect(mgrCtx.body.permissions).toContain('table:manage');
+
+    // Concurrent multi-device login on single waiter credential works independently
+    const waiterLogin1 = await request(app.getHttpServer())
+      .post('/api/v1/auth/login')
+      .send({ email: sharedWaiterEmail, password: 'WaiterPass#123' })
+      .expect(200);
+    const waiterLogin2 = await request(app.getHttpServer())
+      .post('/api/v1/auth/login')
+      .send({ email: sharedWaiterEmail, password: 'WaiterPass#123' })
+      .expect(200);
+
+    const waiterCtx = await request(app.getHttpServer())
+      .get(`/api/v1/branches/${branchA1Id}/context`)
+      .set('Authorization', `Bearer ${waiterLogin1.body.tokens.accessToken}`)
+      .expect(200);
+    expect(waiterCtx.body.branchRole).toBe(BranchRole.WAITER);
+    expect(waiterCtx.body.permissions).toContain('order:create');
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/branches/${branchA1Id}/context`)
+      .set('Authorization', `Bearer ${waiterLogin2.body.tokens.accessToken}`)
+      .expect(200);
+
+    // Branch location & geofence settings can be saved and read back
+    const geoUpdated = await request(app.getHttpServer())
+      .patch(`/api/v1/branches/${branchA1Id}`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({
+        latitude: 22.5726,
+        longitude: 88.3639,
+        dineInMaxDistanceMeters: 120,
+        deliveryMaxDistanceKm: 6.5,
+        allowDeliveryOrders: true,
+      })
+      .expect(200);
+
+    expect(Number(geoUpdated.body.latitude)).toBeCloseTo(22.5726, 4);
+    expect(Number(geoUpdated.body.longitude)).toBeCloseTo(88.3639, 4);
+    expect(geoUpdated.body.dineInMaxDistanceMeters).toBe(120);
+    expect(Number(geoUpdated.body.deliveryMaxDistanceKm)).toBeCloseTo(6.5, 2);
+    expect(geoUpdated.body.allowDeliveryOrders).toBe(true);
+
+    // Staff removal revokes membership and blocks branch/restaurant access
+    await request(app.getHttpServer())
+      .delete(`/api/v1/restaurants/${restaurantAId}/memberships/${waiterRes.body.id}`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(204);
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/branches/${branchA1Id}/context`)
+      .set('Authorization', `Bearer ${waiterLogin1.body.tokens.accessToken}`)
+      .expect(403);
+
+    const teamAfterRemoval = await request(app.getHttpServer())
+      .get(`/api/v1/restaurants/${restaurantAId}/memberships`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(200);
+    expect(
+      teamAfterRemoval.body.some((m: { id: string }) => m.id === waiterRes.body.id),
+    ).toBe(false);
+
+    // Cannot remove own / last active owner membership
+    const ownerMembership = teamAfterRemoval.body.find(
+      (m: { role: string }) => m.role === 'OWNER',
+    );
+    await request(app.getHttpServer())
+      .delete(
+        `/api/v1/restaurants/${restaurantAId}/memberships/${ownerMembership.id}`,
+      )
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(400);
+  });
 });

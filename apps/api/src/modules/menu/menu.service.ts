@@ -34,6 +34,7 @@ import {
   formatMoney,
   serializeMenuItem,
 } from './menu.mapper.js';
+import { MULTI_CUISINE_MENU_TEMPLATE } from './multi-cuisine-template.js';
 
 export interface OrderableSelectionInput {
   menuItemId: string;
@@ -351,6 +352,42 @@ export class MenuService {
     }
   }
 
+  async deleteCategory(
+    restaurantId: string,
+    categoryId: string,
+    actorUserId: string,
+    ipAddress?: string,
+  ): Promise<void> {
+    await this.assertCategoryInRestaurant(restaurantId, categoryId);
+
+    const itemCount = await this.prisma.menuItem.count({
+      where: { restaurantId, categoryId },
+    });
+    if (itemCount > 0) {
+      throw new BadRequestException(
+        'Remove all dishes in this category before deleting it',
+      );
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.menuCategory.delete({
+        where: { id: categoryId },
+      });
+
+      await this.auditService.record(
+        {
+          restaurantId,
+          actorUserId,
+          action: 'MENU_CATEGORY_DELETED',
+          entityType: 'MenuCategory',
+          entityId: categoryId,
+          ipAddress,
+        },
+        tx,
+      );
+    });
+  }
+
   // --------------------------------
   // MENU ITEMS
   // --------------------------------
@@ -600,6 +637,204 @@ export class MenuService {
       { isPublished },
       ipAddress,
     );
+  }
+
+  async deleteItem(
+    restaurantId: string,
+    itemId: string,
+    actorUserId: string,
+    ipAddress?: string,
+  ): Promise<void> {
+    const existing = await this.prisma.menuItem.findFirst({
+      where: { id: itemId, restaurantId },
+      select: { id: true, name: true },
+    });
+    if (!existing) {
+      throw new NotFoundException('Menu item not found in this restaurant');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.menuItem.delete({
+        where: { id: itemId },
+      });
+
+      await this.auditService.record(
+        {
+          restaurantId,
+          actorUserId,
+          action: 'MENU_ITEM_DELETED',
+          entityType: 'MenuItem',
+          entityId: itemId,
+          metadata: { name: existing.name },
+          ipAddress,
+        },
+        tx,
+      );
+    });
+  }
+
+  async applyMultiCuisineTemplate(
+    restaurantId: string,
+    actorUserId: string,
+    ipAddress?: string,
+  ) {
+    const result = await this.prisma.$transaction(async (tx) => {
+      let menu = await tx.menu.findFirst({
+        where: { restaurantId },
+        orderBy: [{ isDefault: 'desc' }, { displayOrder: 'asc' }, { createdAt: 'asc' }],
+        select: { id: true, name: true, isPublished: true },
+      });
+
+      if (!menu) {
+        menu = await tx.menu.create({
+          data: {
+            restaurantId,
+            name: 'All-Day Multi-Cuisine Menu',
+            description:
+              'Complete Indian, Oriental, Continental & Beverage dining menu.',
+            isDefault: true,
+            isPublished: true,
+            displayOrder: 0,
+          },
+          select: { id: true, name: true, isPublished: true },
+        });
+      } else if (!menu.isPublished) {
+        menu = await tx.menu.update({
+          where: { id: menu.id },
+          data: { isPublished: true },
+          select: { id: true, name: true, isPublished: true },
+        });
+      }
+
+      const existingCategories = await tx.menuCategory.findMany({
+        where: { restaurantId },
+        select: { id: true, name: true },
+      });
+      const categoryByName = new Map(
+        existingCategories.map((c) => [c.name.trim().toLowerCase(), c]),
+      );
+
+      const existingItems = await tx.menuItem.findMany({
+        where: { restaurantId },
+        select: { categoryId: true, name: true },
+      });
+      const existingItemKeys = new Set(
+        existingItems.map(
+          (i) => `${i.categoryId}:${i.name.trim().toLowerCase()}`,
+        ),
+      );
+
+      let categoriesCreated = 0;
+      let itemsCreated = 0;
+      let skippedItems = 0;
+      const now = new Date();
+
+      for (const [catIdx, catSpec] of MULTI_CUISINE_MENU_TEMPLATE.entries()) {
+        const key = catSpec.name.trim().toLowerCase();
+        let category = categoryByName.get(key);
+        if (!category) {
+          category = await tx.menuCategory.create({
+            data: {
+              restaurantId,
+              menuId: menu.id,
+              name: catSpec.name,
+              description: catSpec.description,
+              displayOrder: existingCategories.length + catIdx,
+              isActive: true,
+            },
+            select: { id: true, name: true },
+          });
+          categoryByName.set(key, category);
+          categoriesCreated += 1;
+        }
+
+        for (const [itemIdx, itemSpec] of catSpec.items.entries()) {
+          const itemKey = `${category.id}:${itemSpec.name.trim().toLowerCase()}`;
+          if (existingItemKeys.has(itemKey)) {
+            skippedItems += 1;
+            continue;
+          }
+
+          await tx.menuItem.create({
+            data: {
+              restaurantId,
+              categoryId: category.id,
+              name: itemSpec.name,
+              description: itemSpec.description,
+              basePrice: new Prisma.Decimal(itemSpec.basePrice.toFixed(2)),
+              dietaryType: itemSpec.dietaryType,
+              spiceLevel: itemSpec.spiceLevel,
+              prepTimeMinutes: itemSpec.prepTimeMinutes,
+              isPublished: true,
+              publishedAt: now,
+              isActive: true,
+              displayOrder: itemIdx,
+              ...(itemSpec.variants?.length
+                ? {
+                    variants: {
+                      create: itemSpec.variants.map((v, vIdx) => ({
+                        name: v.name,
+                        price: new Prisma.Decimal(v.price.toFixed(2)),
+                        isDefault: v.isDefault ?? vIdx === 0,
+                        isAvailable: true,
+                        displayOrder: vIdx,
+                      })),
+                    },
+                  }
+                : {}),
+              ...(itemSpec.addons?.length
+                ? {
+                    addons: {
+                      create: itemSpec.addons.map((a, aIdx) => ({
+                        name: a.name,
+                        price: new Prisma.Decimal(a.price.toFixed(2)),
+                        isAvailable: true,
+                        maxQuantity: 5,
+                        displayOrder: aIdx,
+                      })),
+                    },
+                  }
+                : {}),
+              ...(itemSpec.allergens?.length
+                ? {
+                    allergens: {
+                      create: itemSpec.allergens.map((allergen) => ({
+                        allergen,
+                      })),
+                    },
+                  }
+                : {}),
+            },
+          });
+
+          existingItemKeys.add(itemKey);
+          itemsCreated += 1;
+        }
+      }
+
+      await this.auditService.record(
+        {
+          restaurantId,
+          actorUserId,
+          action: 'MULTI_CUISINE_MENU_APPLIED',
+          entityType: 'Menu',
+          entityId: menu.id,
+          metadata: { categoriesCreated, itemsCreated, skippedItems },
+          ipAddress,
+        },
+        tx,
+      );
+
+      return {
+        menuId: menu.id,
+        menuName: menu.name,
+        categoriesCreated,
+        itemsCreated,
+        skippedItems,
+      };
+    });
+
+    return result;
   }
 
   // --------------------------------

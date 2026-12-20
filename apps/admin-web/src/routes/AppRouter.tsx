@@ -3,16 +3,20 @@ import { AdminBranchProvider, useAdminBranch } from '@/hooks/useAdminBranch';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { getDefaultLandingPath, hasPermission } from '@/lib/permissions';
 import { CashierDeskPage } from '@/pages/CashierDeskPage';
+import { FeedbackPage } from '@/pages/FeedbackPage';
 import { InventoryPage } from '@/pages/InventoryPage';
 import { KitchenDisplayPage } from '@/pages/KitchenDisplayPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { ManagementPage } from '@/pages/ManagementPage';
+import { MenuManagementPage } from '@/pages/MenuManagementPage';
 import { NotificationsPage } from '@/pages/NotificationsPage';
 import { OrdersPage } from '@/pages/OrdersPage';
+import { PlatformAdminPage } from '@/pages/PlatformAdminPage';
 import { ReportsPage } from '@/pages/ReportsPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { TablesFloorPage } from '@/pages/TablesFloorPage';
 import { WaiterCallsPage } from '@/pages/WaiterCallsPage';
+import { WaiterDashboardPage } from '@/pages/WaiterDashboardPage';
 import { useAuthStore } from '@/stores/auth-store';
 import type { ReactNode } from 'react';
 
@@ -42,7 +46,16 @@ function RequirePermissionRoute({
   return <>{children}</>;
 }
 
+function RequirePlatformAdminRoute({ children }: { children: ReactNode }) {
+  const isPlatformAdmin = useAuthStore((s) => Boolean(s.user?.isPlatformAdmin));
+  if (!isPlatformAdmin) {
+    return <Navigate to="/app" replace />;
+  }
+  return <>{children}</>;
+}
+
 function DefaultAppRedirect() {
+  const isPlatformAdmin = useAuthStore((s) => Boolean(s.user?.isPlatformAdmin));
   const { permissions, branchContext, isLoading } = useAdminBranch();
   if (isLoading) {
     return <p className="text-sm text-slate-500">Loading workspace...</p>;
@@ -50,6 +63,7 @@ function DefaultAppRedirect() {
   const target = getDefaultLandingPath(
     permissions,
     branchContext?.branchRole ?? null,
+    isPlatformAdmin,
   );
   return <Navigate to={target} replace />;
 }
@@ -71,6 +85,22 @@ export function AppRouter() {
         >
           <Route index element={<DefaultAppRedirect />} />
           <Route path="overview" element={<OverviewPage />} />
+          <Route
+            path="platform"
+            element={
+              <RequirePlatformAdminRoute>
+                <PlatformAdminPage />
+              </RequirePlatformAdminRoute>
+            }
+          />
+          <Route
+            path="waiter"
+            element={
+              <RequirePermissionRoute anyPermissions={['order:create']}>
+                <WaiterDashboardPage />
+              </RequirePermissionRoute>
+            }
+          />
           <Route
             path="tables"
             element={
@@ -114,6 +144,14 @@ export function AppRouter() {
             }
           />
           <Route
+            path="menu"
+            element={
+              <RequirePermissionRoute anyPermissions={['menu:manage']}>
+                <MenuManagementPage />
+              </RequirePermissionRoute>
+            }
+          />
+          <Route
             path="inventory"
             element={
               <RequirePermissionRoute
@@ -138,6 +176,16 @@ export function AppRouter() {
             element={
               <RequirePermissionRoute anyPermissions={['report:read']}>
                 <ReportsPage />
+              </RequirePermissionRoute>
+            }
+          />
+          <Route
+            path="feedback"
+            element={
+              <RequirePermissionRoute
+                anyPermissions={['report:read', 'branch:update']}
+              >
+                <FeedbackPage />
               </RequirePermissionRoute>
             }
           />

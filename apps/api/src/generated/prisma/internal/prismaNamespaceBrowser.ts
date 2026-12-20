@@ -105,7 +105,8 @@ export const ModelName = {
   RecipeItem: 'RecipeItem',
   StockMovement: 'StockMovement',
   DailySalesSummary: 'DailySalesSummary',
-  ReportExportLog: 'ReportExportLog'
+  ReportExportLog: 'ReportExportLog',
+  CustomerFeedback: 'CustomerFeedback'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -158,6 +159,12 @@ export const BranchScalarFieldEnum = {
   gstin: 'gstin',
   upiVpa: 'upiVpa',
   upiPayeeName: 'upiPayeeName',
+  googleReviewUrl: 'googleReviewUrl',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  dineInMaxDistanceMeters: 'dineInMaxDistanceMeters',
+  deliveryMaxDistanceKm: 'deliveryMaxDistanceKm',
+  allowDeliveryOrders: 'allowDeliveryOrders',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -303,6 +310,7 @@ export const RestaurantSettingsScalarFieldEnum = {
   stockShortagePolicy: 'stockShortagePolicy',
   cancelStockReversalPolicy: 'cancelStockReversalPolicy',
   autoMarkSoldOutOnLowStock: 'autoMarkSoldOutOnLowStock',
+  feedbackLowRatingThreshold: 'feedbackLowRatingThreshold',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -546,7 +554,12 @@ export const OrderScalarFieldEnum = {
   invoiceId: 'invoiceId',
   orderNumber: 'orderNumber',
   idempotencyKey: 'idempotencyKey',
+  orderType: 'orderType',
   status: 'status',
+  deliveryAddress: 'deliveryAddress',
+  customerLatitude: 'customerLatitude',
+  customerLongitude: 'customerLongitude',
+  distanceMeters: 'distanceMeters',
   subtotalAmount: 'subtotalAmount',
   discountAmount: 'discountAmount',
   taxAmount: 'taxAmount',
@@ -1133,6 +1146,36 @@ export const ReportExportLogScalarFieldEnum = {
 } as const
 
 export type ReportExportLogScalarFieldEnum = (typeof ReportExportLogScalarFieldEnum)[keyof typeof ReportExportLogScalarFieldEnum]
+
+
+export const CustomerFeedbackScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  branchId: 'branchId',
+  tableSessionId: 'tableSessionId',
+  customerId: 'customerId',
+  idempotencyKey: 'idempotencyKey',
+  rating: 'rating',
+  foodRating: 'foodRating',
+  serviceRating: 'serviceRating',
+  comment: 'comment',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  tableNumberSnapshot: 'tableNumberSnapshot',
+  googleReviewUrlShown: 'googleReviewUrlShown',
+  googleReviewInvitedAt: 'googleReviewInvitedAt',
+  googleReviewClickedAt: 'googleReviewClickedAt',
+  recoveryStatus: 'recoveryStatus',
+  ownerAlertTriggeredAt: 'ownerAlertTriggeredAt',
+  assignedToUserId: 'assignedToUserId',
+  recoveryNotes: 'recoveryNotes',
+  resolvedByUserId: 'resolvedByUserId',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerFeedbackScalarFieldEnum = (typeof CustomerFeedbackScalarFieldEnum)[keyof typeof CustomerFeedbackScalarFieldEnum]
 
 
 export const SortOrder = {

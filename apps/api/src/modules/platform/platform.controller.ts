@@ -5,11 +5,13 @@ import {
   Param,
   ParseUUIDPipe,
   Patch,
+  Post,
   Query,
   Req,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -20,6 +22,7 @@ import {
   RequirePlatformAdmin,
 } from '../../common/security/decorators.js';
 import {
+  CreatePlatformRestaurantWithOwnerDto,
   ListPlatformRestaurantsQueryDto,
   PaginationQueryDto,
   UpdateRestaurantStatusDto,
@@ -38,6 +41,26 @@ export class PlatformController {
   @ApiOkResponse({ description: 'Paginated restaurants list' })
   listRestaurants(@Query() query: ListPlatformRestaurantsQueryDto) {
     return this.platformService.listRestaurants(query);
+  }
+
+  @Post('restaurants')
+  @ApiOperation({
+    summary:
+      'Provision a new restaurant tenant, initial branch, and Owner login credential (Top Admin only)',
+  })
+  @ApiCreatedResponse({
+    description: 'Restaurant, initial branch, and owner account created',
+  })
+  createRestaurantWithOwner(
+    @CurrentUser('id') actorUserId: string,
+    @Body() dto: CreatePlatformRestaurantWithOwnerDto,
+    @Req() req: Request,
+  ) {
+    return this.platformService.createRestaurantWithOwner(
+      actorUserId,
+      dto,
+      req.ip,
+    );
   }
 
   @Patch('restaurants/:restaurantId/status')

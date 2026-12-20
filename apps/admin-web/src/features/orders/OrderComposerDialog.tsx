@@ -122,8 +122,10 @@ export function OrderComposerDialog({
   const filteredCategories = (menuQuery.data?.categories ?? [])
     .map((cat) => ({
       ...cat,
-      items: cat.items.filter(
+      items: (cat.items ?? []).filter(
         (item) =>
+          item.isPublished !== false &&
+          item.isActive !== false &&
           item.isAvailable &&
           !item.isSoldOut &&
           item.name.toLowerCase().includes(search.trim().toLowerCase()),

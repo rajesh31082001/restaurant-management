@@ -75,7 +75,13 @@ export function OrderTrackingView({
               <div>
                 <p className="text-sm font-bold text-stone-900">
                   {order.orderNumber}
+                  {order.orderType === 'DELIVERY' ? ' · Delivery' : ''}
                 </p>
+                {order.orderType === 'DELIVERY' && order.deliveryAddress && (
+                  <p className="text-xs text-sky-700">
+                    To: {order.deliveryAddress}
+                  </p>
+                )}
                 <p className="flex items-center gap-1 text-xs text-stone-500">
                   <Clock className="h-3 w-3" />
                   Placed {new Date(order.placedAt).toLocaleTimeString()}

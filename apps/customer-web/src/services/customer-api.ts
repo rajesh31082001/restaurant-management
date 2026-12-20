@@ -2,11 +2,13 @@ import type {
   CustomerInvoice,
   CustomerOrder,
   DietaryType,
+  FeedbackSubmissionResponse,
   PlaceOrderPayload,
   PublicBranchMenuResponse,
   QrResolutionResponse,
   SessionOrdersResponse,
   SpiceLevel,
+  SubmitFeedbackPayload,
 } from '@/types/customer';
 import { apiFetch } from './api-client';
 
@@ -113,4 +115,35 @@ export function initiateCustomerUpiQrPayment(
       provider: 'UPI_DEEP_LINK',
     }),
   });
+}
+
+export function submitCustomerFeedback(
+  token: string,
+  payload: SubmitFeedbackPayload,
+): Promise<FeedbackSubmissionResponse> {
+  return apiFetch<FeedbackSubmissionResponse>(
+    `/qr/resolve/${encodeURIComponent(token)}/feedback`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export function trackGoogleReviewClick(
+  token: string,
+  feedbackId: string,
+): Promise<{
+  tracked: boolean;
+  feedbackId: string;
+  googleReviewClickedAt: string;
+  googleReviewUrl: string | null;
+}> {
+  return apiFetch(
+    `/qr/resolve/${encodeURIComponent(token)}/feedback/${encodeURIComponent(feedbackId)}/google-review-click`,
+    {
+      method: 'POST',
+      body: JSON.stringify({}),
+    },
+  );
 }

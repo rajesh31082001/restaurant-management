@@ -7,8 +7,10 @@ import {
   IsEmail,
   IsEnum,
   IsInt,
+  IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   Matches,
   Max,
   MaxLength,
@@ -139,6 +141,52 @@ export class CreateBranchDto {
   @MaxLength(120)
   upiPayeeName?: string;
 
+  @ApiPropertyOptional({
+    example: 'https://g.page/r/CfExampleReview/review',
+    maxLength: 500,
+  })
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
+  @MaxLength(500)
+  googleReviewUrl?: string;
+
+  @ApiPropertyOptional({ example: 22.5726 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-90)
+  @Max(90)
+  latitude?: number;
+
+  @ApiPropertyOptional({ example: 88.3639 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-180)
+  @Max(180)
+  longitude?: number;
+
+  @ApiPropertyOptional({ example: 150, minimum: 20, maximum: 5000 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(20)
+  @Max(5000)
+  dineInMaxDistanceMeters?: number;
+
+  @ApiPropertyOptional({ example: 5, minimum: 0.2, maximum: 200 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0.2)
+  @Max(200)
+  deliveryMaxDistanceKm?: number;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  allowDeliveryOrders?: boolean;
+
   @ApiPropertyOptional({ type: [OperatingHourInputDto] })
   @IsOptional()
   @IsArray()
@@ -238,6 +286,55 @@ export class UpdateBranchDto {
   @IsString()
   @MaxLength(120)
   upiPayeeName?: string;
+
+  @ApiPropertyOptional({
+    example: 'https://g.page/r/CfExampleReview/review',
+    maxLength: 500,
+  })
+  @IsOptional()
+  @ValidateIf((_o, val) => val !== '' && val !== null && val !== undefined)
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
+  @MaxLength(500)
+  googleReviewUrl?: string | null;
+
+  @ApiPropertyOptional({ example: 22.5726, nullable: true })
+  @IsOptional()
+  @ValidateIf((_o, val) => val !== null && val !== undefined)
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-90)
+  @Max(90)
+  latitude?: number | null;
+
+  @ApiPropertyOptional({ example: 88.3639, nullable: true })
+  @IsOptional()
+  @ValidateIf((_o, val) => val !== null && val !== undefined)
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 6 })
+  @Min(-180)
+  @Max(180)
+  longitude?: number | null;
+
+  @ApiPropertyOptional({ example: 150, minimum: 20, maximum: 5000 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(20)
+  @Max(5000)
+  dineInMaxDistanceMeters?: number;
+
+  @ApiPropertyOptional({ example: 5, minimum: 0.2, maximum: 200 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0.2)
+  @Max(200)
+  deliveryMaxDistanceKm?: number;
+
+  @ApiPropertyOptional({ example: true })
+  @IsOptional()
+  @IsBoolean()
+  allowDeliveryOrders?: boolean;
 
   @ApiPropertyOptional({ type: [OperatingHourInputDto] })
   @IsOptional()

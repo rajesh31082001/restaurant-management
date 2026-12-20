@@ -316,3 +316,8 @@ export type DailySalesSummary = Prisma.DailySalesSummaryModel
  * 
  */
 export type ReportExportLog = Prisma.ReportExportLogModel
+/**
+ * Model CustomerFeedback
+ * 
+ */
+export type CustomerFeedback = Prisma.CustomerFeedbackModel
