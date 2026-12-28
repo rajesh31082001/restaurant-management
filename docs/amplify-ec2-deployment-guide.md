@@ -158,14 +158,14 @@ You will create **two separate Amplify apps** connected to the same GitHub repos
 ### 3.1 Deploy `customer-web` (`apps/customer-web`)
 
 1. Open **AWS Console -> AWS Amplify -> Create new app**.
-2. Connect **GitHub** and select your repository and branch (`main`).
-3. Enable **My app is a monorepo** and set:
-   - **Monorepo root directory**: `apps/customer-web`
-4. Confirm Amplify detects `amplify.yml` at the repo root (or verify it matches `appRoot: apps/customer-web`).
-5. Under **Advanced settings -> Environment variables**, add:
+2. Connect **GitHub** and select your repository and branch (`main` or `master`, whichever your repo uses — make sure `amplify.yml` is already pushed to that branch).
+3. Under **Root directory** (shown as `./`), click **Edit** and set it to:
+   - `apps/customer-web` *(no leading `./` or `/`; in newer Amplify Consoles this replaces the older "My app is a monorepo" checkbox)*
+4. Set **App name** to something clear like `restro-customer-web`.
+5. Expand **Optional settings -> Add environment variables** (or set after creation under **Hosting -> Environment variables**), and add:
    - `VITE_API_BASE_URL` = `https://<API_DOMAIN>/api/v1`
-6. Save and deploy. Note the generated URL, e.g.:
-   `https://main.<customer-app-id>.amplifyapp.com`
+6. Click **Create and deploy** (or **Save and deploy**). Note the generated URL, e.g.:
+   `https://master.<customer-app-id>.amplifyapp.com`
 7. Open **Hosting -> Rewrites and redirects** for this Amplify app and add the SPA rewrite rule (above any 404 rule):
    - **Source address**: `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`
    - **Target address**: `/index.html`
@@ -173,15 +173,16 @@ You will create **two separate Amplify apps** connected to the same GitHub repos
 
 ### 3.2 Deploy `admin-web` (`apps/admin-web`)
 
-1. Repeat **Create new app** in AWS Amplify for the same GitHub repository & `main` branch.
-2. Enable **My app is a monorepo** and set:
-   - **Monorepo root directory**: `apps/admin-web`
-3. Under **Advanced settings -> Environment variables**, add:
+1. Repeat **Create new app** in AWS Amplify for the same GitHub repository & branch.
+2. Set **App name** to `restro-admin-web`.
+3. Under **Root directory** (`./`), click **Edit** and set it to:
+   - `apps/admin-web` *(no leading `./` or `/`)*
+4. Expand **Optional settings -> Add environment variables**, and add:
    - `VITE_API_BASE_URL` = `https://<API_DOMAIN>/api/v1`
    - `VITE_WS_URL` = `https://<API_DOMAIN>`
-   - `VITE_CUSTOMER_WEB_URL` = `https://<CUSTOMER_AMPLIFY_DOMAIN>` *(the URL from Step 3.1, e.g. `https://main.<customer-app-id>.amplifyapp.com`, no trailing slash — used when generating printable table QR codes and Google Maps delivery links)*
-4. Save and deploy. Note the generated URL, e.g.:
-   `https://main.<admin-app-id>.amplifyapp.com`
+   - `VITE_CUSTOMER_WEB_URL` = `https://<CUSTOMER_AMPLIFY_DOMAIN>` *(the URL from Step 3.1, e.g. `https://master.<customer-app-id>.amplifyapp.com`, no trailing slash — used when generating printable table QR codes and Google Maps delivery links)*
+5. Click **Create and deploy**. Note the generated URL, e.g.:
+   `https://master.<admin-app-id>.amplifyapp.com`
 5. Open **Hosting -> Rewrites and redirects** for `admin-web` and add the exact same SPA `200 (Rewrite)` rule:
    - **Source address**: `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`
    - **Target address**: `/index.html`
