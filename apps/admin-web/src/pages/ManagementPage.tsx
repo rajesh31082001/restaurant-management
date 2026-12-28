@@ -10,6 +10,7 @@ import {
   Trash2,
   UserPlus,
 } from 'lucide-react';
+import { BranchDeliveryLinkBox } from '@/components/BranchDeliveryLinkBox';
 import { BranchLocationMap } from '@/components/BranchLocationMap';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -367,13 +368,17 @@ export function ManagementPage() {
           : {}),
         googleReviewUrl: branchGoogleReviewUrl.trim() || null,
         timezone: branchTimezone.trim() || 'Asia/Kolkata',
-        latitude: Number.isFinite(parsedLat) ? parsedLat : null,
-        longitude: Number.isFinite(parsedLng) ? parsedLng : null,
+        latitude: Number.isFinite(parsedLat)
+          ? Number(parsedLat!.toFixed(6))
+          : null,
+        longitude: Number.isFinite(parsedLng)
+          ? Number(parsedLng!.toFixed(6))
+          : null,
         ...(Number.isFinite(parsedDineIn)
           ? { dineInMaxDistanceMeters: parsedDineIn }
           : {}),
         ...(Number.isFinite(parsedDelivery)
-          ? { deliveryMaxDistanceKm: parsedDelivery }
+          ? { deliveryMaxDistanceKm: Number(parsedDelivery.toFixed(2)) }
           : {}),
         allowDeliveryOrders: branchAllowDelivery,
       });
@@ -414,13 +419,17 @@ export function ManagementPage() {
         ...(newBranchPhone.trim() ? { phone: newBranchPhone.trim() } : {}),
         ...(newBranchUpiVpa.trim() ? { upiVpa: newBranchUpiVpa.trim() } : {}),
         timezone: 'Asia/Kolkata',
-        ...(Number.isFinite(parsedLat) ? { latitude: parsedLat } : {}),
-        ...(Number.isFinite(parsedLng) ? { longitude: parsedLng } : {}),
+        ...(Number.isFinite(parsedLat)
+          ? { latitude: Number(parsedLat!.toFixed(6)) }
+          : {}),
+        ...(Number.isFinite(parsedLng)
+          ? { longitude: Number(parsedLng!.toFixed(6)) }
+          : {}),
         ...(Number.isFinite(parsedDineIn)
           ? { dineInMaxDistanceMeters: parsedDineIn }
           : {}),
         ...(Number.isFinite(parsedDelivery)
-          ? { deliveryMaxDistanceKm: parsedDelivery }
+          ? { deliveryMaxDistanceKm: Number(parsedDelivery.toFixed(2)) }
           : {}),
         allowDeliveryOrders: newBranchAllowDelivery,
       });
@@ -500,7 +509,7 @@ export function ManagementPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Restaurant Settings & Shared Merchant UPI */}
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -672,7 +681,7 @@ export function ManagementPage() {
         </Card>
 
         {/* Selected Branch Settings & Branch UPI Override */}
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -851,6 +860,15 @@ export function ManagementPage() {
                   onChangeDeliveryKm={setBranchDeliveryKm}
                   onChangeAllowDelivery={setBranchAllowDelivery}
                 />
+
+                {selectedBranchId && (
+                  <BranchDeliveryLinkBox
+                    branchId={selectedBranchId}
+                    restaurantId={selectedRestaurantId}
+                    deliveryToken={branchDetailsQuery.data?.deliveryToken}
+                    canRegenerate={canUpdateBranch}
+                  />
+                )}
 
                 {branchSettingsErr && (
                   <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700">

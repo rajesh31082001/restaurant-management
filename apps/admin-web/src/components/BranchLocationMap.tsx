@@ -208,7 +208,7 @@ export function BranchLocationMap({
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+    <div className="min-w-0 space-y-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-800">
@@ -266,7 +266,7 @@ export function BranchLocationMap({
           </label>
           <Input
             type="number"
-            step="0.000001"
+            step="any"
             min="-90"
             max="90"
             value={latitude}
@@ -280,7 +280,7 @@ export function BranchLocationMap({
           </label>
           <Input
             type="number"
-            step="0.000001"
+            step="any"
             min="-180"
             max="180"
             value={longitude}
@@ -296,7 +296,7 @@ export function BranchLocationMap({
             type="number"
             min="20"
             max="5000"
-            step="10"
+            step="1"
             value={dineInMeters}
             onChange={(e) => onChangeDineInMeters(e.target.value)}
           />
@@ -309,7 +309,7 @@ export function BranchLocationMap({
             type="number"
             min="0.2"
             max="200"
-            step="0.5"
+            step="any"
             value={deliveryKm}
             onChange={(e) => onChangeDeliveryKm(e.target.value)}
             disabled={!allowDelivery}

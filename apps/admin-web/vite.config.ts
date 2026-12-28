@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => {
   const enableHttps = mode === 'https' || process.env.VITE_HTTPS === 'true';
+  const apiProxyTarget =
+    process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:3000';
 
   return {
     plugins: [react(), tailwindcss(), ...(enableHttps ? [basicSsl()] : [])],
@@ -16,14 +18,14 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: true,
-      port: 5174,
+      port: Number(process.env.VITE_PORT ?? '5174'),
       proxy: {
         '/api': {
-          target: 'http://localhost:3000',
+          target: apiProxyTarget,
           changeOrigin: true,
         },
         '/socket.io': {
-          target: 'http://localhost:3000',
+          target: apiProxyTarget,
           ws: true,
           changeOrigin: true,
         },

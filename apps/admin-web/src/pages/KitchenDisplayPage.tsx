@@ -147,7 +147,7 @@ export function KitchenDisplayPage() {
                         order.orderType === 'DELIVERY' ? 'info' : 'warning'
                       }
                     >
-                      {order.orderType === 'DELIVERY'
+                      {order.orderType === 'DELIVERY' || !order.table
                         ? 'DELIVERY'
                         : `Table ${order.table.tableNumber}`}
                     </Badge>
@@ -205,7 +205,7 @@ export function KitchenDisplayPage() {
                       {ticket.ticketNumber}
                     </span>
                     <Badge variant="info">
-                      {ticket.order.orderType === 'DELIVERY'
+                      {ticket.order.orderType === 'DELIVERY' || !ticket.order.table
                         ? 'DELIVERY'
                         : `Table ${ticket.order.table.tableNumber}`}
                     </Badge>

@@ -1,5 +1,19 @@
 # Changelog
 
+## Post-Phase 14 Enhancements – AWS Amplify + EC2 Free Tier Deployment Stack
+
+- Added root monorepo `amplify.yml` build specification for deploying `apps/customer-web` and `apps/admin-web` as separate AWS Amplify Hosting apps.
+- Added `migrator` stage to `infrastructure/docker/api.Dockerfile` to execute `npx --workspace=@restro/api prisma migrate deploy` cleanly prior to API container startup.
+- Added EC2 Free Tier backend deployment bundle in `infrastructure/aws/`: `docker-compose.ec2.yml` (PostgreSQL 16, Redis 7, `migrate`, `api`, `caddy:2-alpine` auto-HTTPS), `Caddyfile`, and `.env.ec2.example`.
+- Added step-by-step [amplify-ec2-deployment-guide.md](./amplify-ec2-deployment-guide.md) and linked it from `docs/deployment-guide.md` and `infrastructure/aws/README.md`.
+
+## Post-Phase 14 Enhancements – Standalone Google Maps Delivery Links & Polish
+
+- Added Prisma migration `20261220165500_add_standalone_delivery_links` introducing unique `Branch.deliveryToken`, private `Order.trackingToken`, `Invoice.orderId`, and nullable `Order.tableId` / `Order.tableSessionId` / `Invoice.tableSessionId` so delivery orders never anchor to or occupy physical dining tables.
+- Added public delivery storefront APIs (`GET /api/v1/delivery/resolve/:deliveryToken`, `POST .../orders`, `GET .../orders?trackingTokens=...`, `GET .../orders/:orderId/invoice`, `POST .../orders/:orderId/payments`), staff `POST /api/v1/branches/:branchId/invoices/from-order/:orderId`, and `POST /api/v1/branches/:branchId/delivery-link/regenerate`.
+- Added `/d/:deliveryToken` (`DeliveryOrderingPage.tsx`) in `apps/customer-web` with private per-browser order tracking, delivery GST billing & UPI QR payment, and GST tax summary preview in `CartCheckoutSheet.tsx`.
+- Added `BranchDeliveryLinkBox` (copyable Google Maps delivery URL) in `ManagementPage.tsx` and `TablesFloorPage.tsx`, standalone Delivery Orders Billing in `CashierDeskPage.tsx`, and route-level `React.lazy` code-splitting in `apps/admin-web/src/routes/AppRouter.tsx`.
+
 ## Post-Phase 14 Enhancements – Staff Removal & Location Geofencing
 
 - Added `DELETE /api/v1/restaurants/:restaurantId/memberships/:membershipId` (`MembershipsService.removeMember`) to remove restaurant staff members (`MembershipStatus.REMOVED`, deactivate all `branchMemberships`, audit `MEMBERSHIP_REMOVED`) while preventing self-removal and last-active-OWNER removal; filtered removed members out of active directory listings.

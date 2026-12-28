@@ -9,6 +9,7 @@ import {
   QrCode,
   Receipt,
   RotateCcw,
+  Truck,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -37,6 +38,9 @@ export function CashierDeskPage() {
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(
     null,
   );
+  const [selectedDeliveryOrderId, setSelectedDeliveryOrderId] = useState<
+    string | null
+  >(null);
   const [closeTarget, setCloseTarget] = useState<CloseableSessionInfo | null>(
     null,
   );
@@ -55,6 +59,33 @@ export function CashierDeskPage() {
     queryKey: ['branch', selectedBranchId, 'sessions', 'active'],
     queryFn: () => adminApi.listBranchSessions(selectedBranchId!, true),
     enabled: Boolean(selectedBranchId),
+  });
+
+  const deliveryOrdersQuery = useQuery({
+    queryKey: ['branch', selectedBranchId, 'orders', 'delivery-billing'],
+    queryFn: () =>
+      adminApi.listOrders(selectedBranchId!, {
+        orderType: 'DELIVERY',
+        limit: 30,
+      }),
+    enabled: Boolean(selectedBranchId),
+  });
+
+  const selectedDeliveryOrder =
+    (deliveryOrdersQuery.data?.items ?? []).find(
+      (o) => o.id === selectedDeliveryOrderId,
+    ) ?? null;
+
+  const selectedDeliveryInvoiceQuery = useQuery({
+    queryKey: [
+      'branch',
+      selectedBranchId,
+      'invoice',
+      selectedDeliveryOrder?.invoiceId,
+    ],
+    queryFn: () =>
+      adminApi.getInvoice(selectedBranchId!, selectedDeliveryOrder!.invoiceId!),
+    enabled: Boolean(selectedBranchId && selectedDeliveryOrder?.invoiceId),
   });
 
   const detailQuery = useQuery({
@@ -91,6 +122,20 @@ export function CashierDeskPage() {
   const issueInvoiceMutation = useMutation({
     mutationFn: (sessionId: string) =>
       adminApi.createInvoiceFromSession(selectedBranchId!, sessionId),
+    onSuccess: () => {
+      setPaymentError(null);
+      void refresh();
+    },
+    onError: (err) => {
+      setPaymentError(
+        err instanceof Error ? err.message : 'Unable to generate GST invoice',
+      );
+    },
+  });
+
+  const issueDeliveryInvoiceMutation = useMutation({
+    mutationFn: (orderId: string) =>
+      adminApi.createInvoiceFromOrder(selectedBranchId!, orderId),
     onSuccess: () => {
       setPaymentError(null);
       void refresh();
@@ -188,10 +233,16 @@ export function CashierDeskPage() {
   const sessions = [...(sessionsQuery.data ?? [])].sort((a, b) =>
     a.status === b.status ? 0 : a.status === 'BILL_REQUESTED' ? -1 : 1,
   );
+  const deliveryOrders = (deliveryOrdersQuery.data?.items ?? []).filter(
+    (o) => o.status !== 'CANCELLED' && o.status !== 'REJECTED',
+  );
   const detail = detailQuery.data;
   const sessionInvoices = invoicesQuery.data?.items ?? [];
-  const activeInvoice =
+  const sessionActiveInvoice =
     sessionInvoices.find((inv) => inv.status !== 'VOID') ?? null;
+  const activeInvoice = selectedSessionId
+    ? sessionActiveInvoice
+    : (selectedDeliveryInvoiceQuery.data ?? null);
 
   return (
     <div className="space-y-6">
@@ -225,6 +276,7 @@ export function CashierDeskPage() {
                 }`}
                 onClick={() => {
                   setPaymentError(null);
+                  setSelectedDeliveryOrderId(null);
                   setSelectedSessionId(session.id);
                 }}
               >
@@ -257,14 +309,144 @@ export function CashierDeskPage() {
               </Card>
             ))
           )}
+
+          {deliveryOrders.length > 0 && (
+            <div className="space-y-2 pt-3">
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-600">
+                <Truck className="h-3.5 w-3.5 text-sky-600" />
+                Delivery Orders ({deliveryOrders.length})
+              </p>
+              {deliveryOrders.map((dOrder) => (
+                <Card
+                  key={dOrder.id}
+                  className={`cursor-pointer transition-colors ${
+                    selectedDeliveryOrderId === dOrder.id
+                      ? 'border-sky-500 ring-1 ring-sky-500'
+                      : 'hover:border-slate-300'
+                  }`}
+                  onClick={() => {
+                    setPaymentError(null);
+                    setSelectedSessionId(null);
+                    setSelectedDeliveryOrderId(dOrder.id);
+                  }}
+                >
+                  <CardContent className="flex items-center justify-between gap-3 p-3.5">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-sm font-bold text-slate-900">
+                          {dOrder.orderNumber}
+                        </span>
+                        <Badge
+                          variant={
+                            dOrder.status === 'COMPLETED' ? 'success' : 'info'
+                          }
+                        >
+                          {dOrder.status}
+                        </Badge>
+                      </div>
+                      {dOrder.deliveryAddress && (
+                        <p className="mt-1 truncate text-xs text-slate-500">
+                          {dOrder.deliveryAddress}
+                        </p>
+                      )}
+                    </div>
+                    <span className="shrink-0 text-sm font-bold text-slate-900">
+                      {formatMoney(dOrder.totalAmount, dOrder.currency)}
+                    </span>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="space-y-4 lg:col-span-8">
-          {!selectedSessionId ? (
+          {!selectedSessionId && !selectedDeliveryOrder ? (
             <Card>
               <CardContent className="p-8 text-center text-sm text-slate-500">
-                Select an open dining session on the left to inspect orders,
-                issue a GST invoice, and process payments.
+                Select an open dining session or delivery order on the left to
+                inspect orders, issue a GST invoice, and process payments.
+              </CardContent>
+            </Card>
+          ) : selectedDeliveryOrder ? (
+            <Card>
+              <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold text-slate-900">
+                      Delivery Order {selectedDeliveryOrder.orderNumber}
+                    </h2>
+                    <Badge variant="info">{selectedDeliveryOrder.status}</Badge>
+                  </div>
+                  {selectedDeliveryOrder.deliveryAddress && (
+                    <p className="mt-1 text-xs text-sky-800">
+                      Deliver to: {selectedDeliveryOrder.deliveryAddress}
+                    </p>
+                  )}
+                  {selectedDeliveryOrder.customerWhatsapp && (
+                    <p className="text-xs text-slate-500">
+                      WhatsApp: {selectedDeliveryOrder.customerWhatsapp}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {canManageBilling && !activeInvoice && (
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      disabled={issueDeliveryInvoiceMutation.isPending}
+                      onClick={() =>
+                        issueDeliveryInvoiceMutation.mutate(
+                          selectedDeliveryOrder.id,
+                        )
+                      }
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      Generate GST Invoice
+                    </Button>
+                  )}
+                  <span className="text-xl font-extrabold text-slate-900">
+                    {formatMoney(
+                      selectedDeliveryOrder.totalAmount,
+                      selectedDeliveryOrder.currency,
+                    )}
+                  </span>
+                </div>
+              </CardHeader>
+
+              <CardContent className="space-y-2 text-xs text-slate-700">
+                {selectedDeliveryOrder.items.map((item) => (
+                  <div key={item.id} className="flex justify-between">
+                    <span>
+                      {item.quantity}× {item.itemName}
+                      {item.variantName ? ` (${item.variantName})` : ''}
+                    </span>
+                    <span>
+                      {formatMoney(
+                        item.totalPrice,
+                        selectedDeliveryOrder.currency,
+                      )}
+                    </span>
+                  </div>
+                ))}
+
+                {canManageBilling &&
+                  selectedDeliveryOrder.status === 'SERVED' && (
+                    <div className="flex justify-end pt-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={completeOrderMutation.isPending}
+                        onClick={() =>
+                          completeOrderMutation.mutate(selectedDeliveryOrder.id)
+                        }
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Mark Delivered / Completed
+                      </Button>
+                    </div>
+                  )}
               </CardContent>
             </Card>
           ) : detailQuery.isLoading || !detail ? (
@@ -372,8 +554,47 @@ export function CashierDeskPage() {
                 </CardContent>
               </Card>
 
-              {activeInvoice && (
-                <Card>
+              {canManageBilling && (
+                <div className="flex flex-wrap justify-end gap-2">
+                  {detail.status === 'OPEN' && (
+                    <Button
+                      variant="outline"
+                      disabled={requestBillMutation.isPending}
+                      onClick={() => requestBillMutation.mutate(detail.id)}
+                    >
+                      <Receipt className="h-4 w-4" />
+                      Mark Bill Requested
+                    </Button>
+                  )}
+
+                  <Button
+                    variant={
+                      detail.summary.canCloseNormally ? 'primary' : 'outline'
+                    }
+                    onClick={() => {
+                      setCloseError(null);
+                      setCloseTarget({
+                        id: detail.id,
+                        tableNumber: detail.table.tableNumber,
+                        unresolvedOrdersCount:
+                          detail.summary.unresolvedOrdersCount,
+                        billTotal: detail.summary.billTotal,
+                        currency: detail.summary.currency,
+                      });
+                    }}
+                  >
+                    {!detail.summary.canCloseNormally && (
+                      <Lock className="h-4 w-4" />
+                    )}
+                    Close Table Session
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+
+          {activeInvoice && (
+            <Card>
                   <CardHeader className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -703,45 +924,6 @@ export function CashierDeskPage() {
                   </CardContent>
                 </Card>
               )}
-
-              {canManageBilling && (
-                <div className="flex flex-wrap justify-end gap-2">
-                  {detail.status === 'OPEN' && (
-                    <Button
-                      variant="outline"
-                      disabled={requestBillMutation.isPending}
-                      onClick={() => requestBillMutation.mutate(detail.id)}
-                    >
-                      <Receipt className="h-4 w-4" />
-                      Mark Bill Requested
-                    </Button>
-                  )}
-
-                  <Button
-                    variant={
-                      detail.summary.canCloseNormally ? 'primary' : 'outline'
-                    }
-                    onClick={() => {
-                      setCloseError(null);
-                      setCloseTarget({
-                        id: detail.id,
-                        tableNumber: detail.table.tableNumber,
-                        unresolvedOrdersCount:
-                          detail.summary.unresolvedOrdersCount,
-                        billTotal: detail.summary.billTotal,
-                        currency: detail.summary.currency,
-                      });
-                    }}
-                  >
-                    {!detail.summary.canCloseNormally && (
-                      <Lock className="h-4 w-4" />
-                    )}
-                    Close Table Session
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
         </div>
       </div>
 

@@ -6,7 +6,7 @@ import {
   ShoppingBag,
   Utensils,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,10 @@ import {
   useQrResolution,
   useSessionOrders,
 } from '@/hooks/useTableOrdering';
+import {
+  readStoredDeliveryRefs,
+  saveStoredDeliveryRef,
+} from '@/lib/delivery-tracking';
 import { evaluateCustomerLocationAccess } from '@/lib/geo';
 import { CustomerLayout } from '@/layouts/CustomerLayout';
 import {
@@ -57,6 +61,9 @@ export function TableOrderingPage() {
   const [billOpen, setBillOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
+  const [storedRefs, setStoredRefs] = useState(() =>
+    readStoredDeliveryRefs(`qr:${token}`),
+  );
 
   const { items: cartItems, bindToken, addItem, clearCart } = useCartStore();
   const { totalQuantity, subtotalPaise } = calculateCartTotals(cartItems);
@@ -64,6 +71,7 @@ export function TableOrderingPage() {
   useEffect(() => {
     if (token) {
       bindToken(token);
+      setStoredRefs(readStoredDeliveryRefs(`qr:${token}`));
     }
   }, [token, bindToken]);
 
@@ -84,14 +92,27 @@ export function TableOrderingPage() {
     search,
   });
 
-  const ordersQuery = useSessionOrders(token, Boolean(resolved));
+  const trackingTokens = useMemo(
+    () => storedRefs.map((entry) => entry.trackingToken),
+    [storedRefs],
+  );
+
+  const ordersQuery = useSessionOrders(token, Boolean(resolved), trackingTokens);
   const { placeOrderMutation, waiterCallMutation, billRequestMutation } =
     useCustomerActions(token);
 
   const handlePlaceOrder = async (payload: PlaceOrderPayload) => {
     setOrderError(null);
     try {
-      await placeOrderMutation.mutateAsync(payload);
+      const res = await placeOrderMutation.mutateAsync(payload);
+      if (res.trackingToken) {
+        const nextRefs = saveStoredDeliveryRef(
+          `qr:${token}`,
+          res.order.id,
+          res.trackingToken,
+        );
+        setStoredRefs(nextRefs);
+      }
       clearCart();
       setCartOpen(false);
       setActiveTab('orders');
@@ -421,6 +442,7 @@ export function TableOrderingPage() {
         errorMessage={orderError}
         locationAccess={locationAccess}
         customerCoords={customerLocation.coords}
+        taxSummary={resolved.taxSummary}
         onRetryLocation={customerLocation.retry}
         onSubmitOrder={handlePlaceOrder}
       />

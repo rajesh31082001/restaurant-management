@@ -378,6 +378,7 @@ model Branch {
   dineInMaxDistanceMeters Int      @default(150)
   deliveryMaxDistanceKm   Decimal  @default(5.00) @db.Decimal(6, 2)
   allowDeliveryOrders     Boolean  @default(true)
+  deliveryToken           String?  @unique @db.VarChar(64)
 
   status BranchStatus @default(ACTIVE)
 
@@ -1027,13 +1028,14 @@ model Order {
   id             String  @id @default(uuid()) @db.Uuid
   restaurantId   String  @db.Uuid
   branchId       String  @db.Uuid
-  tableId        String  @db.Uuid
-  tableSessionId String  @db.Uuid
+  tableId        String? @db.Uuid
+  tableSessionId String? @db.Uuid
   customerId     String? @db.Uuid
   invoiceId      String? @db.Uuid
 
   orderNumber    String      @db.VarChar(40)
   idempotencyKey String      @db.VarChar(120)
+  trackingToken  String?     @db.VarChar(64)
   orderType      OrderType   @default(DINE_IN)
   status         OrderStatus @default(PLACED)
 
@@ -1063,10 +1065,10 @@ model Order {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  restaurant   Restaurant      @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
-  branch       Branch          @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
-  table        RestaurantTable @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
-  tableSession TableSession    @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  restaurant   Restaurant       @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch       Branch           @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  table        RestaurantTable? @relation(fields: [tableId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  tableSession TableSession?    @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
   customer     Customer?       @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
   invoice      Invoice?        @relation(fields: [invoiceId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: SetNull)
 
@@ -1082,6 +1084,7 @@ model Order {
   @@unique([id, branchId, restaurantId])
   @@index([restaurantId, branchId, status, placedAt])
   @@index([tableSessionId, placedAt])
+  @@index([branchId, trackingToken])
   @@index([invoiceId])
   @@map("orders")
 }
@@ -1297,7 +1300,8 @@ model Invoice {
   id             String  @id @default(uuid()) @db.Uuid
   restaurantId   String  @db.Uuid
   branchId       String  @db.Uuid
-  tableSessionId String  @db.Uuid
+  tableSessionId String? @db.Uuid
+  orderId        String? @db.Uuid
   customerId     String? @db.Uuid
   issuedByUserId String? @db.Uuid
 
@@ -1345,9 +1349,9 @@ model Invoice {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
-  branch       Branch       @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
-  tableSession TableSession @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
+  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  branch       Branch        @relation(fields: [branchId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  tableSession TableSession? @relation(fields: [tableSessionId, branchId, restaurantId], references: [id, branchId, restaurantId], onDelete: Restrict)
   customer     Customer?    @relation(fields: [customerId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
 
   items    InvoiceItem[]
@@ -1360,6 +1364,7 @@ model Invoice {
   @@unique([id, branchId, restaurantId])
   @@index([restaurantId, branchId, status, issuedAt])
   @@index([tableSessionId])
+  @@index([orderId])
   @@map("invoices")
 }
 

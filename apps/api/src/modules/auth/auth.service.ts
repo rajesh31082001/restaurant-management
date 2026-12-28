@@ -20,6 +20,7 @@ import {
 } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { PasswordHasher } from '../../common/security/password-hasher.service.js';
+import { generateDeliveryToken } from '../../common/tokens/delivery-token.js';
 import { AuditService } from '../audit/audit.service.js';
 import { USER_SAFE_SELECT } from '../users/users.service.js';
 import { AuthEmailService } from './auth-email.service.js';
@@ -240,6 +241,7 @@ export class AuthService {
             name: dto.branchName?.trim() || 'Main Branch',
             code: dto.branchCode?.trim().toUpperCase() || 'MAIN',
             timezone,
+            deliveryToken: generateDeliveryToken(),
             status: BranchStatus.ACTIVE,
           },
           select: {

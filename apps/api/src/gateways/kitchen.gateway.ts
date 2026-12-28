@@ -177,9 +177,11 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
       payload: order,
     };
     this.server.to(this.branchRoom(order.branchId)).emit('order.created', envelope);
-    this.server
-      .to(this.sessionRoom(order.tableSessionId))
-      .emit('order.created', envelope);
+    if (order.tableSessionId) {
+      this.server
+        .to(this.sessionRoom(order.tableSessionId))
+        .emit('order.created', envelope);
+    }
   }
 
   emitOrderUpdated(order: ReturnType<typeof serializeOrder>): void {
@@ -190,9 +192,11 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
       payload: order,
     };
     this.server.to(this.branchRoom(order.branchId)).emit('order.updated', envelope);
-    this.server
-      .to(this.sessionRoom(order.tableSessionId))
-      .emit('order.updated', envelope);
+    if (order.tableSessionId) {
+      this.server
+        .to(this.sessionRoom(order.tableSessionId))
+        .emit('order.updated', envelope);
+    }
   }
 
   emitTicketEvent(
@@ -246,7 +250,7 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
   emitInvoiceUpdated(invoice: {
     id: string;
     branchId: string;
-    tableSessionId: string;
+    tableSessionId?: string | null;
   }): void {
     if (!this.server) return;
     const envelope: KdsEventEnvelope<typeof invoice> = {
@@ -257,9 +261,11 @@ export class KitchenGateway implements OnGatewayInit, OnGatewayDisconnect {
     this.server
       .to(this.branchRoom(invoice.branchId))
       .emit('invoice.updated', envelope);
-    this.server
-      .to(this.sessionRoom(invoice.tableSessionId))
-      .emit('invoice.updated', envelope);
+    if (invoice.tableSessionId) {
+      this.server
+        .to(this.sessionRoom(invoice.tableSessionId))
+        .emit('invoice.updated', envelope);
+    }
   }
 
   emitPaymentUpdated(payment: {

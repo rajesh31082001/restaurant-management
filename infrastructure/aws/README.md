@@ -1,5 +1,7 @@
 # AWS Production Deployment & Operations Checklist
 
+> **Free-Tier Hybrid Guide (AWS Amplify + EC2 Docker/Caddy):** See [docs/amplify-ec2-deployment-guide.md](../../docs/amplify-ec2-deployment-guide.md) alongside `amplify.yml`, `infrastructure/aws/docker-compose.ec2.yml`, `infrastructure/aws/Caddyfile`, and `infrastructure/aws/.env.ec2.example`.
+
 ## Recommended Network & Service Topology
 
 - **Route 53**: `app.<domain>` (Admin Web), `menu.<domain>` (Customer QR PWA), `api.<domain>` (NestJS API).

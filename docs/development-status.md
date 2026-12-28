@@ -37,5 +37,6 @@
   - `20261217191929_add_phase12_reporting_daily_summaries` (applied)
   - `20261218135552_add_phase13_customer_feedback` (applied)
   - `20261220031345_add_branch_geofence_and_delivery_orders` (applied)
+  - `20261220165500_add_standalone_delivery_links` (applied)
 - **Next Milestone**:
   - Run a single-restaurant real pilot in staging, configure production AWS secrets/domains, and run `prisma migrate deploy`.

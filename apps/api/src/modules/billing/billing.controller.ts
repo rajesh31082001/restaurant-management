@@ -125,6 +125,30 @@ export class BillingController {
     );
   }
 
+  @Post('branches/:branchId/invoices/from-order/:orderId')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.BILLING_MANAGE)
+  @ApiOperation({
+    summary:
+      'Generate an immutable CGST/SGST/IGST invoice for a standalone delivery order (without table session)',
+  })
+  @ApiCreatedResponse({ description: 'Invoice issued for order' })
+  createFromOrder(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Param('orderId', ParseUUIDPipe) orderId: string,
+    @Body() dto: CreateSessionInvoiceDto,
+    @Req() req: Request,
+  ) {
+    return this.billingService.createInvoiceFromOrder(
+      tenant,
+      orderId,
+      actorUserId,
+      dto,
+      req.ip,
+    );
+  }
+
   @Get('branches/:branchId/invoices')
   @TenantScope({ branchParam: 'branchId' })
   @RequirePermissions(Permission.BILLING_READ)

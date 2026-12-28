@@ -18,6 +18,10 @@ RUN DATABASE_URL="postgresql://user:pass@localhost:5432/restro_management" \
     npx --workspace=@restro/api prisma generate
 RUN npm run build --workspace=@restro/api
 
+FROM builder AS migrator
+WORKDIR /app
+CMD ["npx", "--workspace=@restro/api", "prisma", "migrate", "deploy"]
+
 FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production

@@ -11,6 +11,13 @@ export type OrderStatus =
   | 'CANCELLED'
   | 'REJECTED';
 
+export interface TaxSummary {
+  name: string;
+  ratePercent: number;
+  gstType: string;
+  taxInclusivePrices: boolean;
+}
+
 export interface QrResolutionResponse {
   qrTokenId: string;
   restaurant: {
@@ -35,6 +42,7 @@ export interface QrResolutionResponse {
     deliveryMaxDistanceKm?: number;
     allowDeliveryOrders?: boolean;
   };
+  taxSummary?: TaxSummary;
   table: {
     id: string;
     tableNumber: string;
@@ -156,6 +164,7 @@ export interface CustomerOrderItem {
 
 export interface CustomerOrder {
   id: string;
+  invoiceId?: string | null;
   orderNumber: string;
   orderType?: OrderType;
   status: OrderStatus;
@@ -172,6 +181,22 @@ export interface CustomerOrder {
 }
 
 export interface SessionOrdersResponse extends QrResolutionResponse {
+  orders: CustomerOrder[];
+}
+
+export interface DeliveryResolutionResponse {
+  deliveryToken: string;
+  restaurant: QrResolutionResponse['restaurant'];
+  branch: QrResolutionResponse['branch'] & {
+    addressLine1?: string | null;
+    city?: string | null;
+    state?: string | null;
+    postalCode?: string | null;
+  };
+  taxSummary?: TaxSummary;
+}
+
+export interface DeliveryOrdersResponse extends DeliveryResolutionResponse {
   orders: CustomerOrder[];
 }
 

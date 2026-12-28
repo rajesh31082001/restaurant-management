@@ -1,0 +1,34 @@
+version: 1
+applications:
+  - appRoot: apps/customer-web
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - (cd ../.. && npm ci --workspace=@restro/customer-web --include-workspace-root)
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - ../../node_modules/**/*
+  - appRoot: apps/admin-web
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - (cd ../.. && npm ci --workspace=@restro/admin-web --include-workspace-root)
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - ../../node_modules/**/*

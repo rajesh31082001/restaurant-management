@@ -206,7 +206,11 @@ export function OverviewPage() {
                       <span className="font-mono font-semibold text-slate-900">
                         {order.orderNumber}
                       </span>
-                      <Badge>Table {order.table.tableNumber}</Badge>
+                      <Badge>
+                        {order.orderType === 'DELIVERY' || !order.table
+                          ? 'DELIVERY'
+                          : `Table ${order.table.tableNumber}`}
+                      </Badge>
                       <Badge
                         variant={
                           order.status === 'READY'

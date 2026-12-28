@@ -165,6 +165,7 @@ export const BranchScalarFieldEnum = {
   dineInMaxDistanceMeters: 'dineInMaxDistanceMeters',
   deliveryMaxDistanceKm: 'deliveryMaxDistanceKm',
   allowDeliveryOrders: 'allowDeliveryOrders',
+  deliveryToken: 'deliveryToken',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -554,6 +555,7 @@ export const OrderScalarFieldEnum = {
   invoiceId: 'invoiceId',
   orderNumber: 'orderNumber',
   idempotencyKey: 'idempotencyKey',
+  trackingToken: 'trackingToken',
   orderType: 'orderType',
   status: 'status',
   deliveryAddress: 'deliveryAddress',
@@ -734,6 +736,7 @@ export const InvoiceScalarFieldEnum = {
   restaurantId: 'restaurantId',
   branchId: 'branchId',
   tableSessionId: 'tableSessionId',
+  orderId: 'orderId',
   customerId: 'customerId',
   issuedByUserId: 'issuedByUserId',
   invoiceNumber: 'invoiceNumber',

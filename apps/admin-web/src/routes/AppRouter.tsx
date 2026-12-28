@@ -1,24 +1,73 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminBranchProvider, useAdminBranch } from '@/hooks/useAdminBranch';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { getDefaultLandingPath, hasPermission } from '@/lib/permissions';
-import { CashierDeskPage } from '@/pages/CashierDeskPage';
-import { FeedbackPage } from '@/pages/FeedbackPage';
-import { InventoryPage } from '@/pages/InventoryPage';
-import { KitchenDisplayPage } from '@/pages/KitchenDisplayPage';
 import { LoginPage } from '@/pages/LoginPage';
-import { ManagementPage } from '@/pages/ManagementPage';
-import { MenuManagementPage } from '@/pages/MenuManagementPage';
-import { NotificationsPage } from '@/pages/NotificationsPage';
-import { OrdersPage } from '@/pages/OrdersPage';
-import { PlatformAdminPage } from '@/pages/PlatformAdminPage';
-import { ReportsPage } from '@/pages/ReportsPage';
-import { OverviewPage } from '@/pages/OverviewPage';
-import { TablesFloorPage } from '@/pages/TablesFloorPage';
-import { WaiterCallsPage } from '@/pages/WaiterCallsPage';
-import { WaiterDashboardPage } from '@/pages/WaiterDashboardPage';
 import { useAuthStore } from '@/stores/auth-store';
-import type { ReactNode } from 'react';
+
+const CashierDeskPage = lazy(() =>
+  import('@/pages/CashierDeskPage').then((m) => ({
+    default: m.CashierDeskPage,
+  })),
+);
+const FeedbackPage = lazy(() =>
+  import('@/pages/FeedbackPage').then((m) => ({ default: m.FeedbackPage })),
+);
+const InventoryPage = lazy(() =>
+  import('@/pages/InventoryPage').then((m) => ({ default: m.InventoryPage })),
+);
+const KitchenDisplayPage = lazy(() =>
+  import('@/pages/KitchenDisplayPage').then((m) => ({
+    default: m.KitchenDisplayPage,
+  })),
+);
+const ManagementPage = lazy(() =>
+  import('@/pages/ManagementPage').then((m) => ({ default: m.ManagementPage })),
+);
+const MenuManagementPage = lazy(() =>
+  import('@/pages/MenuManagementPage').then((m) => ({
+    default: m.MenuManagementPage,
+  })),
+);
+const NotificationsPage = lazy(() =>
+  import('@/pages/NotificationsPage').then((m) => ({
+    default: m.NotificationsPage,
+  })),
+);
+const OrdersPage = lazy(() =>
+  import('@/pages/OrdersPage').then((m) => ({ default: m.OrdersPage })),
+);
+const OverviewPage = lazy(() =>
+  import('@/pages/OverviewPage').then((m) => ({ default: m.OverviewPage })),
+);
+const PlatformAdminPage = lazy(() =>
+  import('@/pages/PlatformAdminPage').then((m) => ({
+    default: m.PlatformAdminPage,
+  })),
+);
+const ReportsPage = lazy(() =>
+  import('@/pages/ReportsPage').then((m) => ({ default: m.ReportsPage })),
+);
+const TablesFloorPage = lazy(() =>
+  import('@/pages/TablesFloorPage').then((m) => ({
+    default: m.TablesFloorPage,
+  })),
+);
+const WaiterCallsPage = lazy(() =>
+  import('@/pages/WaiterCallsPage').then((m) => ({
+    default: m.WaiterCallsPage,
+  })),
+);
+const WaiterDashboardPage = lazy(() =>
+  import('@/pages/WaiterDashboardPage').then((m) => ({
+    default: m.WaiterDashboardPage,
+  })),
+);
+
+function RouteLoadingFallback() {
+  return <p className="p-4 text-sm text-slate-500">Loading module...</p>;
+}
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const accessToken = useAuthStore((s) => s.tokens?.accessToken);
@@ -78,7 +127,9 @@ export function AppRouter() {
           element={
             <RequireAuth>
               <AdminBranchProvider>
-                <AdminLayout />
+                <Suspense fallback={<RouteLoadingFallback />}>
+                  <AdminLayout />
+                </Suspense>
               </AdminBranchProvider>
             </RequireAuth>
           }

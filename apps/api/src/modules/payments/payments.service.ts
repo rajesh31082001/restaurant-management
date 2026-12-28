@@ -416,6 +416,129 @@ export class PaymentsService {
     });
   }
 
+  async getOrIssueDeliveryOrderInvoice(
+    deliveryToken: string,
+    orderId: string,
+    trackingToken: string,
+    ipAddress?: string,
+  ) {
+    const cleanDeliveryToken = deliveryToken.trim();
+    const cleanTrackingToken = trackingToken.trim();
+    if (!cleanDeliveryToken || !cleanTrackingToken) {
+      throw new NotFoundException('Delivery order or tracking token is invalid');
+    }
+
+    const branch = await this.prisma.branch.findFirst({
+      where: { deliveryToken: cleanDeliveryToken },
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        timezone: true,
+        restaurant: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            logoUrl: true,
+            settings: {
+              select: {
+                currency: true,
+                taxInclusivePrices: true,
+                allowOnlineOrders: true,
+                allowCashPayments: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!branch) {
+      throw new NotFoundException('Delivery link is invalid');
+    }
+
+    const order = await this.prisma.order.findFirst({
+      where: {
+        id: orderId,
+        branchId: branch.id,
+        restaurantId: branch.restaurant.id,
+        trackingToken: cleanTrackingToken,
+      },
+      select: { id: true },
+    });
+
+    if (!order) {
+      throw new NotFoundException('Delivery order not found for tracking token');
+    }
+
+    const invoice = await this.billingService.issueOrGetOrderInvoice({
+      restaurantId: branch.restaurant.id,
+      branchId: branch.id,
+      orderId: order.id,
+      ipAddress,
+    });
+
+    return {
+      restaurant: {
+        id: branch.restaurant.id,
+        name: branch.restaurant.name,
+        slug: branch.restaurant.slug,
+        logoUrl: branch.restaurant.logoUrl,
+        currency: branch.restaurant.settings?.currency ?? 'INR',
+        taxInclusivePrices:
+          branch.restaurant.settings?.taxInclusivePrices ?? false,
+        allowOnlineOrders: branch.restaurant.settings?.allowOnlineOrders ?? true,
+        allowCashPayments: branch.restaurant.settings?.allowCashPayments ?? true,
+      },
+      branch: {
+        id: branch.id,
+        name: branch.name,
+        code: branch.code,
+        timezone: branch.timezone,
+      },
+      invoice,
+    };
+  }
+
+  async initiateDeliveryOrderPayment(
+    deliveryToken: string,
+    orderId: string,
+    trackingToken: string,
+    dto: CustomerCreatePaymentDto,
+    ipAddress?: string,
+  ) {
+    if (dto.method === PaymentMethod.CASH || dto.method === PaymentMethod.OTHER) {
+      throw new BadRequestException(
+        'Cash payments must be settled with delivery staff or counter',
+      );
+    }
+    if (dto.provider === PaymentProviderType.MANUAL_CASH) {
+      throw new BadRequestException('Invalid provider for customer self-pay');
+    }
+
+    const { invoice } = await this.getOrIssueDeliveryOrderInvoice(
+      deliveryToken,
+      orderId,
+      trackingToken,
+      ipAddress,
+    );
+
+    return this.initiatePayment({
+      restaurantId: invoice.restaurantId,
+      branchId: invoice.branchId,
+      invoiceId: invoice.id,
+      actorUserId: null,
+      idempotencyKey: dto.idempotencyKey,
+      method: dto.method,
+      provider: dto.provider,
+      amount: dto.amount,
+      tipAmount: dto.tipAmount,
+      confirmImmediately: false,
+      ipAddress,
+    });
+  }
+
   // --------------------------------
   // WEBHOOK VERIFICATION & RECONCILIATION
   // --------------------------------

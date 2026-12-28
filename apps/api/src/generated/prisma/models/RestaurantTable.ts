@@ -542,6 +542,11 @@ export type RestaurantTableScalarRelationFilter = {
   isNot?: Prisma.RestaurantTableWhereInput
 }
 
+export type RestaurantTableNullableScalarRelationFilter = {
+  is?: Prisma.RestaurantTableWhereInput | null
+  isNot?: Prisma.RestaurantTableWhereInput | null
+}
+
 export type RestaurantTableCreateNestedManyWithoutBranchInput = {
   create?: Prisma.XOR<Prisma.RestaurantTableCreateWithoutBranchInput, Prisma.RestaurantTableUncheckedCreateWithoutBranchInput> | Prisma.RestaurantTableCreateWithoutBranchInput[] | Prisma.RestaurantTableUncheckedCreateWithoutBranchInput[]
   connectOrCreate?: Prisma.RestaurantTableCreateOrConnectWithoutBranchInput | Prisma.RestaurantTableCreateOrConnectWithoutBranchInput[]
@@ -622,10 +627,12 @@ export type RestaurantTableCreateNestedOneWithoutOrdersInput = {
   connect?: Prisma.RestaurantTableWhereUniqueInput
 }
 
-export type RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput = {
+export type RestaurantTableUpdateOneWithoutOrdersNestedInput = {
   create?: Prisma.XOR<Prisma.RestaurantTableCreateWithoutOrdersInput, Prisma.RestaurantTableUncheckedCreateWithoutOrdersInput>
   connectOrCreate?: Prisma.RestaurantTableCreateOrConnectWithoutOrdersInput
   upsert?: Prisma.RestaurantTableUpsertWithoutOrdersInput
+  disconnect?: Prisma.RestaurantTableWhereInput | boolean
+  delete?: Prisma.RestaurantTableWhereInput | boolean
   connect?: Prisma.RestaurantTableWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.RestaurantTableUpdateToOneWithWhereWithoutOrdersInput, Prisma.RestaurantTableUpdateWithoutOrdersInput>, Prisma.RestaurantTableUncheckedUpdateWithoutOrdersInput>
 }

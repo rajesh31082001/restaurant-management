@@ -18,6 +18,7 @@
 7. `20261214184806_add_phase7_kitchen_kds` — Added `kitchen_stations`, `kitchen_tickets`, `kitchen_ticket_items`, `order_cancellations`, and `Order.rejectedAt` with composite `(id, branchId, restaurantId)` foreign keys.
 8. `20261217180523_add_phase9_billing_gst_payments` — Added `tax_rates`, `invoices`, `invoice_items`, `payments`, `payment_transactions`, `refunds`, `payment_webhook_events`, `Order.invoiceId`, `Branch.gstin/upiVpa/upiPayeeName`, and `RestaurantSettings.upiVpa/upiPayeeName/invoicePrefix/defaultGstType` with composite tenant/branch FKs, idempotency unique keys, and immutable `Decimal(10,2)` invoice snapshots.
 9. `20261220031345_add_branch_geofence_and_delivery_orders` — Added `OrderType` enum (`DINE_IN`, `DELIVERY`), branch location & geofence settings (`latitude`, `longitude`, `dineInMaxDistanceMeters`, `deliveryMaxDistanceKm`, `allowDeliveryOrders`), and delivery order metadata (`orderType`, `deliveryAddress`, `customerLatitude`, `customerLongitude`, `distanceMeters` on `orders`).
+10. `20261220165500_add_standalone_delivery_links` — Added `Branch.deliveryToken` (unique per-branch Google Maps / public delivery storefront token, backfilled for existing branches), made `Order.tableId`, `Order.tableSessionId`, and `Invoice.tableSessionId` nullable for decoupled delivery orders, and added `Order.trackingToken` and `Invoice.orderId` for private delivery tracking and standalone billing.
 
 ## Core Schema Summary
 

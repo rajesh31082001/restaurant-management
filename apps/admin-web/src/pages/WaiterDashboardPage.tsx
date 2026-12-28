@@ -252,7 +252,10 @@ export function WaiterDashboardPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-slate-900">
-                      Table {order.table.tableNumber} · {order.orderNumber}
+                      {order.orderType === 'DELIVERY' || !order.table
+                        ? 'DELIVERY'
+                        : `Table ${order.table.tableNumber}`}{' '}
+                      · {order.orderNumber}
                     </span>
                     <Badge variant="success">READY</Badge>
                   </div>

@@ -10,7 +10,7 @@ import {
   toPaise,
   useCartStore,
 } from '@/stores/cart-store';
-import type { OrderType, PlaceOrderPayload } from '@/types/customer';
+import type { OrderType, PlaceOrderPayload, TaxSummary } from '@/types/customer';
 
 interface CartCheckoutSheetProps {
   open: boolean;
@@ -20,6 +20,8 @@ interface CartCheckoutSheetProps {
   errorMessage: string | null;
   locationAccess: CustomerLocationAccess;
   customerCoords: { latitude: number; longitude: number } | null;
+  deliveryOnly?: boolean;
+  taxSummary?: TaxSummary;
   onRetryLocation: () => void;
   onSubmitOrder: (payload: PlaceOrderPayload) => Promise<void>;
 }
@@ -32,13 +34,17 @@ export function CartCheckoutSheet({
   errorMessage,
   locationAccess,
   customerCoords,
+  deliveryOnly = false,
+  taxSummary,
   onRetryLocation,
   onSubmitOrder,
 }: CartCheckoutSheetProps) {
   const { items, idempotencyKey, updateQuantity, removeItem } = useCartStore();
   const { subtotalPaise } = calculateCartTotals(items);
 
-  const [orderType, setOrderType] = useState<OrderType>('DINE_IN');
+  const [orderType, setOrderType] = useState<OrderType>(
+    deliveryOnly ? 'DELIVERY' : 'DINE_IN',
+  );
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [customerName, setCustomerName] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -48,17 +54,20 @@ export function CartCheckoutSheet({
   const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!locationAccess.canDineIn && locationAccess.canDelivery) {
+    if (deliveryOnly) {
+      setOrderType('DELIVERY');
+    } else if (!locationAccess.canDineIn && locationAccess.canDelivery) {
       setOrderType('DELIVERY');
     } else if (locationAccess.canDineIn && !locationAccess.canDelivery) {
       setOrderType('DINE_IN');
     }
-  }, [locationAccess.canDineIn, locationAccess.canDelivery]);
+  }, [deliveryOnly, locationAccess.canDineIn, locationAccess.canDelivery]);
 
-  const orderingBlockedByLocation =
-    locationAccess.geofenceEnabled &&
-    !locationAccess.canDineIn &&
-    !locationAccess.canDelivery;
+  const orderingBlockedByLocation = deliveryOnly
+    ? locationAccess.geofenceEnabled && !locationAccess.canDelivery
+    : locationAccess.geofenceEnabled &&
+      !locationAccess.canDineIn &&
+      !locationAccess.canDelivery;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -249,34 +258,36 @@ export function CartCheckoutSheet({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                disabled={!locationAccess.canDineIn}
-                onClick={() => setOrderType('DINE_IN')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
-                  orderType === 'DINE_IN'
-                    ? 'border-orange-600 bg-orange-50 text-orange-700'
-                    : 'border-stone-200 bg-white text-stone-700'
-                }`}
-              >
-                <Utensils className="h-3.5 w-3.5" />
-                Dine-In (Table)
-              </button>
-              <button
-                type="button"
-                disabled={!locationAccess.canDelivery}
-                onClick={() => setOrderType('DELIVERY')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
-                  orderType === 'DELIVERY'
-                    ? 'border-orange-600 bg-orange-50 text-orange-700'
-                    : 'border-stone-200 bg-white text-stone-700'
-                }`}
-              >
-                <Truck className="h-3.5 w-3.5" />
-                Delivery
-              </button>
-            </div>
+            {!deliveryOnly && (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  disabled={!locationAccess.canDineIn}
+                  onClick={() => setOrderType('DINE_IN')}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
+                    orderType === 'DINE_IN'
+                      ? 'border-orange-600 bg-orange-50 text-orange-700'
+                      : 'border-stone-200 bg-white text-stone-700'
+                  }`}
+                >
+                  <Utensils className="h-3.5 w-3.5" />
+                  Dine-In (Table)
+                </button>
+                <button
+                  type="button"
+                  disabled={!locationAccess.canDelivery}
+                  onClick={() => setOrderType('DELIVERY')}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
+                    orderType === 'DELIVERY'
+                      ? 'border-orange-600 bg-orange-50 text-orange-700'
+                      : 'border-stone-200 bg-white text-stone-700'
+                  }`}
+                >
+                  <Truck className="h-3.5 w-3.5" />
+                  Delivery
+                </button>
+              </div>
+            )}
 
             {orderType === 'DELIVERY' && (
               <div>
@@ -380,7 +391,7 @@ export function CartCheckoutSheet({
           )}
 
           <div className="border-t border-stone-200 pt-3">
-            <div className="mb-3 flex items-center justify-between text-sm">
+            <div className="mb-1 flex items-center justify-between text-sm">
               <span className="text-stone-600">
                 Estimated Subtotal (verified by kitchen)
               </span>
@@ -388,6 +399,14 @@ export function CartCheckoutSheet({
                 {formatCurrency(subtotalPaise, currency)}
               </span>
             </div>
+            {taxSummary && taxSummary.ratePercent > 0 && (
+              <p className="mb-3 text-xs text-stone-500">
+                {taxSummary.taxInclusivePrices
+                  ? `Prices include ${taxSummary.ratePercent}% ${taxSummary.name}`
+                  : `+ ${taxSummary.ratePercent}% ${taxSummary.name} added on GST invoice`}
+              </p>
+            )}
+            {(!taxSummary || taxSummary.ratePercent <= 0) && <div className="mb-2" />}
 
             <Button
               type="submit"

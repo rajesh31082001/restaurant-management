@@ -56,6 +56,7 @@ export type OrderMinAggregateOutputType = {
   invoiceId: string | null
   orderNumber: string | null
   idempotencyKey: string | null
+  trackingToken: string | null
   orderType: $Enums.OrderType | null
   status: $Enums.OrderStatus | null
   deliveryAddress: string | null
@@ -91,6 +92,7 @@ export type OrderMaxAggregateOutputType = {
   invoiceId: string | null
   orderNumber: string | null
   idempotencyKey: string | null
+  trackingToken: string | null
   orderType: $Enums.OrderType | null
   status: $Enums.OrderStatus | null
   deliveryAddress: string | null
@@ -126,6 +128,7 @@ export type OrderCountAggregateOutputType = {
   invoiceId: number
   orderNumber: number
   idempotencyKey: number
+  trackingToken: number
   orderType: number
   status: number
   deliveryAddress: number
@@ -183,6 +186,7 @@ export type OrderMinAggregateInputType = {
   invoiceId?: true
   orderNumber?: true
   idempotencyKey?: true
+  trackingToken?: true
   orderType?: true
   status?: true
   deliveryAddress?: true
@@ -218,6 +222,7 @@ export type OrderMaxAggregateInputType = {
   invoiceId?: true
   orderNumber?: true
   idempotencyKey?: true
+  trackingToken?: true
   orderType?: true
   status?: true
   deliveryAddress?: true
@@ -253,6 +258,7 @@ export type OrderCountAggregateInputType = {
   invoiceId?: true
   orderNumber?: true
   idempotencyKey?: true
+  trackingToken?: true
   orderType?: true
   status?: true
   deliveryAddress?: true
@@ -369,12 +375,13 @@ export type OrderGroupByOutputType = {
   id: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId: string | null
+  tableSessionId: string | null
   customerId: string | null
   invoiceId: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken: string | null
   orderType: $Enums.OrderType
   status: $Enums.OrderStatus
   deliveryAddress: string | null
@@ -427,12 +434,13 @@ export type OrderWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   restaurantId?: Prisma.UuidFilter<"Order"> | string
   branchId?: Prisma.UuidFilter<"Order"> | string
-  tableId?: Prisma.UuidFilter<"Order"> | string
-  tableSessionId?: Prisma.UuidFilter<"Order"> | string
+  tableId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  tableSessionId?: Prisma.UuidNullableFilter<"Order"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Order"> | string | null
   invoiceId?: Prisma.UuidNullableFilter<"Order"> | string | null
   orderNumber?: Prisma.StringFilter<"Order"> | string
   idempotencyKey?: Prisma.StringFilter<"Order"> | string
+  trackingToken?: Prisma.StringNullableFilter<"Order"> | string | null
   orderType?: Prisma.EnumOrderTypeFilter<"Order"> | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   deliveryAddress?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -458,8 +466,8 @@ export type OrderWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
-  table?: Prisma.XOR<Prisma.RestaurantTableScalarRelationFilter, Prisma.RestaurantTableWhereInput>
-  tableSession?: Prisma.XOR<Prisma.TableSessionScalarRelationFilter, Prisma.TableSessionWhereInput>
+  table?: Prisma.XOR<Prisma.RestaurantTableNullableScalarRelationFilter, Prisma.RestaurantTableWhereInput> | null
+  tableSession?: Prisma.XOR<Prisma.TableSessionNullableScalarRelationFilter, Prisma.TableSessionWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   invoice?: Prisma.XOR<Prisma.InvoiceNullableScalarRelationFilter, Prisma.InvoiceWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
@@ -473,12 +481,13 @@ export type OrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  tableId?: Prisma.SortOrder
-  tableSessionId?: Prisma.SortOrder
+  tableId?: Prisma.SortOrderInput | Prisma.SortOrder
+  tableSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderNumber?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  trackingToken?: Prisma.SortOrderInput | Prisma.SortOrder
   orderType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deliveryAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -526,12 +535,13 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   restaurantId?: Prisma.UuidFilter<"Order"> | string
   branchId?: Prisma.UuidFilter<"Order"> | string
-  tableId?: Prisma.UuidFilter<"Order"> | string
-  tableSessionId?: Prisma.UuidFilter<"Order"> | string
+  tableId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  tableSessionId?: Prisma.UuidNullableFilter<"Order"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Order"> | string | null
   invoiceId?: Prisma.UuidNullableFilter<"Order"> | string | null
   orderNumber?: Prisma.StringFilter<"Order"> | string
   idempotencyKey?: Prisma.StringFilter<"Order"> | string
+  trackingToken?: Prisma.StringNullableFilter<"Order"> | string | null
   orderType?: Prisma.EnumOrderTypeFilter<"Order"> | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   deliveryAddress?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -557,8 +567,8 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
-  table?: Prisma.XOR<Prisma.RestaurantTableScalarRelationFilter, Prisma.RestaurantTableWhereInput>
-  tableSession?: Prisma.XOR<Prisma.TableSessionScalarRelationFilter, Prisma.TableSessionWhereInput>
+  table?: Prisma.XOR<Prisma.RestaurantTableNullableScalarRelationFilter, Prisma.RestaurantTableWhereInput> | null
+  tableSession?: Prisma.XOR<Prisma.TableSessionNullableScalarRelationFilter, Prisma.TableSessionWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   invoice?: Prisma.XOR<Prisma.InvoiceNullableScalarRelationFilter, Prisma.InvoiceWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
@@ -572,12 +582,13 @@ export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  tableId?: Prisma.SortOrder
-  tableSessionId?: Prisma.SortOrder
+  tableId?: Prisma.SortOrderInput | Prisma.SortOrder
+  tableSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderNumber?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  trackingToken?: Prisma.SortOrderInput | Prisma.SortOrder
   orderType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deliveryAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -615,12 +626,13 @@ export type OrderScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   restaurantId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   branchId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
-  tableId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
-  tableSessionId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
+  tableId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
+  tableSessionId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
   customerId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
   invoiceId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
   orderNumber?: Prisma.StringWithAggregatesFilter<"Order"> | string
   idempotencyKey?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  trackingToken?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   orderType?: Prisma.EnumOrderTypeWithAggregatesFilter<"Order"> | $Enums.OrderType
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
   deliveryAddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -650,6 +662,7 @@ export type OrderCreateInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -675,8 +688,8 @@ export type OrderCreateInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -690,12 +703,13 @@ export type OrderUncheckedCreateInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -730,6 +744,7 @@ export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -755,8 +770,8 @@ export type OrderUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -770,12 +785,13 @@ export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -810,12 +826,13 @@ export type OrderCreateManyInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -845,6 +862,7 @@ export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -874,12 +892,13 @@ export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -946,6 +965,7 @@ export type OrderCountOrderByAggregateInput = {
   invoiceId?: Prisma.SortOrder
   orderNumber?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  trackingToken?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deliveryAddress?: Prisma.SortOrder
@@ -991,6 +1011,7 @@ export type OrderMaxOrderByAggregateInput = {
   invoiceId?: Prisma.SortOrder
   orderNumber?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  trackingToken?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deliveryAddress?: Prisma.SortOrder
@@ -1026,6 +1047,7 @@ export type OrderMinOrderByAggregateInput = {
   invoiceId?: Prisma.SortOrder
   orderNumber?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  trackingToken?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deliveryAddress?: Prisma.SortOrder
@@ -1407,6 +1429,7 @@ export type OrderCreateWithoutRestaurantInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1431,8 +1454,8 @@ export type OrderCreateWithoutRestaurantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -1445,12 +1468,13 @@ export type OrderCreateWithoutRestaurantInput = {
 export type OrderUncheckedCreateWithoutRestaurantInput = {
   id?: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1514,12 +1538,13 @@ export type OrderScalarWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   restaurantId?: Prisma.UuidFilter<"Order"> | string
   branchId?: Prisma.UuidFilter<"Order"> | string
-  tableId?: Prisma.UuidFilter<"Order"> | string
-  tableSessionId?: Prisma.UuidFilter<"Order"> | string
+  tableId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  tableSessionId?: Prisma.UuidNullableFilter<"Order"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Order"> | string | null
   invoiceId?: Prisma.UuidNullableFilter<"Order"> | string | null
   orderNumber?: Prisma.StringFilter<"Order"> | string
   idempotencyKey?: Prisma.StringFilter<"Order"> | string
+  trackingToken?: Prisma.StringNullableFilter<"Order"> | string | null
   orderType?: Prisma.EnumOrderTypeFilter<"Order"> | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   deliveryAddress?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -1549,6 +1574,7 @@ export type OrderCreateWithoutBranchInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1573,8 +1599,8 @@ export type OrderCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -1586,12 +1612,13 @@ export type OrderCreateWithoutBranchInput = {
 
 export type OrderUncheckedCreateWithoutBranchInput = {
   id?: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1652,6 +1679,7 @@ export type OrderCreateWithoutTableInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1677,7 +1705,7 @@ export type OrderCreateWithoutTableInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -1689,11 +1717,12 @@ export type OrderCreateWithoutTableInput = {
 
 export type OrderUncheckedCreateWithoutTableInput = {
   id?: string
-  tableSessionId: string
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1754,6 +1783,7 @@ export type OrderCreateWithoutTableSessionInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1779,7 +1809,7 @@ export type OrderCreateWithoutTableSessionInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -1791,11 +1821,12 @@ export type OrderCreateWithoutTableSessionInput = {
 
 export type OrderUncheckedCreateWithoutTableSessionInput = {
   id?: string
-  tableId: string
+  tableId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1856,6 +1887,7 @@ export type OrderCreateWithoutCustomerInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1881,8 +1913,8 @@ export type OrderCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
@@ -1894,11 +1926,12 @@ export type OrderCreateWithoutCustomerInput = {
 export type OrderUncheckedCreateWithoutCustomerInput = {
   id?: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1959,6 +1992,7 @@ export type OrderCreateWithoutItemsInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -1984,8 +2018,8 @@ export type OrderCreateWithoutItemsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
@@ -1998,12 +2032,13 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2053,6 +2088,7 @@ export type OrderUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2078,8 +2114,8 @@ export type OrderUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
@@ -2092,12 +2128,13 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2131,6 +2168,7 @@ export type OrderCreateWithoutStatusHistoryInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2156,8 +2194,8 @@ export type OrderCreateWithoutStatusHistoryInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -2170,12 +2208,13 @@ export type OrderUncheckedCreateWithoutStatusHistoryInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2225,6 +2264,7 @@ export type OrderUpdateWithoutStatusHistoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2250,8 +2290,8 @@ export type OrderUpdateWithoutStatusHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -2264,12 +2304,13 @@ export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2303,6 +2344,7 @@ export type OrderCreateWithoutCancellationInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2328,8 +2370,8 @@ export type OrderCreateWithoutCancellationInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -2342,12 +2384,13 @@ export type OrderUncheckedCreateWithoutCancellationInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2397,6 +2440,7 @@ export type OrderUpdateWithoutCancellationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2422,8 +2466,8 @@ export type OrderUpdateWithoutCancellationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -2436,12 +2480,13 @@ export type OrderUncheckedUpdateWithoutCancellationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2475,6 +2520,7 @@ export type OrderCreateWithoutKitchenTicketsInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2500,8 +2546,8 @@ export type OrderCreateWithoutKitchenTicketsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -2514,12 +2560,13 @@ export type OrderUncheckedCreateWithoutKitchenTicketsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2569,6 +2616,7 @@ export type OrderUpdateWithoutKitchenTicketsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2594,8 +2642,8 @@ export type OrderUpdateWithoutKitchenTicketsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -2608,12 +2656,13 @@ export type OrderUncheckedUpdateWithoutKitchenTicketsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2647,6 +2696,7 @@ export type OrderCreateWithoutInvoiceInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2672,8 +2722,8 @@ export type OrderCreateWithoutInvoiceInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   statusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
@@ -2684,11 +2734,12 @@ export type OrderCreateWithoutInvoiceInput = {
 
 export type OrderUncheckedCreateWithoutInvoiceInput = {
   id?: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2749,6 +2800,7 @@ export type OrderCreateWithoutStockMovementsInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2774,8 +2826,8 @@ export type OrderCreateWithoutStockMovementsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutOrdersInput
   branch: Prisma.BranchCreateNestedOneWithoutOrdersInput
-  table: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
+  table?: Prisma.RestaurantTableCreateNestedOneWithoutOrdersInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutOrdersInput
   customer?: Prisma.CustomerCreateNestedOneWithoutOrdersInput
   invoice?: Prisma.InvoiceCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
@@ -2788,12 +2840,13 @@ export type OrderUncheckedCreateWithoutStockMovementsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2843,6 +2896,7 @@ export type OrderUpdateWithoutStockMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2868,8 +2922,8 @@ export type OrderUpdateWithoutStockMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -2882,12 +2936,13 @@ export type OrderUncheckedUpdateWithoutStockMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2920,12 +2975,13 @@ export type OrderUncheckedUpdateWithoutStockMovementsInput = {
 export type OrderCreateManyRestaurantInput = {
   id?: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -2955,6 +3011,7 @@ export type OrderUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2979,8 +3036,8 @@ export type OrderUpdateWithoutRestaurantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -2993,12 +3050,13 @@ export type OrderUpdateWithoutRestaurantInput = {
 export type OrderUncheckedUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3032,12 +3090,13 @@ export type OrderUncheckedUpdateWithoutRestaurantInput = {
 export type OrderUncheckedUpdateManyWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3065,12 +3124,13 @@ export type OrderUncheckedUpdateManyWithoutRestaurantInput = {
 
 export type OrderCreateManyBranchInput = {
   id?: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -3100,6 +3160,7 @@ export type OrderUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3124,8 +3185,8 @@ export type OrderUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -3137,12 +3198,13 @@ export type OrderUpdateWithoutBranchInput = {
 
 export type OrderUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3175,12 +3237,13 @@ export type OrderUncheckedUpdateWithoutBranchInput = {
 
 export type OrderUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3208,11 +3271,12 @@ export type OrderUncheckedUpdateManyWithoutBranchInput = {
 
 export type OrderCreateManyTableInput = {
   id?: string
-  tableSessionId: string
+  tableSessionId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -3242,6 +3306,7 @@ export type OrderUpdateWithoutTableInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3267,7 +3332,7 @@ export type OrderUpdateWithoutTableInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -3279,11 +3344,12 @@ export type OrderUpdateWithoutTableInput = {
 
 export type OrderUncheckedUpdateWithoutTableInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3316,11 +3382,12 @@ export type OrderUncheckedUpdateWithoutTableInput = {
 
 export type OrderUncheckedUpdateManyWithoutTableInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3348,11 +3415,12 @@ export type OrderUncheckedUpdateManyWithoutTableInput = {
 
 export type OrderCreateManyTableSessionInput = {
   id?: string
-  tableId: string
+  tableId?: string | null
   customerId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -3382,6 +3450,7 @@ export type OrderUpdateWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3407,7 +3476,7 @@ export type OrderUpdateWithoutTableSessionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
@@ -3419,11 +3488,12 @@ export type OrderUpdateWithoutTableSessionInput = {
 
 export type OrderUncheckedUpdateWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3456,11 +3526,12 @@ export type OrderUncheckedUpdateWithoutTableSessionInput = {
 
 export type OrderUncheckedUpdateManyWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3489,11 +3560,12 @@ export type OrderUncheckedUpdateManyWithoutTableSessionInput = {
 export type OrderCreateManyCustomerInput = {
   id?: string
   branchId: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   invoiceId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -3523,6 +3595,7 @@ export type OrderUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3548,8 +3621,8 @@ export type OrderUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
@@ -3561,11 +3634,12 @@ export type OrderUpdateWithoutCustomerInput = {
 export type OrderUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3599,11 +3673,12 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3631,11 +3706,12 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
 
 export type OrderCreateManyInvoiceInput = {
   id?: string
-  tableId: string
-  tableSessionId: string
+  tableId?: string | null
+  tableSessionId?: string | null
   customerId?: string | null
   orderNumber: string
   idempotencyKey: string
+  trackingToken?: string | null
   orderType?: $Enums.OrderType
   status?: $Enums.OrderStatus
   deliveryAddress?: string | null
@@ -3665,6 +3741,7 @@ export type OrderUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3690,8 +3767,8 @@ export type OrderUpdateWithoutInvoiceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutOrdersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutOrdersNestedInput
-  table?: Prisma.RestaurantTableUpdateOneRequiredWithoutOrdersNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutOrdersNestedInput
+  table?: Prisma.RestaurantTableUpdateOneWithoutOrdersNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   statusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
@@ -3702,11 +3779,12 @@ export type OrderUpdateWithoutInvoiceInput = {
 
 export type OrderUncheckedUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3739,11 +3817,12 @@ export type OrderUncheckedUpdateWithoutInvoiceInput = {
 
 export type OrderUncheckedUpdateManyWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderType?: Prisma.EnumOrderTypeFieldUpdateOperationsInput | $Enums.OrderType
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   deliveryAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3837,6 +3916,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   invoiceId?: boolean
   orderNumber?: boolean
   idempotencyKey?: boolean
+  trackingToken?: boolean
   orderType?: boolean
   status?: boolean
   deliveryAddress?: boolean
@@ -3862,8 +3942,8 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
@@ -3884,6 +3964,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   invoiceId?: boolean
   orderNumber?: boolean
   idempotencyKey?: boolean
+  trackingToken?: boolean
   orderType?: boolean
   status?: boolean
   deliveryAddress?: boolean
@@ -3909,8 +3990,8 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -3925,6 +4006,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   invoiceId?: boolean
   orderNumber?: boolean
   idempotencyKey?: boolean
+  trackingToken?: boolean
   orderType?: boolean
   status?: boolean
   deliveryAddress?: boolean
@@ -3950,8 +4032,8 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -3966,6 +4048,7 @@ export type OrderSelectScalar = {
   invoiceId?: boolean
   orderNumber?: boolean
   idempotencyKey?: boolean
+  trackingToken?: boolean
   orderType?: boolean
   status?: boolean
   deliveryAddress?: boolean
@@ -3991,12 +4074,12 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "tableId" | "tableSessionId" | "customerId" | "invoiceId" | "orderNumber" | "idempotencyKey" | "orderType" | "status" | "deliveryAddress" | "customerLatitude" | "customerLongitude" | "distanceMeters" | "subtotalAmount" | "discountAmount" | "taxAmount" | "totalAmount" | "currency" | "specialInstructions" | "customerWhatsapp" | "placedAt" | "acceptedAt" | "preparingAt" | "readyAt" | "servedAt" | "completedAt" | "cancelledAt" | "rejectedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "tableId" | "tableSessionId" | "customerId" | "invoiceId" | "orderNumber" | "idempotencyKey" | "trackingToken" | "orderType" | "status" | "deliveryAddress" | "customerLatitude" | "customerLongitude" | "distanceMeters" | "subtotalAmount" | "discountAmount" | "taxAmount" | "totalAmount" | "currency" | "specialInstructions" | "customerWhatsapp" | "placedAt" | "acceptedAt" | "preparingAt" | "readyAt" | "servedAt" | "completedAt" | "cancelledAt" | "rejectedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
@@ -4009,16 +4092,16 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
 }
 export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  table?: boolean | Prisma.RestaurantTableDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  table?: boolean | Prisma.Order$tableArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Order$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Order$customerArgs<ExtArgs>
   invoice?: boolean | Prisma.Order$invoiceArgs<ExtArgs>
 }
@@ -4028,8 +4111,8 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     restaurant: Prisma.$RestaurantPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
-    table: Prisma.$RestaurantTablePayload<ExtArgs>
-    tableSession: Prisma.$TableSessionPayload<ExtArgs>
+    table: Prisma.$RestaurantTablePayload<ExtArgs> | null
+    tableSession: Prisma.$TableSessionPayload<ExtArgs> | null
     customer: Prisma.$CustomerPayload<ExtArgs> | null
     invoice: Prisma.$InvoicePayload<ExtArgs> | null
     items: Prisma.$OrderItemPayload<ExtArgs>[]
@@ -4042,12 +4125,13 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     restaurantId: string
     branchId: string
-    tableId: string
-    tableSessionId: string
+    tableId: string | null
+    tableSessionId: string | null
     customerId: string | null
     invoiceId: string | null
     orderNumber: string
     idempotencyKey: string
+    trackingToken: string | null
     orderType: $Enums.OrderType
     status: $Enums.OrderStatus
     deliveryAddress: string | null
@@ -4467,8 +4551,8 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   restaurant<T extends Prisma.RestaurantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RestaurantDefaultArgs<ExtArgs>>): Prisma.Prisma__RestaurantClient<runtime.Types.Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  table<T extends Prisma.RestaurantTableDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RestaurantTableDefaultArgs<ExtArgs>>): Prisma.Prisma__RestaurantTableClient<runtime.Types.Result.GetResult<Prisma.$RestaurantTablePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  tableSession<T extends Prisma.TableSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__TableSessionClient<runtime.Types.Result.GetResult<Prisma.$TableSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  table<T extends Prisma.Order$tableArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$tableArgs<ExtArgs>>): Prisma.Prisma__RestaurantTableClient<runtime.Types.Result.GetResult<Prisma.$RestaurantTablePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tableSession<T extends Prisma.Order$tableSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$tableSessionArgs<ExtArgs>>): Prisma.Prisma__TableSessionClient<runtime.Types.Result.GetResult<Prisma.$TableSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   customer<T extends Prisma.Order$customerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$customerArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   invoice<T extends Prisma.Order$invoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$invoiceArgs<ExtArgs>>): Prisma.Prisma__InvoiceClient<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4514,6 +4598,7 @@ export interface OrderFieldRefs {
   readonly invoiceId: Prisma.FieldRef<"Order", 'String'>
   readonly orderNumber: Prisma.FieldRef<"Order", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"Order", 'String'>
+  readonly trackingToken: Prisma.FieldRef<"Order", 'String'>
   readonly orderType: Prisma.FieldRef<"Order", 'OrderType'>
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>
   readonly deliveryAddress: Prisma.FieldRef<"Order", 'String'>
@@ -4935,6 +5020,44 @@ export type OrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Orders to delete.
    */
   limit?: number
+}
+
+/**
+ * Order.table
+ */
+export type Order$tableArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RestaurantTable
+   */
+  select?: Prisma.RestaurantTableSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RestaurantTable
+   */
+  omit?: Prisma.RestaurantTableOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RestaurantTableInclude<ExtArgs> | null
+  where?: Prisma.RestaurantTableWhereInput
+}
+
+/**
+ * Order.tableSession
+ */
+export type Order$tableSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TableSession
+   */
+  select?: Prisma.TableSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TableSession
+   */
+  omit?: Prisma.TableSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TableSessionInclude<ExtArgs> | null
+  where?: Prisma.TableSessionWhereInput
 }
 
 /**

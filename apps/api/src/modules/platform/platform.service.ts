@@ -13,6 +13,7 @@ import {
   UserStatus,
 } from '../../generated/prisma/client.js';
 import { PasswordHasher } from '../../common/security/password-hasher.service.js';
+import { generateDeliveryToken } from '../../common/tokens/delivery-token.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import { slugifyRestaurantName } from '../auth/auth.utils.js';
@@ -147,6 +148,7 @@ export class PlatformService {
             code: dto.branchCode?.trim().toUpperCase() || 'MAIN',
             city: dto.city?.trim() || null,
             timezone,
+            deliveryToken: generateDeliveryToken(),
             status: BranchStatus.ACTIVE,
           },
           select: {

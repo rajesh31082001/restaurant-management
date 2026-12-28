@@ -135,7 +135,7 @@ export function OrdersPage() {
                         {order.orderNumber}
                       </span>
                       <Badge variant="info">
-                        {order.orderType === 'DELIVERY'
+                        {order.orderType === 'DELIVERY' || !order.table
                           ? 'DELIVERY'
                           : `Table ${order.table.tableNumber}`}
                       </Badge>
@@ -199,7 +199,7 @@ export function OrdersPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {canCreateOrder && !isTerminal && (
+                    {canCreateOrder && !isTerminal && order.tableId && (
                       <Button
                         size="sm"
                         variant="outline"
@@ -273,13 +273,13 @@ export function OrdersPage() {
         </div>
       )}
 
-      {addTargetOrder && (
+      {addTargetOrder && addTargetOrder.tableId && (
         <OrderComposerDialog
           open={Boolean(addTargetOrder)}
           onClose={() => setAddTargetOrder(null)}
           branchId={selectedBranchId}
           tableId={addTargetOrder.tableId}
-          tableNumber={addTargetOrder.table.tableNumber}
+          tableNumber={addTargetOrder.table?.tableNumber ?? 'DELIVERY'}
           existingOrderId={addTargetOrder.id}
           existingOrderNumber={addTargetOrder.orderNumber}
         />

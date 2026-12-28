@@ -220,7 +220,7 @@ export class ReportsService implements OnModuleInit, OnModuleDestroy {
     // Staff performance aggregation
     const staffUserIds = new Set<string>();
     for (const o of rangeOrdersWithStaff) {
-      if (o.tableSession.assignedWaiterId) {
+      if (o.tableSession?.assignedWaiterId) {
         staffUserIds.add(o.tableSession.assignedWaiterId);
       }
     }
@@ -263,7 +263,7 @@ export class ReportsService implements OnModuleInit, OnModuleDestroy {
     };
 
     for (const o of rangeOrdersWithStaff) {
-      const waiterId = o.tableSession.assignedWaiterId;
+      const waiterId = o.tableSession?.assignedWaiterId;
       if (!waiterId) continue;
       const st = ensureStaff(waiterId);
       st.ordersHandled++;
@@ -997,7 +997,7 @@ export class ReportsService implements OnModuleInit, OnModuleDestroy {
     const orderRows = orders.map((o) => ({
       orderNumber: o.orderNumber,
       branchName: o.branch.name,
-      tableNumber: o.table.tableNumber,
+      tableNumber: o.table?.tableNumber ?? 'DELIVERY',
       status: o.status,
       customerPhone: o.customerWhatsapp ?? '',
       subtotalAmount: o.subtotalAmount.toFixed(2),

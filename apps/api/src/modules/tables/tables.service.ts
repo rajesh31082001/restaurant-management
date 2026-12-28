@@ -587,6 +587,20 @@ export class TablesService {
     const { branch } = table;
     const { restaurant } = branch;
 
+    const applicableTaxRate = await this.prisma.taxRate.findFirst({
+      where: {
+        restaurantId: restaurant.id,
+        isActive: true,
+        OR: [{ branchId: branch.id }, { branchId: null }],
+      },
+      orderBy: [{ branchId: 'asc' }, { isDefault: 'desc' }, { createdAt: 'asc' }],
+      select: {
+        name: true,
+        ratePercent: true,
+        gstType: true,
+      },
+    });
+
     return {
       qrTokenId: record.id,
       restaurant: {
@@ -610,6 +624,14 @@ export class TablesService {
         dineInMaxDistanceMeters: branch.dineInMaxDistanceMeters,
         deliveryMaxDistanceKm: Number(branch.deliveryMaxDistanceKm),
         allowDeliveryOrders: branch.allowDeliveryOrders,
+      },
+      taxSummary: {
+        name: applicableTaxRate?.name ?? 'Tax Exempt (0%)',
+        ratePercent: applicableTaxRate
+          ? Number(applicableTaxRate.ratePercent)
+          : 0,
+        gstType: applicableTaxRate?.gstType ?? 'EXEMPT',
+        taxInclusivePrices: restaurant.settings?.taxInclusivePrices ?? false,
       },
       table: {
         id: table.id,

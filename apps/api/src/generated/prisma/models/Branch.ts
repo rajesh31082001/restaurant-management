@@ -63,6 +63,7 @@ export type BranchMinAggregateOutputType = {
   dineInMaxDistanceMeters: number | null
   deliveryMaxDistanceKm: runtime.Decimal | null
   allowDeliveryOrders: boolean | null
+  deliveryToken: string | null
   status: $Enums.BranchStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -91,6 +92,7 @@ export type BranchMaxAggregateOutputType = {
   dineInMaxDistanceMeters: number | null
   deliveryMaxDistanceKm: runtime.Decimal | null
   allowDeliveryOrders: boolean | null
+  deliveryToken: string | null
   status: $Enums.BranchStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -119,6 +121,7 @@ export type BranchCountAggregateOutputType = {
   dineInMaxDistanceMeters: number
   deliveryMaxDistanceKm: number
   allowDeliveryOrders: number
+  deliveryToken: number
   status: number
   createdAt: number
   updatedAt: number
@@ -163,6 +166,7 @@ export type BranchMinAggregateInputType = {
   dineInMaxDistanceMeters?: true
   deliveryMaxDistanceKm?: true
   allowDeliveryOrders?: true
+  deliveryToken?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -191,6 +195,7 @@ export type BranchMaxAggregateInputType = {
   dineInMaxDistanceMeters?: true
   deliveryMaxDistanceKm?: true
   allowDeliveryOrders?: true
+  deliveryToken?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -219,6 +224,7 @@ export type BranchCountAggregateInputType = {
   dineInMaxDistanceMeters?: true
   deliveryMaxDistanceKm?: true
   allowDeliveryOrders?: true
+  deliveryToken?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -334,6 +340,7 @@ export type BranchGroupByOutputType = {
   dineInMaxDistanceMeters: number
   deliveryMaxDistanceKm: runtime.Decimal
   allowDeliveryOrders: boolean
+  deliveryToken: string | null
   status: $Enums.BranchStatus
   createdAt: Date
   updatedAt: Date
@@ -385,6 +392,7 @@ export type BranchWhereInput = {
   dineInMaxDistanceMeters?: Prisma.IntFilter<"Branch"> | number
   deliveryMaxDistanceKm?: Prisma.DecimalFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFilter<"Branch"> | boolean
+  deliveryToken?: Prisma.StringNullableFilter<"Branch"> | string | null
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
@@ -436,6 +444,7 @@ export type BranchOrderByWithRelationInput = {
   dineInMaxDistanceMeters?: Prisma.SortOrder
   deliveryMaxDistanceKm?: Prisma.SortOrder
   allowDeliveryOrders?: Prisma.SortOrder
+  deliveryToken?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -466,6 +475,7 @@ export type BranchOrderByWithRelationInput = {
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  deliveryToken?: string
   restaurantId_code?: Prisma.BranchRestaurantIdCodeCompoundUniqueInput
   id_restaurantId?: Prisma.BranchIdRestaurantIdCompoundUniqueInput
   AND?: Prisma.BranchWhereInput | Prisma.BranchWhereInput[]
@@ -518,7 +528,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   dailySalesSummaries?: Prisma.DailySalesSummaryListRelationFilter
   reportExportLogs?: Prisma.ReportExportLogListRelationFilter
   customerFeedbacks?: Prisma.CustomerFeedbackListRelationFilter
-}, "id" | "restaurantId_code" | "id_restaurantId">
+}, "id" | "deliveryToken" | "restaurantId_code" | "id_restaurantId">
 
 export type BranchOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -543,6 +553,7 @@ export type BranchOrderByWithAggregationInput = {
   dineInMaxDistanceMeters?: Prisma.SortOrder
   deliveryMaxDistanceKm?: Prisma.SortOrder
   allowDeliveryOrders?: Prisma.SortOrder
+  deliveryToken?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -579,6 +590,7 @@ export type BranchScalarWhereWithAggregatesInput = {
   dineInMaxDistanceMeters?: Prisma.IntWithAggregatesFilter<"Branch"> | number
   deliveryMaxDistanceKm?: Prisma.DecimalWithAggregatesFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
+  deliveryToken?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   status?: Prisma.EnumBranchStatusWithAggregatesFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
@@ -606,6 +618,7 @@ export type BranchCreateInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -657,6 +670,7 @@ export type BranchUncheckedCreateInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -706,6 +720,7 @@ export type BranchUpdateInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -757,6 +772,7 @@ export type BranchUncheckedUpdateInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -807,6 +823,7 @@ export type BranchCreateManyInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -834,6 +851,7 @@ export type BranchUpdateManyMutationInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -862,6 +880,7 @@ export type BranchUncheckedUpdateManyInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -910,6 +929,7 @@ export type BranchCountOrderByAggregateInput = {
   dineInMaxDistanceMeters?: Prisma.SortOrder
   deliveryMaxDistanceKm?: Prisma.SortOrder
   allowDeliveryOrders?: Prisma.SortOrder
+  deliveryToken?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -945,6 +965,7 @@ export type BranchMaxOrderByAggregateInput = {
   dineInMaxDistanceMeters?: Prisma.SortOrder
   deliveryMaxDistanceKm?: Prisma.SortOrder
   allowDeliveryOrders?: Prisma.SortOrder
+  deliveryToken?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -973,6 +994,7 @@ export type BranchMinOrderByAggregateInput = {
   dineInMaxDistanceMeters?: Prisma.SortOrder
   deliveryMaxDistanceKm?: Prisma.SortOrder
   allowDeliveryOrders?: Prisma.SortOrder
+  deliveryToken?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1409,6 +1431,7 @@ export type BranchCreateWithoutRestaurantInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1458,6 +1481,7 @@ export type BranchUncheckedCreateWithoutRestaurantInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1537,6 +1561,7 @@ export type BranchScalarWhereInput = {
   dineInMaxDistanceMeters?: Prisma.IntFilter<"Branch"> | number
   deliveryMaxDistanceKm?: Prisma.DecimalFilter<"Branch"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFilter<"Branch"> | boolean
+  deliveryToken?: Prisma.StringNullableFilter<"Branch"> | string | null
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
@@ -1564,6 +1589,7 @@ export type BranchCreateWithoutBranchMembershipsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1614,6 +1640,7 @@ export type BranchUncheckedCreateWithoutBranchMembershipsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1678,6 +1705,7 @@ export type BranchUpdateWithoutBranchMembershipsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1728,6 +1756,7 @@ export type BranchUncheckedUpdateWithoutBranchMembershipsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1776,6 +1805,7 @@ export type BranchCreateWithoutOperatingHoursInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1826,6 +1856,7 @@ export type BranchUncheckedCreateWithoutOperatingHoursInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1890,6 +1921,7 @@ export type BranchUpdateWithoutOperatingHoursInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1940,6 +1972,7 @@ export type BranchUncheckedUpdateWithoutOperatingHoursInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1988,6 +2021,7 @@ export type BranchCreateWithoutInvitationBranchesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2038,6 +2072,7 @@ export type BranchUncheckedCreateWithoutInvitationBranchesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2102,6 +2137,7 @@ export type BranchUpdateWithoutInvitationBranchesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2152,6 +2188,7 @@ export type BranchUncheckedUpdateWithoutInvitationBranchesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2200,6 +2237,7 @@ export type BranchCreateWithoutMenuAvailabilitiesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2250,6 +2288,7 @@ export type BranchUncheckedCreateWithoutMenuAvailabilitiesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2314,6 +2353,7 @@ export type BranchUpdateWithoutMenuAvailabilitiesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2364,6 +2404,7 @@ export type BranchUncheckedUpdateWithoutMenuAvailabilitiesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2412,6 +2453,7 @@ export type BranchCreateWithoutTablesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2462,6 +2504,7 @@ export type BranchUncheckedCreateWithoutTablesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2526,6 +2569,7 @@ export type BranchUpdateWithoutTablesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2576,6 +2620,7 @@ export type BranchUncheckedUpdateWithoutTablesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2624,6 +2669,7 @@ export type BranchCreateWithoutOrdersInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2674,6 +2720,7 @@ export type BranchUncheckedCreateWithoutOrdersInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2738,6 +2785,7 @@ export type BranchUpdateWithoutOrdersInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2788,6 +2836,7 @@ export type BranchUncheckedUpdateWithoutOrdersInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2836,6 +2885,7 @@ export type BranchCreateWithoutWaiterCallsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2886,6 +2936,7 @@ export type BranchUncheckedCreateWithoutWaiterCallsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2950,6 +3001,7 @@ export type BranchUpdateWithoutWaiterCallsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3000,6 +3052,7 @@ export type BranchUncheckedUpdateWithoutWaiterCallsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3048,6 +3101,7 @@ export type BranchCreateWithoutKitchenStationsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3098,6 +3152,7 @@ export type BranchUncheckedCreateWithoutKitchenStationsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3162,6 +3217,7 @@ export type BranchUpdateWithoutKitchenStationsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3212,6 +3268,7 @@ export type BranchUncheckedUpdateWithoutKitchenStationsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3260,6 +3317,7 @@ export type BranchCreateWithoutKitchenTicketsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3310,6 +3368,7 @@ export type BranchUncheckedCreateWithoutKitchenTicketsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3374,6 +3433,7 @@ export type BranchUpdateWithoutKitchenTicketsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3424,6 +3484,7 @@ export type BranchUncheckedUpdateWithoutKitchenTicketsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3472,6 +3533,7 @@ export type BranchCreateWithoutTaxRatesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3522,6 +3584,7 @@ export type BranchUncheckedCreateWithoutTaxRatesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3586,6 +3649,7 @@ export type BranchUpdateWithoutTaxRatesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3636,6 +3700,7 @@ export type BranchUncheckedUpdateWithoutTaxRatesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3684,6 +3749,7 @@ export type BranchCreateWithoutInvoicesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3734,6 +3800,7 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3798,6 +3865,7 @@ export type BranchUpdateWithoutInvoicesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3848,6 +3916,7 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3896,6 +3965,7 @@ export type BranchCreateWithoutPaymentsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3946,6 +4016,7 @@ export type BranchUncheckedCreateWithoutPaymentsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4010,6 +4081,7 @@ export type BranchUpdateWithoutPaymentsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4060,6 +4132,7 @@ export type BranchUncheckedUpdateWithoutPaymentsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4108,6 +4181,7 @@ export type BranchCreateWithoutRefundsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4158,6 +4232,7 @@ export type BranchUncheckedCreateWithoutRefundsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4222,6 +4297,7 @@ export type BranchUpdateWithoutRefundsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4272,6 +4348,7 @@ export type BranchUncheckedUpdateWithoutRefundsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4320,6 +4397,7 @@ export type BranchCreateWithoutNotificationTemplatesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4370,6 +4448,7 @@ export type BranchUncheckedCreateWithoutNotificationTemplatesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4434,6 +4513,7 @@ export type BranchUpdateWithoutNotificationTemplatesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4484,6 +4564,7 @@ export type BranchUncheckedUpdateWithoutNotificationTemplatesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4532,6 +4613,7 @@ export type BranchCreateWithoutNotificationPreferencesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4582,6 +4664,7 @@ export type BranchUncheckedCreateWithoutNotificationPreferencesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4646,6 +4729,7 @@ export type BranchUpdateWithoutNotificationPreferencesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4696,6 +4780,7 @@ export type BranchUncheckedUpdateWithoutNotificationPreferencesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4744,6 +4829,7 @@ export type BranchCreateWithoutNotificationLogsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4794,6 +4880,7 @@ export type BranchUncheckedCreateWithoutNotificationLogsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4858,6 +4945,7 @@ export type BranchUpdateWithoutNotificationLogsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4908,6 +4996,7 @@ export type BranchUncheckedUpdateWithoutNotificationLogsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4956,6 +5045,7 @@ export type BranchCreateWithoutInventoryStocksInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5006,6 +5096,7 @@ export type BranchUncheckedCreateWithoutInventoryStocksInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5070,6 +5161,7 @@ export type BranchUpdateWithoutInventoryStocksInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5120,6 +5212,7 @@ export type BranchUncheckedUpdateWithoutInventoryStocksInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5168,6 +5261,7 @@ export type BranchCreateWithoutPurchaseOrdersInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5218,6 +5312,7 @@ export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5282,6 +5377,7 @@ export type BranchUpdateWithoutPurchaseOrdersInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5332,6 +5428,7 @@ export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5380,6 +5477,7 @@ export type BranchCreateWithoutStockMovementsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5430,6 +5528,7 @@ export type BranchUncheckedCreateWithoutStockMovementsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5494,6 +5593,7 @@ export type BranchUpdateWithoutStockMovementsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5544,6 +5644,7 @@ export type BranchUncheckedUpdateWithoutStockMovementsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5592,6 +5693,7 @@ export type BranchCreateWithoutDailySalesSummariesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5642,6 +5744,7 @@ export type BranchUncheckedCreateWithoutDailySalesSummariesInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5706,6 +5809,7 @@ export type BranchUpdateWithoutDailySalesSummariesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5756,6 +5860,7 @@ export type BranchUncheckedUpdateWithoutDailySalesSummariesInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5804,6 +5909,7 @@ export type BranchCreateWithoutReportExportLogsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5854,6 +5960,7 @@ export type BranchUncheckedCreateWithoutReportExportLogsInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5918,6 +6025,7 @@ export type BranchUpdateWithoutReportExportLogsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5968,6 +6076,7 @@ export type BranchUncheckedUpdateWithoutReportExportLogsInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6016,6 +6125,7 @@ export type BranchCreateWithoutCustomerFeedbacksInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6066,6 +6176,7 @@ export type BranchUncheckedCreateWithoutCustomerFeedbacksInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6130,6 +6241,7 @@ export type BranchUpdateWithoutCustomerFeedbacksInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6180,6 +6292,7 @@ export type BranchUncheckedUpdateWithoutCustomerFeedbacksInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6228,6 +6341,7 @@ export type BranchCreateManyRestaurantInput = {
   dineInMaxDistanceMeters?: number
   deliveryMaxDistanceKm?: runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: boolean
+  deliveryToken?: string | null
   status?: $Enums.BranchStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -6255,6 +6369,7 @@ export type BranchUpdateWithoutRestaurantInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6304,6 +6419,7 @@ export type BranchUncheckedUpdateWithoutRestaurantInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6353,6 +6469,7 @@ export type BranchUncheckedUpdateManyWithoutRestaurantInput = {
   dineInMaxDistanceMeters?: Prisma.IntFieldUpdateOperationsInput | number
   deliveryMaxDistanceKm?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   allowDeliveryOrders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveryToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6601,6 +6718,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   dineInMaxDistanceMeters?: boolean
   deliveryMaxDistanceKm?: boolean
   allowDeliveryOrders?: boolean
+  deliveryToken?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6653,6 +6771,7 @@ export type BranchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   dineInMaxDistanceMeters?: boolean
   deliveryMaxDistanceKm?: boolean
   allowDeliveryOrders?: boolean
+  deliveryToken?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6682,6 +6801,7 @@ export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   dineInMaxDistanceMeters?: boolean
   deliveryMaxDistanceKm?: boolean
   allowDeliveryOrders?: boolean
+  deliveryToken?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6711,12 +6831,13 @@ export type BranchSelectScalar = {
   dineInMaxDistanceMeters?: boolean
   deliveryMaxDistanceKm?: boolean
   allowDeliveryOrders?: boolean
+  deliveryToken?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "code" | "email" | "phone" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "country" | "timezone" | "gstin" | "upiVpa" | "upiPayeeName" | "googleReviewUrl" | "latitude" | "longitude" | "dineInMaxDistanceMeters" | "deliveryMaxDistanceKm" | "allowDeliveryOrders" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "code" | "email" | "phone" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "country" | "timezone" | "gstin" | "upiVpa" | "upiPayeeName" | "googleReviewUrl" | "latitude" | "longitude" | "dineInMaxDistanceMeters" | "deliveryMaxDistanceKm" | "allowDeliveryOrders" | "deliveryToken" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branchMemberships?: boolean | Prisma.Branch$branchMembershipsArgs<ExtArgs>
@@ -6800,6 +6921,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     dineInMaxDistanceMeters: number
     deliveryMaxDistanceKm: runtime.Decimal
     allowDeliveryOrders: boolean
+    deliveryToken: string | null
     status: $Enums.BranchStatus
     createdAt: Date
     updatedAt: Date
@@ -7271,6 +7393,7 @@ export interface BranchFieldRefs {
   readonly dineInMaxDistanceMeters: Prisma.FieldRef<"Branch", 'Int'>
   readonly deliveryMaxDistanceKm: Prisma.FieldRef<"Branch", 'Decimal'>
   readonly allowDeliveryOrders: Prisma.FieldRef<"Branch", 'Boolean'>
+  readonly deliveryToken: Prisma.FieldRef<"Branch", 'String'>
   readonly status: Prisma.FieldRef<"Branch", 'BranchStatus'>
   readonly createdAt: Prisma.FieldRef<"Branch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Branch", 'DateTime'>

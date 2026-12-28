@@ -610,14 +610,14 @@ export type TableSessionSumOrderByAggregateInput = {
   guestCount?: Prisma.SortOrder
 }
 
-export type TableSessionScalarRelationFilter = {
-  is?: Prisma.TableSessionWhereInput
-  isNot?: Prisma.TableSessionWhereInput
-}
-
 export type TableSessionNullableScalarRelationFilter = {
   is?: Prisma.TableSessionWhereInput | null
   isNot?: Prisma.TableSessionWhereInput | null
+}
+
+export type TableSessionScalarRelationFilter = {
+  is?: Prisma.TableSessionWhereInput
+  isNot?: Prisma.TableSessionWhereInput
 }
 
 export type TableSessionCreateNestedManyWithoutTableInput = {
@@ -672,10 +672,12 @@ export type TableSessionCreateNestedOneWithoutOrdersInput = {
   connect?: Prisma.TableSessionWhereUniqueInput
 }
 
-export type TableSessionUpdateOneRequiredWithoutOrdersNestedInput = {
+export type TableSessionUpdateOneWithoutOrdersNestedInput = {
   create?: Prisma.XOR<Prisma.TableSessionCreateWithoutOrdersInput, Prisma.TableSessionUncheckedCreateWithoutOrdersInput>
   connectOrCreate?: Prisma.TableSessionCreateOrConnectWithoutOrdersInput
   upsert?: Prisma.TableSessionUpsertWithoutOrdersInput
+  disconnect?: Prisma.TableSessionWhereInput | boolean
+  delete?: Prisma.TableSessionWhereInput | boolean
   connect?: Prisma.TableSessionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TableSessionUpdateToOneWithWhereWithoutOrdersInput, Prisma.TableSessionUpdateWithoutOrdersInput>, Prisma.TableSessionUncheckedUpdateWithoutOrdersInput>
 }
@@ -700,10 +702,12 @@ export type TableSessionCreateNestedOneWithoutInvoicesInput = {
   connect?: Prisma.TableSessionWhereUniqueInput
 }
 
-export type TableSessionUpdateOneRequiredWithoutInvoicesNestedInput = {
+export type TableSessionUpdateOneWithoutInvoicesNestedInput = {
   create?: Prisma.XOR<Prisma.TableSessionCreateWithoutInvoicesInput, Prisma.TableSessionUncheckedCreateWithoutInvoicesInput>
   connectOrCreate?: Prisma.TableSessionCreateOrConnectWithoutInvoicesInput
   upsert?: Prisma.TableSessionUpsertWithoutInvoicesInput
+  disconnect?: Prisma.TableSessionWhereInput | boolean
+  delete?: Prisma.TableSessionWhereInput | boolean
   connect?: Prisma.TableSessionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TableSessionUpdateToOneWithWhereWithoutInvoicesInput, Prisma.TableSessionUpdateWithoutInvoicesInput>, Prisma.TableSessionUncheckedUpdateWithoutInvoicesInput>
 }

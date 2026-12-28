@@ -63,6 +63,7 @@ export type InvoiceMinAggregateOutputType = {
   restaurantId: string | null
   branchId: string | null
   tableSessionId: string | null
+  orderId: string | null
   customerId: string | null
   issuedByUserId: string | null
   invoiceNumber: string | null
@@ -108,6 +109,7 @@ export type InvoiceMaxAggregateOutputType = {
   restaurantId: string | null
   branchId: string | null
   tableSessionId: string | null
+  orderId: string | null
   customerId: string | null
   issuedByUserId: string | null
   invoiceNumber: string | null
@@ -153,6 +155,7 @@ export type InvoiceCountAggregateOutputType = {
   restaurantId: number
   branchId: number
   tableSessionId: number
+  orderId: number
   customerId: number
   issuedByUserId: number
   invoiceNumber: number
@@ -232,6 +235,7 @@ export type InvoiceMinAggregateInputType = {
   restaurantId?: true
   branchId?: true
   tableSessionId?: true
+  orderId?: true
   customerId?: true
   issuedByUserId?: true
   invoiceNumber?: true
@@ -277,6 +281,7 @@ export type InvoiceMaxAggregateInputType = {
   restaurantId?: true
   branchId?: true
   tableSessionId?: true
+  orderId?: true
   customerId?: true
   issuedByUserId?: true
   invoiceNumber?: true
@@ -322,6 +327,7 @@ export type InvoiceCountAggregateInputType = {
   restaurantId?: true
   branchId?: true
   tableSessionId?: true
+  orderId?: true
   customerId?: true
   issuedByUserId?: true
   invoiceNumber?: true
@@ -453,7 +459,8 @@ export type InvoiceGroupByOutputType = {
   id: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId: string | null
+  orderId: string | null
   customerId: string | null
   issuedByUserId: string | null
   invoiceNumber: string
@@ -521,7 +528,8 @@ export type InvoiceWhereInput = {
   id?: Prisma.UuidFilter<"Invoice"> | string
   restaurantId?: Prisma.UuidFilter<"Invoice"> | string
   branchId?: Prisma.UuidFilter<"Invoice"> | string
-  tableSessionId?: Prisma.UuidFilter<"Invoice"> | string
+  tableSessionId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
+  orderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   issuedByUserId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   invoiceNumber?: Prisma.StringFilter<"Invoice"> | string
@@ -562,7 +570,7 @@ export type InvoiceWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
-  tableSession?: Prisma.XOR<Prisma.TableSessionScalarRelationFilter, Prisma.TableSessionWhereInput>
+  tableSession?: Prisma.XOR<Prisma.TableSessionNullableScalarRelationFilter, Prisma.TableSessionWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.InvoiceItemListRelationFilter
   orders?: Prisma.OrderListRelationFilter
@@ -574,7 +582,8 @@ export type InvoiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  tableSessionId?: Prisma.SortOrder
+  tableSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  orderId?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -633,7 +642,8 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
   restaurantId?: Prisma.UuidFilter<"Invoice"> | string
   branchId?: Prisma.UuidFilter<"Invoice"> | string
-  tableSessionId?: Prisma.UuidFilter<"Invoice"> | string
+  tableSessionId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
+  orderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   issuedByUserId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   invoiceNumber?: Prisma.StringFilter<"Invoice"> | string
@@ -674,7 +684,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   restaurant?: Prisma.XOR<Prisma.RestaurantScalarRelationFilter, Prisma.RestaurantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
-  tableSession?: Prisma.XOR<Prisma.TableSessionScalarRelationFilter, Prisma.TableSessionWhereInput>
+  tableSession?: Prisma.XOR<Prisma.TableSessionNullableScalarRelationFilter, Prisma.TableSessionWhereInput> | null
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.InvoiceItemListRelationFilter
   orders?: Prisma.OrderListRelationFilter
@@ -686,7 +696,8 @@ export type InvoiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
-  tableSessionId?: Prisma.SortOrder
+  tableSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  orderId?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -739,7 +750,8 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
   restaurantId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
   branchId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
-  tableSessionId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
+  tableSessionId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
+  orderId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
   issuedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
   invoiceNumber?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
@@ -782,6 +794,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
 
 export type InvoiceCreateInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -821,7 +834,7 @@ export type InvoiceCreateInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
@@ -833,7 +846,8 @@ export type InvoiceUncheckedCreateInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -880,6 +894,7 @@ export type InvoiceUncheckedCreateInput = {
 
 export type InvoiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -919,7 +934,7 @@ export type InvoiceUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
@@ -931,7 +946,8 @@ export type InvoiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -980,7 +996,8 @@ export type InvoiceCreateManyInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -1023,6 +1040,7 @@ export type InvoiceCreateManyInput = {
 
 export type InvoiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -1066,7 +1084,8 @@ export type InvoiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1143,6 +1162,7 @@ export type InvoiceCountOrderByAggregateInput = {
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   tableSessionId?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   issuedByUserId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -1204,6 +1224,7 @@ export type InvoiceMaxOrderByAggregateInput = {
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   tableSessionId?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   issuedByUserId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -1249,6 +1270,7 @@ export type InvoiceMinOrderByAggregateInput = {
   restaurantId?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   tableSessionId?: Prisma.SortOrder
+  orderId?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   issuedByUserId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -1542,6 +1564,7 @@ export type InvoiceUpdateOneRequiredWithoutRefundsNestedInput = {
 
 export type InvoiceCreateWithoutRestaurantInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -1580,7 +1603,7 @@ export type InvoiceCreateWithoutRestaurantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
@@ -1591,7 +1614,8 @@ export type InvoiceCreateWithoutRestaurantInput = {
 export type InvoiceUncheckedCreateWithoutRestaurantInput = {
   id?: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -1669,7 +1693,8 @@ export type InvoiceScalarWhereInput = {
   id?: Prisma.UuidFilter<"Invoice"> | string
   restaurantId?: Prisma.UuidFilter<"Invoice"> | string
   branchId?: Prisma.UuidFilter<"Invoice"> | string
-  tableSessionId?: Prisma.UuidFilter<"Invoice"> | string
+  tableSessionId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
+  orderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   issuedByUserId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   invoiceNumber?: Prisma.StringFilter<"Invoice"> | string
@@ -1712,6 +1737,7 @@ export type InvoiceScalarWhereInput = {
 
 export type InvoiceCreateWithoutBranchInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -1750,7 +1776,7 @@ export type InvoiceCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
@@ -1760,7 +1786,8 @@ export type InvoiceCreateWithoutBranchInput = {
 
 export type InvoiceUncheckedCreateWithoutBranchInput = {
   id?: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -1833,6 +1860,7 @@ export type InvoiceUpdateManyWithWhereWithoutBranchInput = {
 
 export type InvoiceCreateWithoutTableSessionInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -1881,6 +1909,7 @@ export type InvoiceCreateWithoutTableSessionInput = {
 
 export type InvoiceUncheckedCreateWithoutTableSessionInput = {
   id?: string
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -1953,6 +1982,7 @@ export type InvoiceUpdateManyWithWhereWithoutTableSessionInput = {
 
 export type InvoiceCreateWithoutCustomerInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -1992,7 +2022,7 @@ export type InvoiceCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
@@ -2002,7 +2032,8 @@ export type InvoiceCreateWithoutCustomerInput = {
 export type InvoiceUncheckedCreateWithoutCustomerInput = {
   id?: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -2074,6 +2105,7 @@ export type InvoiceUpdateManyWithWhereWithoutCustomerInput = {
 
 export type InvoiceCreateWithoutOrdersInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -2113,7 +2145,7 @@ export type InvoiceCreateWithoutOrdersInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
@@ -2124,7 +2156,8 @@ export type InvoiceUncheckedCreateWithoutOrdersInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -2186,6 +2219,7 @@ export type InvoiceUpdateToOneWithWhereWithoutOrdersInput = {
 
 export type InvoiceUpdateWithoutOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -2225,7 +2259,7 @@ export type InvoiceUpdateWithoutOrdersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
@@ -2236,7 +2270,8 @@ export type InvoiceUncheckedUpdateWithoutOrdersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2282,6 +2317,7 @@ export type InvoiceUncheckedUpdateWithoutOrdersInput = {
 
 export type InvoiceCreateWithoutItemsInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -2321,7 +2357,7 @@ export type InvoiceCreateWithoutItemsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
@@ -2332,7 +2368,8 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -2394,6 +2431,7 @@ export type InvoiceUpdateToOneWithWhereWithoutItemsInput = {
 
 export type InvoiceUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -2433,7 +2471,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
@@ -2444,7 +2482,8 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2490,6 +2529,7 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
 
 export type InvoiceCreateWithoutPaymentsInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -2529,7 +2569,7 @@ export type InvoiceCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
@@ -2540,7 +2580,8 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -2602,6 +2643,7 @@ export type InvoiceUpdateToOneWithWhereWithoutPaymentsInput = {
 
 export type InvoiceUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -2641,7 +2683,7 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
@@ -2652,7 +2694,8 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2698,6 +2741,7 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
 
 export type InvoiceCreateWithoutRefundsInput = {
   id?: string
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -2737,7 +2781,7 @@ export type InvoiceCreateWithoutRefundsInput = {
   updatedAt?: Date | string
   restaurant: Prisma.RestaurantCreateNestedOneWithoutInvoicesInput
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  tableSession: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
+  tableSession?: Prisma.TableSessionCreateNestedOneWithoutInvoicesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
   orders?: Prisma.OrderCreateNestedManyWithoutInvoiceInput
@@ -2748,7 +2792,8 @@ export type InvoiceUncheckedCreateWithoutRefundsInput = {
   id?: string
   restaurantId: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -2810,6 +2855,7 @@ export type InvoiceUpdateToOneWithWhereWithoutRefundsInput = {
 
 export type InvoiceUpdateWithoutRefundsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -2849,7 +2895,7 @@ export type InvoiceUpdateWithoutRefundsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
@@ -2860,7 +2906,8 @@ export type InvoiceUncheckedUpdateWithoutRefundsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2907,7 +2954,8 @@ export type InvoiceUncheckedUpdateWithoutRefundsInput = {
 export type InvoiceCreateManyRestaurantInput = {
   id?: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -2950,6 +2998,7 @@ export type InvoiceCreateManyRestaurantInput = {
 
 export type InvoiceUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -2988,7 +3037,7 @@ export type InvoiceUpdateWithoutRestaurantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
@@ -2999,7 +3048,8 @@ export type InvoiceUpdateWithoutRestaurantInput = {
 export type InvoiceUncheckedUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3047,7 +3097,8 @@ export type InvoiceUncheckedUpdateWithoutRestaurantInput = {
 export type InvoiceUncheckedUpdateManyWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3090,7 +3141,8 @@ export type InvoiceUncheckedUpdateManyWithoutRestaurantInput = {
 
 export type InvoiceCreateManyBranchInput = {
   id?: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -3133,6 +3185,7 @@ export type InvoiceCreateManyBranchInput = {
 
 export type InvoiceUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -3171,7 +3224,7 @@ export type InvoiceUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
@@ -3181,7 +3234,8 @@ export type InvoiceUpdateWithoutBranchInput = {
 
 export type InvoiceUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3228,7 +3282,8 @@ export type InvoiceUncheckedUpdateWithoutBranchInput = {
 
 export type InvoiceUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3271,6 +3326,7 @@ export type InvoiceUncheckedUpdateManyWithoutBranchInput = {
 
 export type InvoiceCreateManyTableSessionInput = {
   id?: string
+  orderId?: string | null
   customerId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
@@ -3313,6 +3369,7 @@ export type InvoiceCreateManyTableSessionInput = {
 
 export type InvoiceUpdateWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -3361,6 +3418,7 @@ export type InvoiceUpdateWithoutTableSessionInput = {
 
 export type InvoiceUncheckedUpdateWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3407,6 +3465,7 @@ export type InvoiceUncheckedUpdateWithoutTableSessionInput = {
 
 export type InvoiceUncheckedUpdateManyWithoutTableSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3450,7 +3509,8 @@ export type InvoiceUncheckedUpdateManyWithoutTableSessionInput = {
 export type InvoiceCreateManyCustomerInput = {
   id?: string
   branchId: string
-  tableSessionId: string
+  tableSessionId?: string | null
+  orderId?: string | null
   issuedByUserId?: string | null
   invoiceNumber: string
   status?: $Enums.InvoiceStatus
@@ -3492,6 +3552,7 @@ export type InvoiceCreateManyCustomerInput = {
 
 export type InvoiceUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -3531,7 +3592,7 @@ export type InvoiceUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   restaurant?: Prisma.RestaurantUpdateOneRequiredWithoutInvoicesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  tableSession?: Prisma.TableSessionUpdateOneRequiredWithoutInvoicesNestedInput
+  tableSession?: Prisma.TableSessionUpdateOneWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
   orders?: Prisma.OrderUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
@@ -3541,7 +3602,8 @@ export type InvoiceUpdateWithoutCustomerInput = {
 export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -3588,7 +3650,8 @@ export type InvoiceUncheckedUpdateWithoutCustomerInput = {
 export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
-  tableSessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  tableSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
@@ -3691,6 +3754,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   restaurantId?: boolean
   branchId?: boolean
   tableSessionId?: boolean
+  orderId?: boolean
   customerId?: boolean
   issuedByUserId?: boolean
   invoiceNumber?: boolean
@@ -3731,7 +3795,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
   items?: boolean | Prisma.Invoice$itemsArgs<ExtArgs>
   orders?: boolean | Prisma.Invoice$ordersArgs<ExtArgs>
@@ -3745,6 +3809,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   restaurantId?: boolean
   branchId?: boolean
   tableSessionId?: boolean
+  orderId?: boolean
   customerId?: boolean
   issuedByUserId?: boolean
   invoiceNumber?: boolean
@@ -3785,7 +3850,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -3794,6 +3859,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   restaurantId?: boolean
   branchId?: boolean
   tableSessionId?: boolean
+  orderId?: boolean
   customerId?: boolean
   issuedByUserId?: boolean
   invoiceNumber?: boolean
@@ -3834,7 +3900,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -3843,6 +3909,7 @@ export type InvoiceSelectScalar = {
   restaurantId?: boolean
   branchId?: boolean
   tableSessionId?: boolean
+  orderId?: boolean
   customerId?: boolean
   issuedByUserId?: boolean
   invoiceNumber?: boolean
@@ -3883,11 +3950,11 @@ export type InvoiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "tableSessionId" | "customerId" | "issuedByUserId" | "invoiceNumber" | "status" | "currency" | "sellerLegalName" | "sellerTradeName" | "sellerGstin" | "branchName" | "branchAddress" | "branchState" | "branchPhone" | "tableNumber" | "customerName" | "customerPhone" | "customerGstin" | "placeOfSupply" | "taxRateNameSnapshot" | "taxRatePercentSnapshot" | "gstType" | "subtotalAmount" | "discountAmount" | "taxableAmount" | "cgstAmount" | "sgstAmount" | "igstAmount" | "taxAmount" | "tipAmount" | "roundOffAmount" | "totalAmount" | "paidAmount" | "refundedAmount" | "notes" | "issuedAt" | "paidAt" | "voidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "branchId" | "tableSessionId" | "orderId" | "customerId" | "issuedByUserId" | "invoiceNumber" | "status" | "currency" | "sellerLegalName" | "sellerTradeName" | "sellerGstin" | "branchName" | "branchAddress" | "branchState" | "branchPhone" | "tableNumber" | "customerName" | "customerPhone" | "customerGstin" | "placeOfSupply" | "taxRateNameSnapshot" | "taxRatePercentSnapshot" | "gstType" | "subtotalAmount" | "discountAmount" | "taxableAmount" | "cgstAmount" | "sgstAmount" | "igstAmount" | "taxAmount" | "tipAmount" | "roundOffAmount" | "totalAmount" | "paidAmount" | "refundedAmount" | "notes" | "issuedAt" | "paidAt" | "voidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
   items?: boolean | Prisma.Invoice$itemsArgs<ExtArgs>
   orders?: boolean | Prisma.Invoice$ordersArgs<ExtArgs>
@@ -3898,13 +3965,13 @@ export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
 }
 export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
-  tableSession?: boolean | Prisma.TableSessionDefaultArgs<ExtArgs>
+  tableSession?: boolean | Prisma.Invoice$tableSessionArgs<ExtArgs>
   customer?: boolean | Prisma.Invoice$customerArgs<ExtArgs>
 }
 
@@ -3913,7 +3980,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     restaurant: Prisma.$RestaurantPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
-    tableSession: Prisma.$TableSessionPayload<ExtArgs>
+    tableSession: Prisma.$TableSessionPayload<ExtArgs> | null
     customer: Prisma.$CustomerPayload<ExtArgs> | null
     items: Prisma.$InvoiceItemPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
@@ -3924,7 +3991,8 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     restaurantId: string
     branchId: string
-    tableSessionId: string
+    tableSessionId: string | null
+    orderId: string | null
     customerId: string | null
     issuedByUserId: string | null
     invoiceNumber: string
@@ -4359,7 +4427,7 @@ export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   restaurant<T extends Prisma.RestaurantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RestaurantDefaultArgs<ExtArgs>>): Prisma.Prisma__RestaurantClient<runtime.Types.Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  tableSession<T extends Prisma.TableSessionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TableSessionDefaultArgs<ExtArgs>>): Prisma.Prisma__TableSessionClient<runtime.Types.Result.GetResult<Prisma.$TableSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  tableSession<T extends Prisma.Invoice$tableSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$tableSessionArgs<ExtArgs>>): Prisma.Prisma__TableSessionClient<runtime.Types.Result.GetResult<Prisma.$TableSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   customer<T extends Prisma.Invoice$customerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$customerArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Invoice$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.Invoice$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4398,6 +4466,7 @@ export interface InvoiceFieldRefs {
   readonly restaurantId: Prisma.FieldRef<"Invoice", 'String'>
   readonly branchId: Prisma.FieldRef<"Invoice", 'String'>
   readonly tableSessionId: Prisma.FieldRef<"Invoice", 'String'>
+  readonly orderId: Prisma.FieldRef<"Invoice", 'String'>
   readonly customerId: Prisma.FieldRef<"Invoice", 'String'>
   readonly issuedByUserId: Prisma.FieldRef<"Invoice", 'String'>
   readonly invoiceNumber: Prisma.FieldRef<"Invoice", 'String'>
@@ -4834,6 +4903,25 @@ export type InvoiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Invoices to delete.
    */
   limit?: number
+}
+
+/**
+ * Invoice.tableSession
+ */
+export type Invoice$tableSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TableSession
+   */
+  select?: Prisma.TableSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TableSession
+   */
+  omit?: Prisma.TableSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TableSessionInclude<ExtArgs> | null
+  where?: Prisma.TableSessionWhereInput
 }
 
 /**

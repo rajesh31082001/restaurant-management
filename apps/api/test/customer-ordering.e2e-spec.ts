@@ -60,7 +60,13 @@ describe('Phase 6 Customer QR Ordering (e2e)', () => {
       await prisma.waiterCall.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });
+      await prisma.kitchenTicket.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
       await prisma.order.deleteMany({
+        where: { restaurantId: { in: createdRestaurantIds } },
+      });
+      await prisma.invoice.deleteMany({
         where: { restaurantId: { in: createdRestaurantIds } },
       });
       await prisma.customer.deleteMany({
@@ -390,6 +396,9 @@ describe('Phase 6 Customer QR Ordering (e2e)', () => {
       .expect(201);
 
     expect(deliveryOrder.body.order.orderType).toBe(OrderType.DELIVERY);
+    expect(deliveryOrder.body.order.tableId).toBeNull();
+    expect(deliveryOrder.body.order.tableSessionId).toBeNull();
+    expect(deliveryOrder.body.trackingToken).toBeTruthy();
     expect(deliveryOrder.body.order.deliveryAddress).toBe(
       '18 Camac Street, Flat 3A, Kolkata 700017',
     );
@@ -410,5 +419,90 @@ describe('Phase 6 Customer QR Ordering (e2e)', () => {
         items: [{ menuItemId: itemId, variantId, quantity: 1 }],
       })
       .expect(400);
+  });
+
+  it('supports standalone Google Maps delivery links without tables, private order tracking, and standalone delivery billing', async () => {
+    const branchRes = await request(app.getHttpServer())
+      .get(`/api/v1/branches/${branchAId}`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(200);
+
+    const deliveryToken = branchRes.body.deliveryToken as string;
+    expect(deliveryToken).toMatch(/^dlv_/);
+
+    // Public resolve works without table metadata
+    const resolved = await request(app.getHttpServer())
+      .get(`/api/v1/delivery/resolve/${deliveryToken}`)
+      .expect(200);
+    expect(resolved.body.branch.id).toBe(branchAId);
+    expect(resolved.body.table).toBeUndefined();
+
+    // Place standalone delivery order inside 4 km radius
+    const placed = await request(app.getHttpServer())
+      .post(`/api/v1/delivery/resolve/${deliveryToken}/orders`)
+      .send({
+        idempotencyKey: `idem-gmap-${runId}`,
+        customerName: 'Rohan',
+        whatsappNumber: '+919876543299',
+        whatsappOrderUpdatesConsent: true,
+        deliveryAddress: '12 Theatre Road, Kolkata 700071',
+        customerLatitude: 22.556,
+        customerLongitude: 88.353,
+        items: [{ menuItemId: itemId, variantId, quantity: 1 }],
+      })
+      .expect(201);
+
+    const trackingToken = placed.body.trackingToken as string;
+    const standaloneOrderId = placed.body.order.id as string;
+    expect(trackingToken).toMatch(/^trk_/);
+    expect(placed.body.order.orderType).toBe(OrderType.DELIVERY);
+    expect(placed.body.order.tableId).toBeNull();
+    expect(placed.body.order.tableSessionId).toBeNull();
+
+    // Caller without matching trackingToken sees 0 orders (privacy protection)
+    const anonymousList = await request(app.getHttpServer())
+      .get(`/api/v1/delivery/resolve/${deliveryToken}/orders`)
+      .expect(200);
+    expect(anonymousList.body.orders).toHaveLength(0);
+
+    // Caller with trackingToken sees only their delivery order
+    const ownList = await request(app.getHttpServer())
+      .get(
+        `/api/v1/delivery/resolve/${deliveryToken}/orders?trackingTokens=${encodeURIComponent(trackingToken)}`,
+      )
+      .expect(200);
+    expect(ownList.body.orders).toHaveLength(1);
+    expect(ownList.body.orders[0].id).toBe(standaloneOrderId);
+
+    // Staff can accept & progress standalone delivery order through KDS without a table
+    await request(app.getHttpServer())
+      .post(`/api/v1/branches/${branchAId}/orders/${standaloneOrderId}/accept`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .send({})
+      .expect(200);
+
+    // Generate GST invoice & payment for standalone delivery order using trackingToken
+    const invRes = await request(app.getHttpServer())
+      .get(
+        `/api/v1/delivery/resolve/${deliveryToken}/orders/${standaloneOrderId}/invoice?trackingToken=${encodeURIComponent(trackingToken)}`,
+      )
+      .expect(200);
+    expect(invRes.body.invoice.orderId).toBe(standaloneOrderId);
+    expect(invRes.body.invoice.tableSessionId).toBeNull();
+    expect(invRes.body.invoice.tableNumber).toBe('DELIVERY');
+
+    // Wrong trackingToken cannot read another customer's delivery invoice
+    await request(app.getHttpServer())
+      .get(
+        `/api/v1/delivery/resolve/${deliveryToken}/orders/${standaloneOrderId}/invoice?trackingToken=trk_wrong`,
+      )
+      .expect(404);
+
+    // Branch delivery link regeneration rotates token cleanly
+    const regen = await request(app.getHttpServer())
+      .post(`/api/v1/branches/${branchAId}/delivery-link/regenerate`)
+      .set('Authorization', `Bearer ${ownerAToken}`)
+      .expect(201);
+    expect(regen.body.deliveryToken).not.toBe(deliveryToken);
   });
 });

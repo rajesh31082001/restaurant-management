@@ -63,6 +63,7 @@ export interface BranchSummary {
   dineInMaxDistanceMeters?: number;
   deliveryMaxDistanceKm?: string | number;
   allowDeliveryOrders?: boolean;
+  deliveryToken?: string | null;
   status: 'ACTIVE' | 'INACTIVE';
 }
 
@@ -191,8 +192,9 @@ export interface StaffOrder {
   id: string;
   restaurantId: string;
   branchId: string;
-  tableId: string;
-  tableSessionId: string;
+  tableId: string | null;
+  tableSessionId: string | null;
+  invoiceId?: string | null;
   orderNumber: string;
   orderType?: OrderType;
   status: OrderStatus;
@@ -217,7 +219,7 @@ export interface StaffOrder {
     id: string;
     tableNumber: string;
     label: string | null;
-  };
+  } | null;
   items: StaffOrderItem[];
   kitchenTickets: Array<{
     id: string;
@@ -268,7 +270,7 @@ export interface KitchenTicket {
     status: OrderStatus;
     specialInstructions: string | null;
     placedAt: string;
-    table: { id: string; tableNumber: string; label: string | null };
+    table: { id: string; tableNumber: string; label: string | null } | null;
   };
   items: Array<{
     id: string;
@@ -477,7 +479,8 @@ export interface InvoiceRecord {
   id: string;
   restaurantId: string;
   branchId: string;
-  tableSessionId: string;
+  tableSessionId: string | null;
+  orderId?: string | null;
   invoiceNumber: string;
   status: InvoiceStatus;
   currency: string;

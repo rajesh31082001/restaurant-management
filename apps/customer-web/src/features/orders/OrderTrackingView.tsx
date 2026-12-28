@@ -27,12 +27,14 @@ interface OrderTrackingViewProps {
   orders: CustomerOrder[];
   isLoading: boolean;
   onBrowseMenu: () => void;
+  onPayDeliveryOrder?: (order: CustomerOrder) => void;
 }
 
 export function OrderTrackingView({
   orders,
   isLoading,
   onBrowseMenu,
+  onPayDeliveryOrder,
 }: OrderTrackingViewProps) {
   if (isLoading) {
     return (
@@ -143,6 +145,22 @@ export function OrderTrackingView({
                 {formatCurrency(toPaise(order.totalAmount), order.currency)}
               </span>
             </div>
+
+            {onPayDeliveryOrder &&
+              order.orderType === 'DELIVERY' &&
+              !isTerminalNeg &&
+              order.status !== 'COMPLETED' && (
+                <div className="mt-3">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => onPayDeliveryOrder(order)}
+                  >
+                    View GST Bill &amp; Pay via UPI QR →
+                  </Button>
+                </div>
+              )}
           </div>
         );
       })}

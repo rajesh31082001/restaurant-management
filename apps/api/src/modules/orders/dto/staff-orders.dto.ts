@@ -18,7 +18,7 @@ import {
   MinLength,
   ValidateNested,
 } from 'class-validator';
-import { OrderStatus } from '../../../generated/prisma/enums.js';
+import { OrderStatus, OrderType } from '../../../generated/prisma/enums.js';
 import { OrderItemSelectionDto } from './customer-orders.dto.js';
 
 export class ListBranchOrdersQueryDto {
@@ -26,6 +26,11 @@ export class ListBranchOrdersQueryDto {
   @IsOptional()
   @IsEnum(OrderStatus)
   status?: OrderStatus;
+
+  @ApiPropertyOptional({ enum: OrderType })
+  @IsOptional()
+  @IsEnum(OrderType)
+  orderType?: OrderType;
 
   @ApiPropertyOptional({ format: 'uuid' })
   @IsOptional()

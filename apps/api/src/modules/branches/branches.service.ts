@@ -10,6 +10,7 @@ import {
   TenantRole,
 } from '../../generated/prisma/client.js';
 import type { TenantContext } from '../../common/security/auth-types.js';
+import { generateDeliveryToken } from '../../common/tokens/delivery-token.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import type {
@@ -43,6 +44,7 @@ const BRANCH_DETAIL_SELECT = {
   dineInMaxDistanceMeters: true,
   deliveryMaxDistanceKm: true,
   allowDeliveryOrders: true,
+  deliveryToken: true,
   status: true,
   createdAt: true,
   updatedAt: true,
@@ -135,6 +137,7 @@ export class BranchesService {
             ...(dto.allowDeliveryOrders !== undefined
               ? { allowDeliveryOrders: dto.allowDeliveryOrders }
               : {}),
+            deliveryToken: generateDeliveryToken(),
             status: BranchStatus.ACTIVE,
           },
           select: { id: true, code: true },
@@ -188,6 +191,15 @@ export class BranchesService {
 
     if (!branch) {
       throw new NotFoundException('Branch not found');
+    }
+
+    if (!branch.deliveryToken) {
+      const generated = generateDeliveryToken();
+      return this.prisma.branch.update({
+        where: { id: branch.id },
+        data: { deliveryToken: generated },
+        select: BRANCH_DETAIL_SELECT,
+      });
     }
 
     return branch;
@@ -369,6 +381,49 @@ export class BranchesService {
             previousStatus: existing.status,
             newStatus: dto.status,
           },
+          ipAddress,
+        },
+        tx,
+      );
+
+      return updated;
+    });
+  }
+
+  async regenerateDeliveryToken(
+    tenant: TenantContext,
+    actorUserId: string,
+    ipAddress?: string,
+  ) {
+    if (!tenant.branchId) {
+      throw new BadRequestException('Branch context is missing');
+    }
+    const branchId = tenant.branchId;
+
+    return this.prisma.$transaction(async (tx) => {
+      const existing = await tx.branch.findFirst({
+        where: { id: branchId, restaurantId: tenant.restaurantId },
+        select: { id: true },
+      });
+      if (!existing) {
+        throw new NotFoundException('Branch not found');
+      }
+
+      const nextToken = generateDeliveryToken();
+      const updated = await tx.branch.update({
+        where: { id: branchId },
+        data: { deliveryToken: nextToken },
+        select: BRANCH_DETAIL_SELECT,
+      });
+
+      await this.auditService.record(
+        {
+          restaurantId: tenant.restaurantId,
+          branchId,
+          actorUserId,
+          action: 'BRANCH_DELIVERY_TOKEN_REGENERATED',
+          entityType: 'Branch',
+          entityId: branchId,
           ipAddress,
         },
         tx,

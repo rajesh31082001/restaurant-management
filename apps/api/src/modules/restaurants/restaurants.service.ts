@@ -12,6 +12,7 @@ import {
   TenantRole,
 } from '../../generated/prisma/client.js';
 import type { AuthenticatedUser } from '../../common/security/auth-types.js';
+import { generateDeliveryToken } from '../../common/tokens/delivery-token.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import { slugifyRestaurantName } from '../auth/auth.utils.js';
@@ -155,6 +156,7 @@ export class RestaurantsService {
             name: dto.branchName?.trim() || 'Main Branch',
             code: dto.branchCode?.trim().toUpperCase() || 'MAIN',
             timezone,
+            deliveryToken: generateDeliveryToken(),
             status: BranchStatus.ACTIVE,
           },
           select: { id: true, code: true },

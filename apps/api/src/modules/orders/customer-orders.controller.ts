@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Query,
   Req,
 } from '@nestjs/common';
 import {
@@ -47,11 +48,19 @@ export class CustomerOrdersController {
 
   @Get('orders')
   @ApiOperation({
-    summary: 'Track all orders for the current active QR table session',
+    summary:
+      'Track all orders for the current active QR table session (plus optional delivery trackingTokens)',
   })
   @ApiOkResponse({ description: 'Session orders and statuses' })
-  getSessionOrders(@Param('token') token: string) {
-    return this.ordersService.getCustomerSessionOrders(token);
+  getSessionOrders(
+    @Param('token') token: string,
+    @Query('trackingTokens') trackingTokens?: string,
+  ) {
+    const parsedTokens = (trackingTokens ?? '')
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+    return this.ordersService.getCustomerSessionOrders(token, parsedTokens);
   }
 
   @Throttle({ default: { limit: 30, ttl: 60_000 } })

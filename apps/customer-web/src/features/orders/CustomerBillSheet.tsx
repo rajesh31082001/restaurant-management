@@ -6,19 +6,29 @@ import { Button } from '@/components/ui/button';
 import { SheetDialog } from '@/components/ui/dialog';
 import {
   fetchCustomerInvoice,
+  fetchDeliveryOrderInvoice,
   initiateCustomerUpiQrPayment,
+  initiateDeliveryUpiQrPayment,
 } from '@/services/customer-api';
+
+export interface DeliveryBillTarget {
+  deliveryToken: string;
+  orderId: string;
+  trackingToken: string;
+}
 
 interface CustomerBillSheetProps {
   open: boolean;
   onClose: () => void;
-  token: string;
+  token?: string;
+  deliveryTarget?: DeliveryBillTarget | null;
 }
 
 export function CustomerBillSheet({
   open,
   onClose,
   token,
+  deliveryTarget,
 }: CustomerBillSheetProps) {
   const [upiResult, setUpiResult] = useState<{
     upiUri: string;
@@ -27,18 +37,46 @@ export function CustomerBillSheet({
   } | null>(null);
   const [payError, setPayError] = useState<string | null>(null);
 
+  const isDeliveryMode = Boolean(deliveryTarget);
+  const queryKey = deliveryTarget
+    ? [
+        'delivery',
+        deliveryTarget.deliveryToken,
+        deliveryTarget.orderId,
+        'invoice',
+      ]
+    : ['qr', token, 'invoice'];
+
   const invoiceQuery = useQuery({
-    queryKey: ['qr', token, 'invoice'],
-    queryFn: () => fetchCustomerInvoice(token),
-    enabled: open && Boolean(token),
+    queryKey,
+    queryFn: () => {
+      if (deliveryTarget) {
+        return fetchDeliveryOrderInvoice(
+          deliveryTarget.deliveryToken,
+          deliveryTarget.orderId,
+          deliveryTarget.trackingToken,
+        );
+      }
+      return fetchCustomerInvoice(token!);
+    },
+    enabled: open && (Boolean(deliveryTarget) || Boolean(token)),
   });
 
   const upiMutation = useMutation({
-    mutationFn: () =>
-      initiateCustomerUpiQrPayment(
-        token,
-        `cust_upi_${token.slice(0, 8)}_${Date.now()}`,
-      ),
+    mutationFn: () => {
+      if (deliveryTarget) {
+        return initiateDeliveryUpiQrPayment(
+          deliveryTarget.deliveryToken,
+          deliveryTarget.orderId,
+          deliveryTarget.trackingToken,
+          `dlv_upi_${deliveryTarget.orderId.slice(0, 8)}_${Date.now()}`,
+        );
+      }
+      return initiateCustomerUpiQrPayment(
+        token!,
+        `cust_upi_${(token ?? '').slice(0, 8)}_${Date.now()}`,
+      );
+    },
     onSuccess: (res) => {
       setPayError(null);
       if (res.payment.upiUri && res.payment.upiQrDataUrl) {
@@ -72,8 +110,12 @@ export function CustomerBillSheet({
       };
     })();
 
+  const title = isDeliveryMode
+    ? 'Delivery GST Bill & Payment'
+    : 'GST Bill & Payment';
+
   return (
-    <SheetDialog open={open} onClose={onClose} title="GST Bill & Payment">
+    <SheetDialog open={open} onClose={onClose} title={title}>
       {invoiceQuery.isLoading ? (
         <p className="py-6 text-center text-sm text-stone-500">
           Preparing GST invoice...

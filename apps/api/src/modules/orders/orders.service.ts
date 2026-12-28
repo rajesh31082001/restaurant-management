@@ -6,6 +6,7 @@ import {
   Optional,
 } from '@nestjs/common';
 import {
+  BranchStatus,
   ConsentChannel,
   ConsentPurpose,
   KitchenTicketStatus,
@@ -14,10 +15,12 @@ import {
   OrderStatus,
   OrderType,
   Prisma,
+  RestaurantStatus,
   TableSessionStatus,
   TableStatus,
 } from '../../generated/prisma/client.js';
 import { haversineDistanceMeters } from '../../common/geo/haversine.js';
+import { generateOrderTrackingToken } from '../../common/tokens/delivery-token.js';
 import type { TenantContext } from '../../common/security/auth-types.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { KitchenGateway } from '../../gateways/kitchen.gateway.js';
@@ -140,6 +143,284 @@ export class OrdersService {
     const restaurantId = resolvedQr.restaurant.id;
     const branchId = resolvedQr.branch.id;
 
+    let tableId: string | null = null;
+    let tableSessionId: string | null = null;
+    let trackingToken: string | null = null;
+
+    if (orderType === OrderType.DELIVERY) {
+      trackingToken = generateOrderTrackingToken();
+    } else {
+      const sessionCtx = await this.tablesService.startOrJoinQrSession(
+        qrToken,
+        {
+          customerPhone: normalizedWhatsapp,
+        },
+        ipAddress,
+      );
+      tableId = sessionCtx.table.id;
+      tableSessionId = sessionCtx.session.id;
+    }
+
+    return this.persistPublicCustomerOrder({
+      restaurantId,
+      branchId,
+      currency: resolvedQr.restaurant.currency,
+      tableId,
+      tableSessionId,
+      trackingToken,
+      orderType,
+      deliveryAddress: trimmedDeliveryAddress,
+      distanceMeters,
+      normalizedWhatsapp,
+      dto,
+      sourceReason:
+        orderType === OrderType.DELIVERY
+          ? 'Customer placed delivery order via QR storefront'
+          : 'Customer placed order via QR menu',
+      ipAddress,
+    });
+  }
+
+  async resolveDeliveryToken(deliveryToken: string) {
+    const cleanToken = deliveryToken.trim();
+    if (!cleanToken) {
+      throw new NotFoundException('Delivery link is invalid');
+    }
+
+    const branch = await this.prisma.branch.findFirst({
+      where: { deliveryToken: cleanToken },
+      select: {
+        id: true,
+        name: true,
+        code: true,
+        addressLine1: true,
+        city: true,
+        state: true,
+        postalCode: true,
+        timezone: true,
+        googleReviewUrl: true,
+        latitude: true,
+        longitude: true,
+        dineInMaxDistanceMeters: true,
+        deliveryMaxDistanceKm: true,
+        allowDeliveryOrders: true,
+        deliveryToken: true,
+        status: true,
+        restaurant: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            logoUrl: true,
+            status: true,
+            settings: {
+              select: {
+                currency: true,
+                taxInclusivePrices: true,
+                allowOnlineOrders: true,
+                allowCashPayments: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (
+      !branch ||
+      branch.status !== BranchStatus.ACTIVE ||
+      branch.restaurant.status === RestaurantStatus.SUSPENDED ||
+      branch.restaurant.status === RestaurantStatus.CANCELLED
+    ) {
+      throw new NotFoundException('Delivery link is invalid or inactive');
+    }
+
+    const applicableTaxRate = await this.prisma.taxRate.findFirst({
+      where: {
+        restaurantId: branch.restaurant.id,
+        isActive: true,
+        OR: [{ branchId: branch.id }, { branchId: null }],
+      },
+      orderBy: [{ branchId: 'asc' }, { isDefault: 'desc' }, { createdAt: 'asc' }],
+      select: {
+        name: true,
+        ratePercent: true,
+        gstType: true,
+      },
+    });
+
+    return {
+      deliveryToken: branch.deliveryToken!,
+      restaurant: {
+        id: branch.restaurant.id,
+        name: branch.restaurant.name,
+        slug: branch.restaurant.slug,
+        logoUrl: branch.restaurant.logoUrl,
+        currency: branch.restaurant.settings?.currency ?? 'INR',
+        taxInclusivePrices: branch.restaurant.settings?.taxInclusivePrices ?? false,
+        allowOnlineOrders: branch.restaurant.settings?.allowOnlineOrders ?? true,
+        allowCashPayments: branch.restaurant.settings?.allowCashPayments ?? true,
+      },
+      branch: {
+        id: branch.id,
+        name: branch.name,
+        code: branch.code,
+        addressLine1: branch.addressLine1,
+        city: branch.city,
+        state: branch.state,
+        postalCode: branch.postalCode,
+        timezone: branch.timezone,
+        googleReviewUrl: branch.googleReviewUrl,
+        latitude: branch.latitude !== null ? Number(branch.latitude) : null,
+        longitude: branch.longitude !== null ? Number(branch.longitude) : null,
+        dineInMaxDistanceMeters: branch.dineInMaxDistanceMeters,
+        deliveryMaxDistanceKm: Number(branch.deliveryMaxDistanceKm),
+        allowDeliveryOrders: branch.allowDeliveryOrders,
+      },
+      taxSummary: {
+        name: applicableTaxRate?.name ?? 'Tax Exempt (0%)',
+        ratePercent: applicableTaxRate
+          ? Number(applicableTaxRate.ratePercent)
+          : 0,
+        gstType: applicableTaxRate?.gstType ?? 'EXEMPT',
+        taxInclusivePrices: branch.restaurant.settings?.taxInclusivePrices ?? false,
+      },
+    };
+  }
+
+  async placeDeliveryOrder(
+    deliveryToken: string,
+    dto: PlaceCustomerOrderDto,
+    ipAddress?: string,
+  ) {
+    const normalizedWhatsapp = this.normalizePhone(dto.whatsappNumber);
+    const resolved = await this.resolveDeliveryToken(deliveryToken);
+
+    if (!resolved.restaurant.allowOnlineOrders) {
+      throw new BadRequestException(
+        'Online ordering is currently disabled for this restaurant',
+      );
+    }
+    if (!resolved.branch.allowDeliveryOrders) {
+      throw new BadRequestException(
+        'Delivery orders are currently disabled for this branch',
+      );
+    }
+
+    const trimmedDeliveryAddress = dto.deliveryAddress?.trim() || null;
+    if (!trimmedDeliveryAddress) {
+      throw new BadRequestException(
+        'Delivery address is required for delivery orders',
+      );
+    }
+
+    let distanceMeters: number | null = null;
+    if (resolved.branch.latitude !== null && resolved.branch.longitude !== null) {
+      if (
+        dto.customerLatitude === undefined ||
+        dto.customerLongitude === undefined
+      ) {
+        throw new BadRequestException(
+          'Location access is required to verify delivery eligibility for this branch',
+        );
+      }
+
+      distanceMeters = Math.round(
+        haversineDistanceMeters(
+          resolved.branch.latitude,
+          resolved.branch.longitude,
+          dto.customerLatitude,
+          dto.customerLongitude,
+        ),
+      );
+
+      const maxDeliveryMeters = Math.round(
+        resolved.branch.deliveryMaxDistanceKm * 1000,
+      );
+      if (distanceMeters > maxDeliveryMeters) {
+        throw new BadRequestException(
+          `Your location (${(distanceMeters / 1000).toFixed(1)} km away) is outside this branch's ${resolved.branch.deliveryMaxDistanceKm} km delivery radius.`,
+        );
+      }
+    }
+
+    return this.persistPublicCustomerOrder({
+      restaurantId: resolved.restaurant.id,
+      branchId: resolved.branch.id,
+      currency: resolved.restaurant.currency,
+      tableId: null,
+      tableSessionId: null,
+      trackingToken: generateOrderTrackingToken(),
+      orderType: OrderType.DELIVERY,
+      deliveryAddress: trimmedDeliveryAddress,
+      distanceMeters,
+      normalizedWhatsapp,
+      dto,
+      sourceReason: 'Customer placed delivery order via public delivery link',
+      ipAddress,
+    });
+  }
+
+  async getDeliveryOrders(deliveryToken: string, trackingTokens: string[]) {
+    const resolved = await this.resolveDeliveryToken(deliveryToken);
+    const cleanTokens = Array.from(
+      new Set(trackingTokens.map((t) => t.trim()).filter(Boolean)),
+    ).slice(0, 25);
+
+    if (cleanTokens.length === 0) {
+      return {
+        ...resolved,
+        orders: [],
+      };
+    }
+
+    const orders = await this.prisma.order.findMany({
+      where: {
+        restaurantId: resolved.restaurant.id,
+        branchId: resolved.branch.id,
+        trackingToken: { in: cleanTokens },
+      },
+      orderBy: { placedAt: 'desc' },
+      select: ORDER_FULL_SELECT,
+    });
+
+    return {
+      ...resolved,
+      orders: orders.map((o) => serializeOrder(o)),
+    };
+  }
+
+  private async persistPublicCustomerOrder(params: {
+    restaurantId: string;
+    branchId: string;
+    currency: string;
+    tableId: string | null;
+    tableSessionId: string | null;
+    trackingToken: string | null;
+    orderType: OrderType;
+    deliveryAddress: string | null;
+    distanceMeters: number | null;
+    normalizedWhatsapp: string;
+    dto: PlaceCustomerOrderDto;
+    sourceReason: string;
+    ipAddress?: string;
+  }) {
+    const {
+      restaurantId,
+      branchId,
+      currency,
+      tableId,
+      tableSessionId,
+      trackingToken,
+      orderType,
+      deliveryAddress,
+      distanceMeters,
+      normalizedWhatsapp,
+      dto,
+      sourceReason,
+      ipAddress,
+    } = params;
+
     const existingOrder = await this.prisma.order.findUnique({
       where: {
         branchId_idempotencyKey: {
@@ -147,26 +428,21 @@ export class OrdersService {
           idempotencyKey: dto.idempotencyKey.trim(),
         },
       },
-      select: ORDER_FULL_SELECT,
+      select: {
+        ...ORDER_FULL_SELECT,
+        trackingToken: true,
+      },
     });
 
     if (existingOrder) {
       return {
         isDuplicate: true,
+        ...(existingOrder.trackingToken
+          ? { trackingToken: existingOrder.trackingToken }
+          : {}),
         order: serializeOrder(existingOrder),
       };
     }
-
-    const sessionCtx = await this.tablesService.startOrJoinQrSession(
-      qrToken,
-      {
-        customerPhone: normalizedWhatsapp,
-      },
-      ipAddress,
-    );
-
-    const tableId = sessionCtx.table.id;
-    const tableSessionId = sessionCtx.session.id;
 
     const { subtotalAmount, computedItems } = await this.computeOrderLines(
       restaurantId,
@@ -238,13 +514,14 @@ export class OrdersService {
             branchId,
             tableId,
             tableSessionId,
+            trackingToken,
             customerId: customer.id,
             orderNumber,
             idempotencyKey: dto.idempotencyKey.trim(),
             orderType,
             status: OrderStatus.PLACED,
             deliveryAddress:
-              orderType === OrderType.DELIVERY ? trimmedDeliveryAddress : null,
+              orderType === OrderType.DELIVERY ? deliveryAddress : null,
             customerLatitude: dto.customerLatitude ?? null,
             customerLongitude: dto.customerLongitude ?? null,
             distanceMeters,
@@ -252,7 +529,7 @@ export class OrdersService {
             discountAmount,
             taxAmount,
             totalAmount,
-            currency: sessionCtx.restaurant.currency,
+            currency,
             specialInstructions: dto.specialInstructions?.trim() || null,
             customerWhatsapp: normalizedWhatsapp,
             placedAt: now,
@@ -268,7 +545,7 @@ export class OrdersService {
             orderId: order.id,
             fromStatus: null,
             toStatus: OrderStatus.PLACED,
-            reason: 'Customer placed order via QR menu',
+            reason: sourceReason,
           },
         });
 
@@ -281,6 +558,7 @@ export class OrdersService {
             entityId: order.id,
             metadata: {
               orderNumber,
+              orderType,
               tableId,
               tableSessionId,
               totalAmount: totalAmount.toFixed(2),
@@ -303,7 +581,7 @@ export class OrdersService {
         branchId: serialized.branchId,
         orderId: serialized.id,
         orderNumber: serialized.orderNumber,
-        tableNumber: serialized.table.tableNumber,
+        tableNumber: serialized.table?.tableNumber ?? 'DELIVERY',
         customerId: serialized.customerId,
         customerWhatsapp: serialized.customerWhatsapp,
         eventType: NotificationEventType.ORDER_CONFIRMATION,
@@ -311,6 +589,7 @@ export class OrdersService {
 
       return {
         isDuplicate: false,
+        ...(trackingToken ? { trackingToken } : {}),
         order: serialized,
       };
     } catch (error) {
@@ -325,11 +604,17 @@ export class OrdersService {
               idempotencyKey: dto.idempotencyKey.trim(),
             },
           },
-          select: ORDER_FULL_SELECT,
+          select: {
+            ...ORDER_FULL_SELECT,
+            trackingToken: true,
+          },
         });
         if (concurrent) {
           return {
             isDuplicate: true,
+            ...(concurrent.trackingToken
+              ? { trackingToken: concurrent.trackingToken }
+              : {}),
             order: serializeOrder(concurrent),
           };
         }
@@ -338,10 +623,24 @@ export class OrdersService {
     }
   }
 
-  async getCustomerSessionOrders(qrToken: string) {
+  async getCustomerSessionOrders(
+    qrToken: string,
+    trackingTokens: string[] = [],
+  ) {
     const resolved = await this.tablesService.resolveQrToken(qrToken);
+    const cleanTokens = Array.from(
+      new Set(trackingTokens.map((t) => t.trim()).filter(Boolean)),
+    ).slice(0, 25);
 
-    if (!resolved.activeSession) {
+    const orFilters: Prisma.OrderWhereInput[] = [];
+    if (resolved.activeSession) {
+      orFilters.push({ tableSessionId: resolved.activeSession.id });
+    }
+    if (cleanTokens.length > 0) {
+      orFilters.push({ trackingToken: { in: cleanTokens } });
+    }
+
+    if (orFilters.length === 0) {
       return {
         ...resolved,
         orders: [],
@@ -352,7 +651,7 @@ export class OrdersService {
       where: {
         restaurantId: resolved.restaurant.id,
         branchId: resolved.branch.id,
-        tableSessionId: resolved.activeSession.id,
+        OR: orFilters,
       },
       orderBy: { placedAt: 'desc' },
       select: ORDER_FULL_SELECT,
@@ -512,6 +811,7 @@ export class OrdersService {
               },
             }
           : {}),
+      ...(query.orderType ? { orderType: query.orderType } : {}),
       ...(query.tableId ? { tableId: query.tableId } : {}),
       ...(query.tableSessionId ? { tableSessionId: query.tableSessionId } : {}),
       ...(query.from || query.to
@@ -1170,7 +1470,7 @@ export class OrdersService {
       branchId: serializedOrder.branchId,
       orderId: serializedOrder.id,
       orderNumber: serializedOrder.orderNumber,
-      tableNumber: serializedOrder.table.tableNumber,
+      tableNumber: serializedOrder.table?.tableNumber ?? 'DELIVERY',
       customerId: serializedOrder.customerId,
       customerWhatsapp: serializedOrder.customerWhatsapp,
       eventType: NotificationEventType.ORDER_ACCEPTED,
@@ -1361,7 +1661,7 @@ export class OrdersService {
         branchId: serialized.branchId,
         orderId: serialized.id,
         orderNumber: serialized.orderNumber,
-        tableNumber: serialized.table.tableNumber,
+        tableNumber: serialized.table?.tableNumber ?? 'DELIVERY',
         customerId: serialized.customerId,
         customerWhatsapp: serialized.customerWhatsapp,
         eventType:

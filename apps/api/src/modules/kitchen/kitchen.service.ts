@@ -596,7 +596,7 @@ export class KitchenService {
         branchId: serialized.branchId,
         orderId: serialized.id,
         orderNumber: serialized.orderNumber,
-        tableNumber: serialized.table.tableNumber,
+        tableNumber: serialized.table?.tableNumber ?? 'DELIVERY',
         customerId: serialized.customerId,
         customerWhatsapp: serialized.customerWhatsapp,
         eventType:

@@ -212,6 +212,168 @@ export class BillingService {
     });
   }
 
+  async createInvoiceFromOrder(
+    tenant: TenantContext,
+    orderId: string,
+    actorUserId: string,
+    dto: CreateSessionInvoiceDto,
+    ipAddress?: string,
+  ) {
+    const branchId = this.requireBranchId(tenant);
+    return this.issueOrGetOrderInvoice({
+      restaurantId: tenant.restaurantId,
+      branchId,
+      orderId,
+      actorUserId,
+      dto,
+      ipAddress,
+    });
+  }
+
+  async issueOrGetOrderInvoice(params: {
+    restaurantId: string;
+    branchId: string;
+    orderId: string;
+    actorUserId?: string | null;
+    dto?: CreateSessionInvoiceDto;
+    ipAddress?: string;
+  }) {
+    const {
+      restaurantId,
+      branchId,
+      orderId,
+      actorUserId = null,
+      dto = {},
+      ipAddress,
+    } = params;
+
+    const result = await this.prisma.$transaction(async (tx) => {
+      const order = await tx.order.findFirst({
+        where: { id: orderId, branchId, restaurantId },
+        select: {
+          id: true,
+          invoiceId: true,
+          tableSessionId: true,
+          status: true,
+          customerId: true,
+          customerWhatsapp: true,
+          currency: true,
+          table: { select: { tableNumber: true } },
+          branch: {
+            select: {
+              id: true,
+              name: true,
+              phone: true,
+              addressLine1: true,
+              addressLine2: true,
+              city: true,
+              state: true,
+              postalCode: true,
+              gstin: true,
+              restaurant: {
+                select: {
+                  id: true,
+                  name: true,
+                  legalName: true,
+                  gstin: true,
+                  settings: {
+                    select: {
+                      currency: true,
+                      taxInclusivePrices: true,
+                      invoicePrefix: true,
+                      defaultGstType: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+          items: {
+            orderBy: { createdAt: 'asc' },
+            select: {
+              id: true,
+              itemName: true,
+              variantName: true,
+              quantity: true,
+              unitPrice: true,
+              totalPrice: true,
+              addons: {
+                select: { addonName: true, quantity: true },
+              },
+            },
+          },
+          customer: { select: { id: true, name: true, phone: true } },
+        },
+      });
+
+      if (!order) {
+        throw new NotFoundException('Order not found in this branch');
+      }
+      if (
+        order.status === OrderStatus.CANCELLED ||
+        order.status === OrderStatus.REJECTED
+      ) {
+        throw new BadRequestException(
+          'Cancelled or rejected orders cannot be invoiced',
+        );
+      }
+
+      if (order.invoiceId) {
+        const existingInvoice = await tx.invoice.findFirst({
+          where: {
+            id: order.invoiceId,
+            branchId,
+            restaurantId,
+            status: { not: InvoiceStatus.VOID },
+          },
+          select: INVOICE_FULL_SELECT,
+        });
+        if (existingInvoice) {
+          return {
+            invoice: existingInvoice,
+            newlyCreated: false,
+            sessionUpdated: null,
+          };
+        }
+      }
+
+      return this.issueInvoiceForOrdersTx({
+        tx,
+        restaurantId,
+        branchId,
+        branch: order.branch,
+        tableSessionId: order.tableSessionId,
+        orderId: order.id,
+        tableNumber: order.table?.tableNumber ?? 'DELIVERY',
+        unbilledOrders: [order],
+        actorUserId,
+        dto,
+        ipAddress,
+      });
+    });
+
+    const serialized = serializeInvoice(result.invoice);
+    if (result.newlyCreated) {
+      this.kitchenGateway?.emitInvoiceUpdated({
+        id: serialized.id,
+        branchId: serialized.branchId,
+        tableSessionId: serialized.tableSessionId,
+      });
+      void this.notificationsService?.triggerBillReady({
+        restaurantId: serialized.restaurantId,
+        branchId: serialized.branchId,
+        invoiceId: serialized.id,
+        invoiceNumber: serialized.invoiceNumber,
+        tableNumber: serialized.tableNumber ?? 'DELIVERY',
+        amount: serialized.totalAmount,
+        customerId: serialized.customerId,
+        customerPhone: serialized.customerPhone,
+      });
+    }
+
+    return serialized;
+  }
+
   async issueOrGetSessionInvoice(params: {
     restaurantId: string;
     branchId: string;
@@ -331,145 +493,18 @@ export class BillingService {
         );
       }
 
-      const taxRate = await this.resolveApplicableTaxRateTx(
+      const issued = await this.issueInvoiceForOrdersTx({
         tx,
         restaurantId,
         branchId,
-        dto.taxRateId,
-      );
-
-      const settings = session.table.branch.restaurant.settings;
-      const gstType =
-        dto.gstType ??
-        taxRate?.gstType ??
-        settings?.defaultGstType ??
-        GstType.CGST_SGST;
-      const ratePercent = taxRate?.ratePercent ?? new Prisma.Decimal(0);
-      const taxInclusivePrices = settings?.taxInclusivePrices ?? false;
-
-      const lineInputs: GstLineInput[] = [];
-      for (const order of unbilledOrders) {
-        for (const item of order.items) {
-          const addonText =
-            item.addons.length > 0
-              ? ` + ${item.addons.map((a) => `${a.quantity}x ${a.addonName}`).join(', ')}`
-              : '';
-          const variantText = item.variantName ? ` (${item.variantName})` : '';
-          const perUnitEffective = item.totalPrice
-            .div(new Prisma.Decimal(item.quantity))
-            .toDecimalPlaces(2, Prisma.Decimal.ROUND_HALF_UP);
-
-          lineInputs.push({
-            orderId: order.id,
-            orderItemId: item.id,
-            description: `${item.itemName}${variantText}${addonText}`,
-            hsnSacCode: taxRate?.hsnSacCode ?? null,
-            quantity: item.quantity,
-            unitPrice: perUnitEffective,
-            lineTotalInclusiveOfAddons: item.totalPrice,
-          });
-        }
-      }
-
-      if (lineInputs.length === 0) {
-        throw new BadRequestException('Selected orders contain no line items');
-      }
-
-      const calculated = calculateGstInvoice({
-        items: lineInputs,
-        ratePercent,
-        gstType,
-        taxInclusivePrices,
-        discountAmount:
-          dto.discountAmount !== undefined
-            ? new Prisma.Decimal(dto.discountAmount)
-            : new Prisma.Decimal(0),
-        hsnSacCode: taxRate?.hsnSacCode ?? null,
-      });
-
-      const primaryCustomer =
-        unbilledOrders.find((o) => o.customer)?.customer ?? null;
-      const now = new Date();
-      const prefix = settings?.invoicePrefix ?? 'INV';
-      const invoiceNumber = this.generateInvoiceNumber(prefix, now);
-      const branch = session.table.branch;
-      const restaurant = branch.restaurant;
-
-      const addressParts = [
-        branch.addressLine1,
-        branch.addressLine2,
-        branch.city,
-        branch.state,
-        branch.postalCode,
-      ].filter((part): part is string => Boolean(part && part.trim()));
-
-      const created = await tx.invoice.create({
-        data: {
-          restaurantId,
-          branchId,
-          tableSessionId: session.id,
-          customerId: primaryCustomer?.id ?? null,
-          issuedByUserId: actorUserId,
-          invoiceNumber,
-          status: InvoiceStatus.ISSUED,
-          currency: unbilledOrders[0]?.currency ?? settings?.currency ?? 'INR',
-          sellerLegalName: restaurant.legalName ?? restaurant.name,
-          sellerTradeName: restaurant.name,
-          sellerGstin: branch.gstin ?? restaurant.gstin ?? null,
-          branchName: branch.name,
-          branchAddress: addressParts.length > 0 ? addressParts.join(', ') : null,
-          branchState: branch.state ?? null,
-          branchPhone: branch.phone ?? null,
-          tableNumber: session.table.tableNumber,
-          customerName: primaryCustomer?.name ?? null,
-          customerPhone:
-            primaryCustomer?.phone ?? unbilledOrders[0]?.customerWhatsapp ?? null,
-          customerGstin: dto.customerGstin?.trim().toUpperCase() || null,
-          placeOfSupply: dto.placeOfSupply?.trim() || branch.state || null,
-          taxRateNameSnapshot: taxRate?.name ?? 'Tax Exempt (0%)',
-          taxRatePercentSnapshot: calculated.lines[0]?.taxRatePercent ?? new Prisma.Decimal(0),
-          gstType,
-          subtotalAmount: calculated.subtotalAmount,
-          discountAmount: calculated.discountAmount,
-          taxableAmount: calculated.taxableAmount,
-          cgstAmount: calculated.cgstAmount,
-          sgstAmount: calculated.sgstAmount,
-          igstAmount: calculated.igstAmount,
-          taxAmount: calculated.taxAmount,
-          tipAmount: calculated.tipAmount,
-          roundOffAmount: calculated.roundOffAmount,
-          totalAmount: calculated.totalAmount,
-          paidAmount: new Prisma.Decimal(0),
-          refundedAmount: new Prisma.Decimal(0),
-          notes: dto.notes?.trim() || null,
-          issuedAt: now,
-        },
-        select: { id: true },
-      });
-
-      await tx.invoiceItem.createMany({
-        data: calculated.lines.map((line) => ({
-          restaurantId,
-          invoiceId: created.id,
-          orderId: line.orderId,
-          orderItemId: line.orderItemId,
-          description: line.description,
-          hsnSacCode: line.hsnSacCode,
-          quantity: line.quantity,
-          unitPrice: line.unitPrice,
-          discountAmount: line.discountAmount,
-          taxableAmount: line.taxableAmount,
-          taxRatePercent: line.taxRatePercent,
-          cgstAmount: line.cgstAmount,
-          sgstAmount: line.sgstAmount,
-          igstAmount: line.igstAmount,
-          totalAmount: line.totalAmount,
-        })),
-      });
-
-      await tx.order.updateMany({
-        where: { id: { in: unbilledOrders.map((o) => o.id) } },
-        data: { invoiceId: created.id },
+        branch: session.table.branch,
+        tableSessionId: session.id,
+        orderId: null,
+        tableNumber: session.table.tableNumber,
+        unbilledOrders,
+        actorUserId,
+        dto,
+        ipAddress,
       });
 
       let sessionUpdated: { id: string; branchId: string } | null = null;
@@ -481,32 +516,7 @@ export class BillingService {
         sessionUpdated = { id: session.id, branchId };
       }
 
-      await this.auditService.record(
-        {
-          restaurantId,
-          branchId,
-          actorUserId: actorUserId ?? undefined,
-          action: 'INVOICE_ISSUED',
-          entityType: 'Invoice',
-          entityId: created.id,
-          metadata: {
-            invoiceNumber,
-            tableSessionId: session.id,
-            totalAmount: calculated.totalAmount.toFixed(2),
-            taxAmount: calculated.taxAmount.toFixed(2),
-            gstType,
-          },
-          ipAddress,
-        },
-        tx,
-      );
-
-      const fullInvoice = await tx.invoice.findUniqueOrThrow({
-        where: { id: created.id },
-        select: INVOICE_FULL_SELECT,
-      });
-
-      return { invoice: fullInvoice, newlyCreated: true, sessionUpdated };
+      return { ...issued, sessionUpdated };
     });
 
     const serialized = serializeInvoice(result.invoice);
@@ -532,6 +542,240 @@ export class BillingService {
     }
 
     return serialized;
+  }
+
+  private async issueInvoiceForOrdersTx(params: {
+    tx: Prisma.TransactionClient;
+    restaurantId: string;
+    branchId: string;
+    branch: {
+      id: string;
+      name: string;
+      phone: string | null;
+      addressLine1: string | null;
+      addressLine2: string | null;
+      city: string | null;
+      state: string | null;
+      postalCode: string | null;
+      gstin: string | null;
+      restaurant: {
+        id: string;
+        name: string;
+        legalName: string | null;
+        gstin: string | null;
+        settings: {
+          currency: string;
+          taxInclusivePrices: boolean;
+          invoicePrefix: string;
+          defaultGstType: GstType;
+        } | null;
+      };
+    };
+    tableSessionId: string | null;
+    orderId: string | null;
+    tableNumber: string | null;
+    unbilledOrders: Array<{
+      id: string;
+      customerId: string | null;
+      customerWhatsapp: string | null;
+      currency: string;
+      items: Array<{
+        id: string;
+        itemName: string;
+        variantName: string | null;
+        quantity: number;
+        totalPrice: Prisma.Decimal;
+        addons: Array<{ addonName: string; quantity: number }>;
+      }>;
+      customer: { id: string; name: string | null; phone: string | null } | null;
+    }>;
+    actorUserId: string | null;
+    dto: CreateSessionInvoiceDto;
+    ipAddress?: string;
+  }) {
+    const {
+      tx,
+      restaurantId,
+      branchId,
+      branch,
+      tableSessionId,
+      orderId,
+      tableNumber,
+      unbilledOrders,
+      actorUserId,
+      dto,
+      ipAddress,
+    } = params;
+
+    const taxRate = await this.resolveApplicableTaxRateTx(
+      tx,
+      restaurantId,
+      branchId,
+      dto.taxRateId,
+    );
+
+    const settings = branch.restaurant.settings;
+    const gstType =
+      dto.gstType ??
+      taxRate?.gstType ??
+      settings?.defaultGstType ??
+      GstType.CGST_SGST;
+    const ratePercent = taxRate?.ratePercent ?? new Prisma.Decimal(0);
+    const taxInclusivePrices = settings?.taxInclusivePrices ?? false;
+
+    const lineInputs: GstLineInput[] = [];
+    for (const order of unbilledOrders) {
+      for (const item of order.items) {
+        const addonText =
+          item.addons.length > 0
+            ? ` + ${item.addons.map((a) => `${a.quantity}x ${a.addonName}`).join(', ')}`
+            : '';
+        const variantText = item.variantName ? ` (${item.variantName})` : '';
+        const perUnitEffective = item.totalPrice
+          .div(new Prisma.Decimal(item.quantity))
+          .toDecimalPlaces(2, Prisma.Decimal.ROUND_HALF_UP);
+
+        lineInputs.push({
+          orderId: order.id,
+          orderItemId: item.id,
+          description: `${item.itemName}${variantText}${addonText}`,
+          hsnSacCode: taxRate?.hsnSacCode ?? null,
+          quantity: item.quantity,
+          unitPrice: perUnitEffective,
+          lineTotalInclusiveOfAddons: item.totalPrice,
+        });
+      }
+    }
+
+    if (lineInputs.length === 0) {
+      throw new BadRequestException('Selected orders contain no line items');
+    }
+
+    const calculated = calculateGstInvoice({
+      items: lineInputs,
+      ratePercent,
+      gstType,
+      taxInclusivePrices,
+      discountAmount:
+        dto.discountAmount !== undefined
+          ? new Prisma.Decimal(dto.discountAmount)
+          : new Prisma.Decimal(0),
+      hsnSacCode: taxRate?.hsnSacCode ?? null,
+    });
+
+    const primaryCustomer =
+      unbilledOrders.find((o) => o.customer)?.customer ?? null;
+    const now = new Date();
+    const prefix = settings?.invoicePrefix ?? 'INV';
+    const invoiceNumber = this.generateInvoiceNumber(prefix, now);
+    const restaurant = branch.restaurant;
+
+    const addressParts = [
+      branch.addressLine1,
+      branch.addressLine2,
+      branch.city,
+      branch.state,
+      branch.postalCode,
+    ].filter((part): part is string => Boolean(part && part.trim()));
+
+    const created = await tx.invoice.create({
+      data: {
+        restaurantId,
+        branchId,
+        tableSessionId,
+        orderId,
+        customerId: primaryCustomer?.id ?? null,
+        issuedByUserId: actorUserId,
+        invoiceNumber,
+        status: InvoiceStatus.ISSUED,
+        currency: unbilledOrders[0]?.currency ?? settings?.currency ?? 'INR',
+        sellerLegalName: restaurant.legalName ?? restaurant.name,
+        sellerTradeName: restaurant.name,
+        sellerGstin: branch.gstin ?? restaurant.gstin ?? null,
+        branchName: branch.name,
+        branchAddress: addressParts.length > 0 ? addressParts.join(', ') : null,
+        branchState: branch.state ?? null,
+        branchPhone: branch.phone ?? null,
+        tableNumber,
+        customerName: primaryCustomer?.name ?? null,
+        customerPhone:
+          primaryCustomer?.phone ?? unbilledOrders[0]?.customerWhatsapp ?? null,
+        customerGstin: dto.customerGstin?.trim().toUpperCase() || null,
+        placeOfSupply: dto.placeOfSupply?.trim() || branch.state || null,
+        taxRateNameSnapshot: taxRate?.name ?? 'Tax Exempt (0%)',
+        taxRatePercentSnapshot:
+          calculated.lines[0]?.taxRatePercent ?? new Prisma.Decimal(0),
+        gstType,
+        subtotalAmount: calculated.subtotalAmount,
+        discountAmount: calculated.discountAmount,
+        taxableAmount: calculated.taxableAmount,
+        cgstAmount: calculated.cgstAmount,
+        sgstAmount: calculated.sgstAmount,
+        igstAmount: calculated.igstAmount,
+        taxAmount: calculated.taxAmount,
+        tipAmount: calculated.tipAmount,
+        roundOffAmount: calculated.roundOffAmount,
+        totalAmount: calculated.totalAmount,
+        paidAmount: new Prisma.Decimal(0),
+        refundedAmount: new Prisma.Decimal(0),
+        notes: dto.notes?.trim() || null,
+        issuedAt: now,
+      },
+      select: { id: true },
+    });
+
+    await tx.invoiceItem.createMany({
+      data: calculated.lines.map((line) => ({
+        restaurantId,
+        invoiceId: created.id,
+        orderId: line.orderId,
+        orderItemId: line.orderItemId,
+        description: line.description,
+        hsnSacCode: line.hsnSacCode,
+        quantity: line.quantity,
+        unitPrice: line.unitPrice,
+        discountAmount: line.discountAmount,
+        taxableAmount: line.taxableAmount,
+        taxRatePercent: line.taxRatePercent,
+        cgstAmount: line.cgstAmount,
+        sgstAmount: line.sgstAmount,
+        igstAmount: line.igstAmount,
+        totalAmount: line.totalAmount,
+      })),
+    });
+
+    await tx.order.updateMany({
+      where: { id: { in: unbilledOrders.map((o) => o.id) } },
+      data: { invoiceId: created.id },
+    });
+
+    await this.auditService.record(
+      {
+        restaurantId,
+        branchId,
+        actorUserId: actorUserId ?? undefined,
+        action: 'INVOICE_ISSUED',
+        entityType: 'Invoice',
+        entityId: created.id,
+        metadata: {
+          invoiceNumber,
+          tableSessionId,
+          orderId,
+          totalAmount: calculated.totalAmount.toFixed(2),
+          taxAmount: calculated.taxAmount.toFixed(2),
+          gstType,
+        },
+        ipAddress,
+      },
+      tx,
+    );
+
+    const fullInvoice = await tx.invoice.findUniqueOrThrow({
+      where: { id: created.id },
+      select: INVOICE_FULL_SELECT,
+    });
+
+    return { invoice: fullInvoice, newlyCreated: true };
   }
 
   async listBranchInvoices(tenant: TenantContext, query: ListInvoicesQueryDto) {

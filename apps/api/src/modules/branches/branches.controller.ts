@@ -154,4 +154,42 @@ export class BranchesController {
       req.ip,
     );
   }
+
+  @Post('branches/:branchId/delivery-link/regenerate')
+  @TenantScope({ branchParam: 'branchId' })
+  @RequirePermissions(Permission.BRANCH_UPDATE)
+  @ApiOperation({
+    summary: 'Regenerate the standalone public delivery link token for a branch',
+  })
+  @ApiOkResponse({ description: 'Delivery token regenerated' })
+  regenerateDeliveryToken(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Req() req: Request,
+  ) {
+    return this.branchesService.regenerateDeliveryToken(
+      tenant,
+      actorUserId,
+      req.ip,
+    );
+  }
+
+  @Post('restaurants/:restaurantId/branches/:branchId/delivery-link/regenerate')
+  @TenantScope({ restaurantParam: 'restaurantId', branchParam: 'branchId' })
+  @RequirePermissions(Permission.BRANCH_UPDATE)
+  @ApiOperation({
+    summary: 'Regenerate the standalone public delivery link token for a branch',
+  })
+  @ApiOkResponse({ description: 'Delivery token regenerated' })
+  regenerateRestaurantBranchDeliveryToken(
+    @CurrentTenant() tenant: TenantContext,
+    @CurrentUser('id') actorUserId: string,
+    @Req() req: Request,
+  ) {
+    return this.branchesService.regenerateDeliveryToken(
+      tenant,
+      actorUserId,
+      req.ip,
+    );
+  }
 }

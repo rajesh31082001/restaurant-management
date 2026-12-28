@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 
-const API_URL = 'http://127.0.0.1:3000/api/v1';
-const CUSTOMER_URL = 'http://127.0.0.1:5173';
-const ADMIN_URL = 'http://127.0.0.1:5174';
+const API_URL = `http://127.0.0.1:${process.env.PW_API_PORT ?? '3000'}/api/v1`;
+const CUSTOMER_URL = `http://127.0.0.1:${process.env.PW_CUSTOMER_PORT ?? '5173'}`;
+const ADMIN_URL = `http://127.0.0.1:${process.env.PW_ADMIN_PORT ?? '5174'}`;
 
 test.describe('Phase 14 End-to-End Browser Journeys', () => {
   const runId = randomUUID().slice(0, 8);
@@ -15,6 +15,7 @@ test.describe('Phase 14 End-to-End Browser Journeys', () => {
   let restaurantId: string;
   let branchId: string;
   let qrToken: string;
+  let deliveryToken: string;
 
   test.beforeAll(async ({ request }) => {
     const reg = await request.post(`${API_URL}/auth/register-restaurant`, {
@@ -71,6 +72,12 @@ test.describe('Phase 14 End-to-End Browser Journeys', () => {
     expect(qrRes.status()).toBe(200);
     const qrBody = await qrRes.json();
     qrToken = qrBody.token;
+
+    const branchRes = await request.get(`${API_URL}/branches/${branchId}`, {
+      headers: { Authorization: `Bearer ${ownerToken}` },
+    });
+    expect(branchRes.status()).toBe(200);
+    deliveryToken = (await branchRes.json()).deliveryToken;
   });
 
   test('customer completes QR menu browsing & order placement on mobile phone viewport', async ({
@@ -141,6 +148,9 @@ test.describe('Phase 14 End-to-End Browser Journeys', () => {
     await expect(
       page.getByText(/Branch Location & Delivery Geofence Map/i),
     ).toBeVisible();
+    await expect(
+      page.getByText(/Google Maps \/ Public Delivery Order Link/i),
+    ).toBeVisible();
 
     // Switch to phone viewport and confirm mobile top bar + drawer work cleanly without overflow
     await page.setViewportSize({ width: 390, height: 844 });
@@ -150,5 +160,24 @@ test.describe('Phase 14 End-to-End Browser Journeys', () => {
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(adminOverflow).toBe(false);
+  });
+
+  test('customer places a standalone delivery order via Google Maps delivery link without occupying any table', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${CUSTOMER_URL}/d/${deliveryToken}`);
+
+    await expect(page.getByText('Home Delivery Storefront')).toBeVisible();
+    await page.getByRole('button', { name: 'Add Crispy Chilli Paneer' }).click();
+    await page.getByRole('button', { name: /Add to Cart/i }).click();
+
+    await page.getByRole('button', { name: /Checkout Delivery/i }).click();
+    await page.getByLabel('Delivery Address *').fill('25 Park Mansions, Kolkata 700016');
+    await page.getByLabel('WhatsApp Number *').fill('+919876509988');
+    await page.getByRole('button', { name: 'Place Delivery Order' }).click();
+
+    await expect(page.getByText(/My Delivery \(1\)/)).toBeVisible();
+    await expect(page.getByText(/25 Park Mansions, Kolkata 700016/)).toBeVisible();
   });
 });

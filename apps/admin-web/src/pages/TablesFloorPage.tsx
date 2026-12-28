@@ -13,6 +13,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import { BranchDeliveryLinkBox } from '@/components/BranchDeliveryLinkBox';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -210,6 +211,15 @@ export function TablesFloorPage() {
           </Button>
         )}
       </div>
+
+      {selectedBranchId && branchContext?.branch?.deliveryToken && (
+        <BranchDeliveryLinkBox
+          branchId={selectedBranchId}
+          restaurantId={branchContext.branch.restaurantId}
+          deliveryToken={branchContext.branch.deliveryToken}
+          canRegenerate={isOwnerOrBranchAdmin}
+        />
+      )}
 
       {tablesQuery.isLoading ? (
         <p className="text-sm text-slate-500">Loading branch tables...</p>

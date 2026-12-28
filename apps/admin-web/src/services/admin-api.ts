@@ -202,6 +202,12 @@ export const adminApi = {
   getBranchContext: (branchId: string) =>
     apiRequest<BranchContextSummary>(`/branches/${branchId}/context`),
 
+  regenerateDeliveryLink: (branchId: string) =>
+    apiRequest<BranchSummary>(`/branches/${branchId}/delivery-link/regenerate`, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
   // Tables, Sessions & Waiter Calls
   listTables: (branchId: string) =>
     apiRequest<BranchTable[]>(`/branches/${branchId}/tables`),
@@ -523,9 +529,13 @@ export const adminApi = {
       body: JSON.stringify({}),
     }),
 
-  listOrders: (branchId: string, params: { activeOnly?: boolean; limit?: number } = {}) => {
+  listOrders: (
+    branchId: string,
+    params: { activeOnly?: boolean; orderType?: 'DINE_IN' | 'DELIVERY'; limit?: number } = {},
+  ) => {
     const qs = new URLSearchParams();
     if (params.activeOnly !== undefined) qs.set('activeOnly', String(params.activeOnly));
+    if (params.orderType !== undefined) qs.set('orderType', params.orderType);
     if (params.limit !== undefined) qs.set('limit', String(params.limit));
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
     return apiRequest<{ items: StaffOrder[]; meta: { total: number } }>(
@@ -736,6 +746,22 @@ export const adminApi = {
         body: JSON.stringify(payload),
       },
     ),
+
+  createInvoiceFromOrder: (
+    branchId: string,
+    orderId: string,
+    payload: { discountAmount?: number; gstType?: GstType } = {},
+  ) =>
+    apiRequest<InvoiceRecord>(
+      `/branches/${branchId}/invoices/from-order/${orderId}`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  getInvoice: (branchId: string, invoiceId: string) =>
+    apiRequest<InvoiceRecord>(`/branches/${branchId}/invoices/${invoiceId}`),
 
   listInvoices: (
     branchId: string,
