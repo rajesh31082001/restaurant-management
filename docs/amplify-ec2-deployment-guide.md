@@ -164,12 +164,9 @@ You will create **two separate Amplify apps** connected to the same GitHub repos
 4. Set **App name** to something clear like `restro-customer-web`.
 5. Expand **Optional settings -> Add environment variables** (or set after creation under **Hosting -> Environment variables**), and add:
    - `VITE_API_BASE_URL` = `https://<API_DOMAIN>/api/v1`
-6. Click **Create and deploy** (or **Save and deploy**). Note the generated URL, e.g.:
-   `https://master.<customer-app-id>.amplifyapp.com`
-7. Open **Hosting -> Rewrites and redirects** for this Amplify app and add the SPA rewrite rule (above any 404 rule):
-   - **Source address**: `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`
-   - **Target address**: `/index.html`
-   - **Type**: `200 (Rewrite)`
+6. Click **Create and deploy** (or **Save and deploy**). Note the generated production URL under **Overview -> Domain** (or **Settings -> Environments**), e.g.:
+   `https://restro-customer-web.amplify.app`
+7. Client-side routing (`/t/:qrToken`, `/d/:deliveryToken`) is handled by `apps/customer-web/amplify.jsonc` (`"spa_fallback": "/index.html"` in the new Amplify Gen 3 console). *(If using the legacy Amplify Gen 1/2 console that has **Hosting -> Rewrites and redirects**, add the `200 (Rewrite)` rule `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>` -> `/index.html` there instead.)*
 
 ### 3.2 Deploy `admin-web` (`apps/admin-web`)
 
@@ -181,12 +178,9 @@ You will create **two separate Amplify apps** connected to the same GitHub repos
    - `VITE_API_BASE_URL` = `https://<API_DOMAIN>/api/v1`
    - `VITE_WS_URL` = `https://<API_DOMAIN>`
    - `VITE_CUSTOMER_WEB_URL` = `https://<CUSTOMER_AMPLIFY_DOMAIN>` *(the URL from Step 3.1, e.g. `https://master.<customer-app-id>.amplifyapp.com`, no trailing slash — used when generating printable table QR codes and Google Maps delivery links)*
-5. Click **Create and deploy**. Note the generated URL, e.g.:
-   `https://master.<admin-app-id>.amplifyapp.com`
-5. Open **Hosting -> Rewrites and redirects** for `admin-web` and add the exact same SPA `200 (Rewrite)` rule:
-   - **Source address**: `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>`
-   - **Target address**: `/index.html`
-   - **Type**: `200 (Rewrite)`
+5. Click **Create and deploy**. Note the generated production URL under **Overview -> Domain**, e.g.:
+   `https://restro-admin-web.amplify.app`
+6. Client-side routing (`/app/*`) is handled by `apps/admin-web/amplify.jsonc` (`"spa_fallback": "/index.html"`). *(If using the legacy Amplify Gen 1/2 console, add the same `200 (Rewrite)` rule under **Hosting -> Rewrites and redirects**.)*
 
 > [!NOTE]
 > Adding `VITE_CUSTOMER_WEB_URL` in `admin-web` ensures QR table URLs (`/t/:qrToken`) and Google Maps delivery links (`/d/:deliveryToken`) point directly to your live `customer-web` Amplify domain instead of falling back to the admin domain.
